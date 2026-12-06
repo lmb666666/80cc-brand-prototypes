@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>80CC 实际界面配色截图</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="actual.css" />
+  </head>
+  <body class="theme-moss actual-page">
+    <script src="icons.js"></script>
+    <main class="shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="page-index"><b>80CC</b> ACTUAL UI</span>
+          <span class="logo-text" style="color: var(--brand); font-size: 20px; font-weight: 850; letter-spacing: -0.05em">80CC</span>
+        </div>
+        <div class="topbar-right">
+          <a class="topbar-link" href="palettes.html">配色总览</a>
+          <a class="topbar-link" href="index.html">方向总览</a>
+        </div>
+      </header>
+
+      <section class="actual-hero">
+        <div>
+          <p class="eyebrow">Real screenshots</p>
+          <h1>这次看<em>真的</em>。</h1>
+          <p>下面不是重新画的模拟稿，而是本地实际产品截图：真实顶栏、左导航、发帖墙、右栏、手机底栏。每套只替换主题 CSS 变量，布局和组件不动。</p>
+        </div>
+        <aside class="actual-note">
+          <b>截图说明</b>
+          <p>示例帖子是临时数据，截图后已清理。Logo 继续用现有文字块，不参与本轮配色判断。</p>
+        </aside>
+      </section>
+
+      <section>
+        <div class="actual-tabs" id="actualTabs" role="tablist" aria-label="配色方案"></div>
+        <div class="actual-toolbar">
+          <div class="actual-toolbar-left">
+            <strong id="activeName">现状</strong>
+            <span id="activeDesc">当前线上主题</span>
+          </div>
+          <div class="actual-toolbar-right">
+            <button class="blink-btn" id="blinkBtn" type="button">对比现状</button>
+            <a id="originalLink" class="blink-btn" href="actual/desktop-current.jpg" target="_blank" rel="noreferrer">打开原图</a>
+          </div>
+        </div>
+
+        <div class="actual-shot">
+          <img id="desktopShot" src="actual/desktop-current.jpg" alt="实际产品首页桌面截图" />
+        </div>
+        <div class="actual-caption">
+          <span>首页 · 桌面 1440×1000 · 实际产品截图</span>
+          <span>选中态、发布按钮、标签和公告会随配色变化</span>
+        </div>
+
+        <div class="actual-secondary">
+          <div class="actual-mobile">
+            <img id="mobileShot" src="actual/mobile-current.jpg" alt="实际产品首页手机截图" />
+          </div>
+
+          <div>
+            <div class="actual-login">
+              <img id="loginShot" src="actual/login-desktop-current.jpg" alt="实际产品登录页截图" />
+            </div>
+            <div class="actual-info">
+              <div class="actual-info-card">
+                <h3>这套颜色</h3>
+                <div class="actual-swatches" id="swatches"></div>
+              </div>
+              <div class="actual-info-card">
+                <h3>用色规则</h3>
+                <div class="actual-rules">
+                  <div class="actual-rule"><b>01</b><span>主色只做发布、选中、未读，不做整页背景。</span></div>
+                  <div class="actual-rule"><b>02</b><span>强调色只做点赞、未读和小提示；错误仍用语义红色。</span></div>
+                  <div class="actual-rule"><b>03</b><span>页面约 64% 底色、18% 文字、10% 主色、8% 强调色。</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="actual-footer">
+        <span>80CC 实际界面截图 · 只替换 CSS 变量 · 布局和组件未改</span>
+        <span><a href="palettes.html">返回配色总览</a> · <a href="index.html">返回方向总览</a></span>
+      </footer>
+    </main>
+
+    <script>
+      const palettes = {
+        current: {
+          name: "现状",
+          desc: "当前线上主题",
+          colors: [["页面", "#FAF9F7"], ["卡片", "#FFFFFF"], ["主色", "#0F766E"], ["文字", "#1C1B1A"]],
+        },
+        moss: {
+          name: "01 青苔",
+          desc: "暖纸 + 深青绿 + 柿橙",
+          colors: [["页面", "#F4F1E8"], ["卡片", "#FFFCF5"], ["主色", "#1F5A45"], ["强调", "#C96B3B"], ["文字", "#1B2A24"], ["次文字", "#6F766E"]],
+        },
+        indigo: {
+          name: "05 靛青",
+          desc: "燕麦纸 + 深靛蓝 + 杏色",
+          colors: [["页面", "#F2EEE5"], ["卡片", "#FFFDF8"], ["主色", "#2B3F73"], ["强调", "#C97B57"], ["文字", "#1D2433"], ["次文字", "#6A7080"]],
+        },
+        tea: {
+          name: "06 茶褐",
+          desc: "奶油纸 + 咖啡褐 + 玉绿",
+          colors: [["页面", "#F4EDE1"], ["卡片", "#FFF9EF"], ["主色", "#4A3428"], ["强调", "#3F6B5A"], ["文字", "#2B211B"], ["次文字", "#7A6A5C"]],
+        },
+        olive: {
+          name: "07 橄榄",
+          desc: "骨白 + 橄榄绿 + 番茄红",
+          colors: [["页面", "#F1EEE0"], ["卡片", "#FFFDF5"], ["主色", "#5B6236"], ["强调", "#C65A3A"], ["文字", "#23281B"], ["次文字", "#6F7560"]],
+        },
+        plum: {
+          name: "08 紫檀",
+          desc: "米粉纸 + 紫檀 + 鼠尾草绿",
+          colors: [["页面", "#F4EEE8"], ["卡片", "#FFF9F4"], ["主色", "#4B2E39"], ["强调", "#6F7F5E"], ["文字", "#2A1F22"], ["次文字", "#77666A"]],
+        },
+        slate: {
+          name: "09 石板",
+          desc: "暖纸 + 石板灰蓝 + 琥珀",
+          colors: [["页面", "#F2EFE8"], ["卡片", "#FFFDF7"], ["主色", "#3F4A52"], ["强调", "#C98A55"], ["文字", "#20262A"], ["次文字", "#6B7378"]],
+        },
+      };
+
+      const tabs = document.getElementById("actualTabs");
+      const desktop = document.getElementById("desktopShot");
+      const mobile = document.getElementById("mobileShot");
+      const login = document.getElementById("loginShot");
+      const activeName = document.getElementById("activeName");
+      const activeDesc = document.getElementById("activeDesc");
+      const swatches = document.getElementById("swatches");
+      const originalLink = document.getElementById("originalLink");
+      const blinkBtn = document.getElementById("blinkBtn");
+      let active = "current";
+      let blinkTimer = null;
+      let blinkState = false;
+
+      function images(slug) {
+        return {
+          desktop: `actual/desktop-${slug}.jpg`,
+          mobile: `actual/mobile-${slug}.jpg`,
+          login: `actual/login-desktop-${slug}.jpg`,
+        };
+      }
+
+      function setImages(slug) {
+        const next = images(slug);
+        desktop.src = next.desktop;
+        mobile.src = next.mobile;
+        login.src = next.login;
+        originalLink.href = next.desktop;
+      }
+
+      function stopBlink() {
+        if (blinkTimer) window.clearInterval(blinkTimer);
+        blinkTimer = null;
+        blinkState = false;
+        blinkBtn.classList.remove("is-on");
+        blinkBtn.textContent = "对比现状";
+      }
+
+      function startBlink() {
+        if (active === "current") return;
+        stopBlink();
+        blinkBtn.classList.add("is-on");
+        blinkBtn.textContent = "停止对比";
+        let showingPalette = false;
+        blinkTimer = window.setInterval(() => {
+          showingPalette = !showingPalette;
+          setImages(showingPalette ? active : "current");
+        }, 720);
+      }
+
+      function render(slug) {
+        active = slug;
+        stopBlink();
+        const palette = palettes[slug];
+        activeName.textContent = palette.name;
+        activeDesc.textContent = palette.desc;
+        setImages(slug);
+        swatches.innerHTML = palette.colors
+          .map(([name, hex]) => `<span><i style="background:${hex}"></i>${hex}</span>`)
+          .join("");
+        tabs.querySelectorAll(".actual-tab").forEach((tab) => {
+          const on = tab.dataset.slug === slug;
+          tab.classList.toggle("is-active", on);
+          tab.setAttribute("aria-selected", String(on));
+        });
+        blinkBtn.disabled = slug === "current";
+        blinkBtn.style.opacity = slug === "current" ? "0.45" : "1";
+      }
+
+      Object.entries(palettes).forEach(([slug, palette]) => {
+        const tab = document.createElement("button");
+        tab.type = "button";
+        tab.className = "actual-tab";
+        tab.dataset.slug = slug;
+        tab.setAttribute("role", "tab");
+        tab.innerHTML = `<i style="background:${palette.colors[2][1]}"></i>${palette.name}`;
+        tab.addEventListener("click", () => render(slug));
+        tabs.appendChild(tab);
+      });
+
+      blinkBtn.addEventListener("click", () => {
+        if (blinkTimer) stopBlink();
+        else startBlink();
+      });
+
+      render("current");
+    </script>
+  </body>
+</html>
