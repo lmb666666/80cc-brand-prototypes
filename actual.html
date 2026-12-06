@@ -3,8 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>80CC 实际界面配色截图</title>
+    <title>80CC 实际界面配色截图 · 浅色 / 深色</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="actual/light-current-desktop.webp" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="actual.css" />
   </head>
@@ -26,11 +27,11 @@
         <div>
           <p class="eyebrow">Real screenshots</p>
           <h1>这次看<em>真的</em>。</h1>
-          <p>下面不是重新画的模拟稿，而是本地实际产品截图：真实顶栏、左导航、发帖墙、右栏、手机底栏。每套只替换主题 CSS 变量，布局和组件不动。</p>
+          <p>下面不是重新画的模拟稿，而是实际产品截图：真实顶栏、左导航、发帖墙、右栏、手机底栏和登录页。每套只替换主题 CSS 变量，布局和组件不动；浅色和深色都能切换。</p>
         </div>
         <aside class="actual-note">
           <b>截图说明</b>
-          <p>示例帖子是临时数据，截图后已清理。Logo 继续用现有文字块，不参与本轮配色判断。</p>
+          <p>示例帖子是临时数据，截图后已清理。Logo 继续用现有文字块，不参与本轮配色判断。图片已转 WebP 并延迟加载。</p>
         </aside>
       </section>
 
@@ -42,27 +43,31 @@
             <span id="activeDesc">当前线上主题</span>
           </div>
           <div class="actual-toolbar-right">
+            <div class="mode-switch" role="group" aria-label="明暗模式">
+              <button type="button" class="mode-btn is-active" data-mode="light" aria-pressed="true">浅色</button>
+              <button type="button" class="mode-btn" data-mode="dark" aria-pressed="false">深色</button>
+            </div>
             <button class="blink-btn" id="blinkBtn" type="button">对比现状</button>
-            <a id="originalLink" class="blink-btn" href="actual/desktop-current.jpg" target="_blank" rel="noreferrer">打开原图</a>
+            <a id="originalLink" class="blink-btn" href="actual/light-current-desktop.webp" target="_blank" rel="noreferrer">打开原图</a>
           </div>
         </div>
 
         <div class="actual-shot">
-          <img id="desktopShot" src="actual/desktop-current.jpg" alt="实际产品首页桌面截图" />
+          <img id="desktopShot" src="actual/light-current-desktop.webp" alt="实际产品首页桌面截图" width="1440" height="1000" fetchpriority="high" decoding="async" />
         </div>
         <div class="actual-caption">
-          <span>首页 · 桌面 1440×1000 · 实际产品截图</span>
-          <span>选中态、发布按钮、标签和公告会随配色变化</span>
+          <span id="desktopCaption">首页 · 浅色 · 桌面 1440×1000 · 实际产品截图</span>
+          <span>选中态、发布按钮、标签、公告和登录页会随配色变化</span>
         </div>
 
         <div class="actual-secondary">
           <div class="actual-mobile">
-            <img id="mobileShot" src="actual/mobile-current.jpg" alt="实际产品首页手机截图" />
+            <img id="mobileShot" src="actual/light-current-mobile.webp" alt="实际产品首页手机截图" width="390" height="844" loading="lazy" decoding="async" />
           </div>
 
           <div>
             <div class="actual-login">
-              <img id="loginShot" src="actual/login-desktop-current.jpg" alt="实际产品登录页截图" />
+              <img id="loginShot" src="actual/light-current-login-desktop.webp" alt="实际产品登录页截图" width="1440" height="1000" decoding="async" />
             </div>
             <div class="actual-info">
               <div class="actual-info-card">
@@ -83,7 +88,7 @@
       </section>
 
       <footer class="actual-footer">
-        <span>80CC 实际界面截图 · 只替换 CSS 变量 · 布局和组件未改</span>
+        <span>80CC 实际界面截图 · 浅色 / 深色 · 图片 WebP 压缩 · 布局和组件未改</span>
         <span><a href="palettes.html">返回配色总览</a> · <a href="index.html">返回方向总览</a></span>
       </footer>
     </main>
@@ -93,37 +98,84 @@
         current: {
           name: "现状",
           desc: "当前线上主题",
-          colors: [["页面", "#FAF9F7"], ["卡片", "#FFFFFF"], ["主色", "#0F766E"], ["文字", "#1C1B1A"]],
+          colors: [
+            ["页面", "#FAF9F7", "#0B0B0C"],
+            ["卡片", "#FFFFFF", "#161618"],
+            ["主色", "#0F766E", "#2DD4BF"],
+            ["文字", "#1C1B1A", "#F5F3F1"],
+          ],
         },
         moss: {
           name: "01 青苔",
           desc: "暖纸 + 深青绿 + 柿橙",
-          colors: [["页面", "#F4F1E8"], ["卡片", "#FFFCF5"], ["主色", "#1F5A45"], ["强调", "#C96B3B"], ["文字", "#1B2A24"], ["次文字", "#6F766E"]],
+          colors: [
+            ["页面", "#F4F1E8", "#0F1512"],
+            ["卡片", "#FFFCF5", "#171F1A"],
+            ["主色", "#1F5A45", "#7FB79E"],
+            ["强调", "#C96B3B", "#E28A5F"],
+            ["文字", "#1B2A24", "#F2EFE7"],
+            ["次文字", "#6F766E", "#A6AEA7"],
+          ],
         },
         indigo: {
           name: "05 靛青",
           desc: "燕麦纸 + 深靛蓝 + 杏色",
-          colors: [["页面", "#F2EEE5"], ["卡片", "#FFFDF8"], ["主色", "#2B3F73"], ["强调", "#C97B57"], ["文字", "#1D2433"], ["次文字", "#6A7080"]],
+          colors: [
+            ["页面", "#F2EEE5", "#0E111A"],
+            ["卡片", "#FFFDF8", "#161B27"],
+            ["主色", "#2B3F73", "#96ACE8"],
+            ["强调", "#C97B57", "#D99B7A"],
+            ["文字", "#1D2433", "#F2EFE7"],
+            ["次文字", "#6A7080", "#A6ADBD"],
+          ],
         },
         tea: {
           name: "06 茶褐",
           desc: "奶油纸 + 咖啡褐 + 玉绿",
-          colors: [["页面", "#F4EDE1"], ["卡片", "#FFF9EF"], ["主色", "#4A3428"], ["强调", "#3F6B5A"], ["文字", "#2B211B"], ["次文字", "#7A6A5C"]],
+          colors: [
+            ["页面", "#F4EDE1", "#14100D"],
+            ["卡片", "#FFF9EF", "#1D1814"],
+            ["主色", "#4A3428", "#C8A27A"],
+            ["强调", "#3F6B5A", "#7FB9A3"],
+            ["文字", "#2B211B", "#F5EFE4"],
+            ["次文字", "#7A6A5C", "#B4A89A"],
+          ],
         },
         olive: {
           name: "07 橄榄",
           desc: "骨白 + 橄榄绿 + 番茄红",
-          colors: [["页面", "#F1EEE0"], ["卡片", "#FFFDF5"], ["主色", "#5B6236"], ["强调", "#C65A3A"], ["文字", "#23281B"], ["次文字", "#6F7560"]],
+          colors: [
+            ["页面", "#F1EEE0", "#12140F"],
+            ["卡片", "#FFFDF5", "#1A1D14"],
+            ["主色", "#5B6236", "#B8C27E"],
+            ["强调", "#C65A3A", "#DF8A6C"],
+            ["文字", "#23281B", "#F1EFE0"],
+            ["次文字", "#6F7560", "#AFB39D"],
+          ],
         },
         plum: {
           name: "08 紫檀",
           desc: "米粉纸 + 紫檀 + 鼠尾草绿",
-          colors: [["页面", "#F4EEE8"], ["卡片", "#FFF9F4"], ["主色", "#4B2E39"], ["强调", "#6F7F5E"], ["文字", "#2A1F22"], ["次文字", "#77666A"]],
+          colors: [
+            ["页面", "#F4EEE8", "#151013"],
+            ["卡片", "#FFF9F4", "#1D161A"],
+            ["主色", "#4B2E39", "#C49BA9"],
+            ["强调", "#6F7F5E", "#A9BC95"],
+            ["文字", "#2A1F22", "#F5EAED"],
+            ["次文字", "#77666A", "#BBA9AE"],
+          ],
         },
         slate: {
           name: "09 石板",
           desc: "暖纸 + 石板灰蓝 + 琥珀",
-          colors: [["页面", "#F2EFE8"], ["卡片", "#FFFDF7"], ["主色", "#3F4A52"], ["强调", "#C98A55"], ["文字", "#20262A"], ["次文字", "#6B7378"]],
+          colors: [
+            ["页面", "#F2EFE8", "#101315"],
+            ["卡片", "#FFFDF7", "#181C1F"],
+            ["主色", "#3F4A52", "#A0B4BE"],
+            ["强调", "#C98A55", "#D6AB7E"],
+            ["文字", "#20262A", "#F1F0EA"],
+            ["次文字", "#6B7378", "#AAB1B5"],
+          ],
         },
       };
 
@@ -136,30 +188,33 @@
       const swatches = document.getElementById("swatches");
       const originalLink = document.getElementById("originalLink");
       const blinkBtn = document.getElementById("blinkBtn");
-      let active = "current";
-      let blinkTimer = null;
-      let blinkState = false;
+      const desktopCaption = document.getElementById("desktopCaption");
+      const modeButtons = [...document.querySelectorAll(".mode-btn")];
 
-      function images(slug) {
+      let active = "current";
+      let mode = "light";
+      let blinkTimer = null;
+
+      function images(slug, nextMode) {
         return {
-          desktop: `actual/desktop-${slug}.jpg`,
-          mobile: `actual/mobile-${slug}.jpg`,
-          login: `actual/login-desktop-${slug}.jpg`,
+          desktop: `actual/${nextMode}-${slug}-desktop.webp`,
+          mobile: `actual/${nextMode}-${slug}-mobile.webp`,
+          login: `actual/${nextMode}-${slug}-login-desktop.webp`,
         };
       }
 
       function setImages(slug) {
-        const next = images(slug);
+        const next = images(slug, mode);
         desktop.src = next.desktop;
         mobile.src = next.mobile;
         login.src = next.login;
         originalLink.href = next.desktop;
+        desktopCaption.textContent = `首页 · ${mode === "dark" ? "深色" : "浅色"} · 桌面 1440×1000 · 实际产品截图`;
       }
 
       function stopBlink() {
         if (blinkTimer) window.clearInterval(blinkTimer);
         blinkTimer = null;
-        blinkState = false;
         blinkBtn.classList.remove("is-on");
         blinkBtn.textContent = "对比现状";
       }
@@ -172,27 +227,45 @@
         let showingPalette = false;
         blinkTimer = window.setInterval(() => {
           showingPalette = !showingPalette;
-          setImages(showingPalette ? active : "current");
-        }, 720);
+          const slug = showingPalette ? active : "current";
+          const next = images(slug, mode);
+          desktop.src = next.desktop;
+          mobile.src = next.mobile;
+          login.src = next.login;
+          originalLink.href = next.desktop;
+        }, 760);
       }
 
-      function render(slug) {
-        active = slug;
+      function renderSwatches() {
+        const palette = palettes[active];
+        const index = mode === "dark" ? 2 : 1;
+        swatches.innerHTML = palette.colors
+          .map(([name, lightHex, darkHex]) => {
+            const hex = index === 2 ? darkHex : lightHex;
+            return `<span><i style="background:${hex}"></i>${name} ${hex}</span>`;
+          })
+          .join("");
+      }
+
+      function render() {
         stopBlink();
-        const palette = palettes[slug];
+        const palette = palettes[active];
         activeName.textContent = palette.name;
         activeDesc.textContent = palette.desc;
-        setImages(slug);
-        swatches.innerHTML = palette.colors
-          .map(([name, hex]) => `<span><i style="background:${hex}"></i>${hex}</span>`)
-          .join("");
+        setImages(active);
+        renderSwatches();
         tabs.querySelectorAll(".actual-tab").forEach((tab) => {
-          const on = tab.dataset.slug === slug;
+          const on = tab.dataset.slug === active;
           tab.classList.toggle("is-active", on);
           tab.setAttribute("aria-selected", String(on));
         });
-        blinkBtn.disabled = slug === "current";
-        blinkBtn.style.opacity = slug === "current" ? "0.45" : "1";
+        modeButtons.forEach((button) => {
+          const on = button.dataset.mode === mode;
+          button.classList.toggle("is-active", on);
+          button.setAttribute("aria-pressed", String(on));
+        });
+        blinkBtn.disabled = active === "current";
+        blinkBtn.style.opacity = active === "current" ? "0.45" : "1";
       }
 
       Object.entries(palettes).forEach(([slug, palette]) => {
@@ -201,9 +274,21 @@
         tab.className = "actual-tab";
         tab.dataset.slug = slug;
         tab.setAttribute("role", "tab");
-        tab.innerHTML = `<i style="background:${palette.colors[2][1]}"></i>${palette.name}`;
-        tab.addEventListener("click", () => render(slug));
+        const swatchIndex = 2;
+        const color = palette.colors[swatchIndex][1];
+        tab.innerHTML = `<i style="background:${color}"></i>${palette.name}`;
+        tab.addEventListener("click", () => {
+          active = slug;
+          render();
+        });
         tabs.appendChild(tab);
+      });
+
+      modeButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          mode = button.dataset.mode;
+          render();
+        });
       });
 
       blinkBtn.addEventListener("click", () => {
@@ -211,7 +296,7 @@
         else startBlink();
       });
 
-      render("current");
+      render();
     </script>
   </body>
 </html>

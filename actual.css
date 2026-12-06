@@ -338,3 +338,34 @@ body.actual-page {
     font-size: 8px;
   }
 }
+
+.mode-switch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid #e3ded3;
+  border-radius: 999px;
+  background: #fffdf8;
+}
+
+.mode-btn {
+  height: 26px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #6c6861;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.mode-btn.is-active {
+  background: #1f5a45;
+  color: #fff;
+}
+
+@media (max-width: 620px) {
+  .actual-toolbar-right {
+    flex-wrap: wrap;
+  }
+}
