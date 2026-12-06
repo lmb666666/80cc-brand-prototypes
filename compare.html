@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>80CC 对比预览 · 现状 vs 方案 01</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="compare.css" />
+  </head>
+  <body class="compare-page">
+    <script src="icons.js"></script>
+    <main class="shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="page-index"><b>80CC</b> BEFORE / AFTER</span>
+          <span class="lockup lockup--small">
+            <span class="mark mark--sm">80</span>
+            <span class="lockup-copy">
+              <span class="wordmark">80CC</span>
+              <span class="lockup-tagline">CAMPUS CIRCLE</span>
+            </span>
+          </span>
+        </div>
+        <div class="topbar-right">
+          <a class="topbar-link" href="index.html">返回总览</a>
+          <a class="topbar-link" href="moss.html">方案 01 完整原型 →</a>
+        </div>
+      </header>
+
+      <section class="compare-hero">
+        <div>
+          <p class="eyebrow">Compare</p>
+          <h1>现状 vs <em>方案 01</em></h1>
+          <p>同一套页面结构、同一组示例内容，只切换主题色、Logo、字重和圆角。先看桌面首页，再看手机首页和品牌差异。</p>
+        </div>
+        <div class="view-switch" role="group" aria-label="切换对比方案">
+          <button type="button" class="is-active" data-view="current" aria-pressed="true">现状</button>
+          <button type="button" data-view="moss" aria-pressed="false">方案 01 · 青苔</button>
+        </div>
+      </section>
+
+      <div class="compare-note">
+        <span><strong>公平对比：</strong>两边内容、尺寸、导航和间距完全一致，只换视觉层。</span>
+        <span id="viewLabel">正在看：现状</span>
+      </div>
+
+      <section class="compare-frame" aria-label="桌面首页对比">
+        <div class="browser-bar">
+          <span class="browser-dots"><i></i><i></i><i></i></span>
+          <span class="browser-url">80cc.local / 发帖墙</span>
+          <span class="browser-view">视觉切换</span>
+        </div>
+
+        <div class="compare-app theme-current" id="compareApp">
+          <header class="app-header">
+            <div class="logo-slot">
+              <span class="logo-current">80CC</span>
+              <span class="lockup logo-moss">
+                <span class="mark mark--sm">80</span>
+                <span class="lockup-copy">
+                  <span class="wordmark">80CC</span>
+                  <span class="lockup-tagline">CAMPUS, SLOWLY</span>
+                </span>
+              </span>
+            </div>
+            <div class="app-search"><svg class="icon"><use href="#i-search"></use></svg>搜索帖子、商品、失物、评分对象</div>
+            <div class="app-actions">
+              <span class="icon-btn"><svg class="icon"><use href="#i-moon"></use></svg></span>
+              <span class="avatar">我</span>
+            </div>
+          </header>
+
+          <div class="app-body">
+            <aside class="compare-sidebar">
+              <nav class="side-nav-list" aria-label="主导航">
+                <span class="nav-item is-active"><svg class="icon"><use href="#i-home"></use></svg>首页</span>
+                <span class="nav-item"><svg class="icon"><use href="#i-grid"></use></svg>模块</span>
+                <span class="nav-item"><svg class="icon"><use href="#i-star"></use></svg>评分</span>
+                <span class="nav-item"><svg class="icon"><use href="#i-bell"></use></svg>消息<span class="nav-dot"></span></span>
+                <span class="nav-item"><svg class="icon"><use href="#i-user"></use></svg>我的</span>
+              </nav>
+              <button class="side-publish" type="button"><svg class="icon"><use href="#i-plus"></use></svg>发布</button>
+              <div class="sidebar-foot">本校认证 · 仅限校园手机号<br />80CC 校园圈</div>
+            </aside>
+
+            <main class="compare-main">
+              <div class="page-title-row">
+                <div>
+                  <h2>发帖墙</h2>
+                  <p>看看同学们都在聊什么</p>
+                </div>
+                <div class="segmented"><span class="is-active">最新</span><span>热门</span></div>
+              </div>
+
+              <div class="announcement">
+                <svg class="icon"><use href="#i-bell"></use></svg>
+                <div>
+                  <strong>期末周图书馆延长开放至 23:30</strong>
+                  <span>12 月 8 日起，凭校园卡入馆。</span>
+                </div>
+              </div>
+
+              <article class="post-card">
+                <div class="post-head">
+                  <span class="avatar">林</span>
+                  <div class="post-author">
+                    <strong>林间晚风</strong>
+                    <div class="post-meta">10 分钟前 · 图书馆</div>
+                  </div>
+                  <span class="post-more">···</span>
+                </div>
+                <p class="post-body">图书馆三楼靠窗的位置，下午四点的光刚好。有人一起自习吗？</p>
+                <div class="post-tags"><span class="tag">自习搭子</span><span class="tag">图书馆</span></div>
+                <div class="post-photo" role="img" aria-label="图书馆窗边的抽象图片"></div>
+                <div class="post-actions">
+                  <span class="liked"><svg class="icon"><use href="#i-heart"></use></svg>12</span>
+                  <span><svg class="icon"><use href="#i-message"></use></svg>3</span>
+                  <span><svg class="icon"><use href="#i-bookmark"></use></svg>收藏</span>
+                </div>
+              </article>
+
+              <article class="post-card">
+                <div class="post-head">
+                  <span class="avatar">陈</span>
+                  <div class="post-author">
+                    <strong>陈屿</strong>
+                    <div class="post-meta">28 分钟前 · 二食堂</div>
+                  </div>
+                  <span class="post-more">···</span>
+                </div>
+                <p class="post-body">出闲置自行车，九成新，毕业带走不方便。价格好商量，可约看车。</p>
+                <div class="post-tags"><span class="tag">闲置</span><span class="tag tag--accent">自行车</span></div>
+                <div class="post-actions">
+                  <span><svg class="icon"><use href="#i-heart"></use></svg>8</span>
+                  <span><svg class="icon"><use href="#i-message"></use></svg>5</span>
+                  <span><svg class="icon"><use href="#i-bookmark"></use></svg>收藏</span>
+                </div>
+              </article>
+            </main>
+
+            <aside class="compare-widgets">
+              <div class="widget-card">
+                <div class="widget-title">今日校园 <span>12.06</span></div>
+                <div class="notice">
+                  <strong>期末周图书馆延长开放至 23:30</strong>
+                  <span>12 月 8 日起，凭校园卡入馆。</span>
+                </div>
+              </div>
+              <div class="widget-card">
+                <div class="widget-title">正在发生 <span>实时</span></div>
+                <div class="rank-row"><span class="rank-no">01</span><strong># 期末周互助</strong><span>128</span></div>
+                <div class="rank-row"><span class="rank-no">02</span><strong># 毕业跳蚤市场</strong><span>96</span></div>
+                <div class="rank-row"><span class="rank-no">03</span><strong># 校园歌手大赛</strong><span>74</span></div>
+              </div>
+              <div class="widget-card">
+                <div class="widget-title">活跃的人 <span>本周</span></div>
+                <div class="people">
+                  <span class="person"><span class="avatar">周</span>周予安</span>
+                  <span class="person"><span class="avatar">许</span>许一</span>
+                  <span class="person"><span class="avatar">阿</span>阿禾</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="brand">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Brand details</p>
+            <h2>只换视觉层</h2>
+          </div>
+          <p>方案 01 不改变信息架构和操作路径，只替换主色、背景、Logo、字重和圆角。下面是两边的具体差异。</p>
+        </div>
+
+        <div class="brand-compare">
+          <article class="brand-card theme-current">
+            <div class="brand-card-head">
+              <div>
+                <h3>现状</h3>
+                <p class="brand-card-sub">暖白 + 青绿，文字字标</p>
+              </div>
+              <span class="brand-card-tag">CURRENT</span>
+            </div>
+            <div class="brand-logo-stage"><span class="logo-current">80CC</span></div>
+            <div class="brand-swatches">
+              <span><i style="background: #0f766e"></i>#0F766E</span>
+              <span><i style="background: #faf9f7"></i>#FAF9F7</span>
+              <span><i style="background: #e6f3f1"></i>#E6F3F1</span>
+              <span><i style="background: #1c1b1a"></i>#1C1B1A</span>
+            </div>
+            <div class="spec-rows">
+              <b>主色</b><span>#0F766E 青绿</span>
+              <b>背景</b><span>#FAF9F7 暖白</span>
+              <b>强调</b><span>基本只有主色，没有第二强调色</span>
+              <b>Logo</b><span>青绿圆角块 + 80CC 文字</span>
+              <b>圆角</b><span>卡片 16 / 控件 10</span>
+              <b>标题</b><span>系统无衬线，700 字重</span>
+            </div>
+          </article>
+
+          <article class="brand-card theme-moss">
+            <div class="brand-card-head">
+              <div>
+                <h3>方案 01 · 青苔</h3>
+                <p class="brand-card-sub">暖纸 + 深青绿，折角便签字标</p>
+              </div>
+              <span class="brand-card-tag">MOSS</span>
+            </div>
+            <div class="brand-logo-stage">
+              <span class="lockup">
+                <span class="mark mark--lg">80</span>
+                <span class="lockup-copy">
+                  <span class="wordmark">80CC</span>
+                  <span class="lockup-tagline">CAMPUS, SLOWLY</span>
+                </span>
+              </span>
+            </div>
+            <div class="brand-swatches">
+              <span><i style="background: #1f5a45"></i>#1F5A45</span>
+              <span><i style="background: #f4f1e8"></i>#F4F1E8</span>
+              <span><i style="background: #c96b3b"></i>#C96B3B</span>
+              <span><i style="background: #1b2a24"></i>#1B2A24</span>
+            </div>
+            <div class="spec-rows">
+              <b>主色</b><span>#1F5A45 深青苔绿</span>
+              <b>背景</b><span>#F4F1E8 暖纸</span>
+              <b>强调</b><span>#C96B3B 柿橙，用于点赞、未读和小提示</span>
+              <b>Logo</b><span>折角便签图形 + 80CC 字标</span>
+              <b>圆角</b><span>卡片 18 / 控件 11</span>
+              <b>标题</b><span>系统无衬线，800 字重、字距更紧</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="mobile">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Mobile</p>
+            <h2>手机上也放一起</h2>
+          </div>
+          <p>移动端结构完全一致，主要看 Logo 在 25px 左右是否还清楚，以及主色在底栏和发布按钮上的重量。</p>
+        </div>
+
+        <div class="mobile-compare">
+          <div class="mobile-compare-col">
+            <div class="mobile-compare-head"><strong>现状</strong><span>文字字标 · 青绿</span></div>
+            <div class="phone compare-phone">
+              <div class="phone-screen theme-current">
+                <div class="phone-status"><span>9:41</span><span class="phone-status-dots"><i></i><i></i><i></i></span></div>
+                <div class="phone-top">
+                  <span class="logo-current">80CC</span>
+                  <span class="phone-search"><svg class="icon"><use href="#i-search"></use></svg>搜索校园内容</span>
+                  <svg class="icon" style="color: var(--muted)"><use href="#i-moon"></use></svg>
+                </div>
+                <div class="phone-feed">
+                  <div class="phone-page-title"><strong>发帖墙</strong><span>最新 · 热门</span></div>
+                  <div class="phone-tabs"><b>最新</b><span>热门</span></div>
+                  <div class="composer">
+                    <span class="avatar avatar--sm">我</span>
+                    <span class="composer-copy">今天想贴点什么？</span>
+                    <span class="composer-btn">发布</span>
+                  </div>
+                  <article class="post-card">
+                    <div class="post-head">
+                      <span class="avatar avatar--sm">林</span>
+                      <div class="post-author"><strong>林间晚风</strong><div class="post-meta">10 分钟前 · 图书馆</div></div>
+                      <span class="post-more">···</span>
+                    </div>
+                    <p class="post-body">图书馆三楼靠窗的位置，下午四点的光刚好。有人一起自习吗？</p>
+                    <div class="post-tags"><span class="tag">自习搭子</span><span class="tag">图书馆</span></div>
+                    <div class="post-photo" role="img" aria-label="图书馆窗边的抽象图片"></div>
+                    <div class="post-actions"><span class="liked"><svg class="icon"><use href="#i-heart"></use></svg>12</span><span><svg class="icon"><use href="#i-message"></use></svg>3</span></div>
+                  </article>
+                </div>
+                <nav class="phone-nav" aria-label="移动端导航">
+                  <span class="phone-nav-item is-active"><svg class="icon"><use href="#i-home"></use></svg>首页</span>
+                  <span class="phone-nav-item"><svg class="icon"><use href="#i-grid"></use></svg>模块</span>
+                  <span class="phone-nav-publish"><svg class="icon"><use href="#i-plus"></use></svg></span>
+                  <span class="phone-nav-item"><svg class="icon"><use href="#i-bell"></use></svg>消息</span>
+                  <span class="phone-nav-item"><svg class="icon"><use href="#i-user"></use></svg>我的</span>
+                </nav>
+              </div>
+            </div>
+          </div>
+
+          <div class="mobile-compare-col">
+            <div class="mobile-compare-head"><strong>方案 01 · 青苔</strong><span>折角便签 · 深青绿</span></div>
+            <div class="phone compare-phone">
+              <div class="phone-screen theme-moss">
+                <div class="phone-status"><span>9:41</span><span class="phone-status-dots"><i></i><i></i><i></i></span></div>
+                <div class="phone-top">
+                  <span class="lockup logo-moss">
+                    <span class="mark">80</span>
+                    <span class="lockup-copy"><span class="wordmark">80CC</span></span>
+                  </span>
+                  <span class="phone-search"><svg class="icon"><use href="#i-search"></use></svg>搜索校园内容</span>
+                  <svg class="icon" style="color: var(--muted)"><use href="#i-moon"></use></svg>
+                </div>
+                <div class="phone-feed">
+                  <div class="phone-page-title"><strong>发帖墙</strong><span>最新 · 热门</span></div>
+                  <div class="phone-tabs"><b>最新</b><span>热门</span></div>
+                  <div class="composer">
+                    <span class="avatar avatar--sm">我</span>
+                    <span class="composer-copy">今天想贴点什么？</span>
+                    <span class="composer-btn">发布</span>
+                  </div>
+                  <article class="post-card">
+                    <div class="post-head">
+                      <span class="avatar avatar--sm">林</span>
+                      <div class="post-author"><strong>林间晚风</strong><div class="post-meta">10 分钟前 · 图书馆</div></div>
+                      <span class="post-more">···</span>
+                    </div>
+                    <p class="post-body">图书馆三楼靠窗的位置，下午四点的光刚好。有人一起自习吗？</p>
+                    <div class="post-tags"><span class="tag">自习搭子</span><span class="tag">图书馆</span></div>
+                    <div class="post-photo" role="img" aria-label="图书馆窗边的抽象图片"></div>
+                    <div class="post-actions"><span class="liked"><svg class="icon"><use href="#i-heart"></use></svg>12</span><span><svg class="icon"><use href="#i-message"></use></svg>3</span></div>
+                  </article>
+                </div>
+                <nav class="phone-nav" aria-label="移动端导航">
+                  <span class="phone-nav-item is-active"><svg class="icon"><use href="#i-home"></use></svg>首页</span>
+                  <span class="phone-nav-item"><svg class="icon"><use href="#i-grid"></use></svg>模块</span>
+                  <span class="phone-nav-publish"><svg class="icon"><use href="#i-plus"></use></svg></span>
+                  <span class="phone-nav-item"><svg class="icon"><use href="#i-bell"></use></svg>消息</span>
+                  <span class="phone-nav-item"><svg class="icon"><use href="#i-user"></use></svg>我的</span>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="diff">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">What changes</p>
+            <h2>差在哪</h2>
+          </div>
+          <p>不是换一套布局，而是把现有的颜色、Logo 和字重换掉。落地时可以只改 token 和 Logo，不动页面结构。</p>
+        </div>
+
+        <div class="diff-table">
+          <div class="diff-row diff-row--head"><b>维度</b><b>现状</b><b>方案 01</b></div>
+          <div class="diff-row"><b>整体色温</b><span>偏冷、偏工具，青绿只做功能色</span><span><strong>更暖、更像纸</strong>，青绿变成品牌色</span></div>
+          <div class="diff-row"><b>主色</b><span>#0F766E，亮青绿</span><span><strong>#1F5A45</strong>，更深的青苔绿</span></div>
+          <div class="diff-row"><b>强调色</b><span>没有明确的第二强调色</span><span><strong>#C96B3B 柿橙</strong>，只做点赞、未读、小提示</span></div>
+          <div class="diff-row"><b>Logo</b><span>青绿圆角块 + 文字，识别靠字</span><span><strong>折角便签图形 + 字标</strong>，16px 也能认</span></div>
+          <div class="diff-row"><b>排版</b><span>700 字重，偏常规</span><span><strong>800 字重、字距更紧</strong>，标题更有精神</span></div>
+          <div class="diff-row"><b>圆角</b><span>16 / 10，偏克制</span><span>18 / 11，<strong>更柔和</strong>一点</span></div>
+          <div class="diff-row"><b>主要风险</b><span>主题偏淡，品牌记忆弱</span><span>需要同步检查深色模式、对比度和后台页面</span></div>
+        </div>
+
+        <div class="recommend">
+          <div class="recommend-card">
+            <h3>落地建议</h3>
+            <p>先只替换前台 token：`brand`、`background`、`brand-soft`、`ring`，再把 Logo 换成折角便签版本。跑一轮浅色/深色对比度和 375/1440 巡检，确认后再同步后台登录页。</p>
+          </div>
+          <div class="recommend-card recommend-card--brand">
+            <h3>方案 01 · 青苔</h3>
+            <p>保留现有布局，换成更深的青绿、暖纸底和柿橙强调。适合“不想大改结构，但想摆脱工具感”的版本。</p>
+            <a class="btn" href="moss.html">打开完整原型 →</a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="compare-footer">
+        <span>对比页使用同一组示例内容，仅用于视觉比较，不代表线上数据。</span>
+        <span><a href="index.html">返回全部方向</a> · 当前产品仅内网预览</span>
+      </footer>
+    </main>
+
+    <script>
+      (() => {
+        const app = document.getElementById("compareApp");
+        const label = document.getElementById("viewLabel");
+        const buttons = [...document.querySelectorAll(".view-switch button")];
+        function setView(view) {
+          app.classList.toggle("theme-current", view === "current");
+          app.classList.toggle("theme-moss", view === "moss");
+          buttons.forEach((button) => {
+            const active = button.dataset.view === view;
+            button.classList.toggle("is-active", active);
+            button.setAttribute("aria-pressed", String(active));
+          });
+          label.textContent = view === "moss" ? "正在看：方案 01 · 青苔" : "正在看：现状";
+        }
+        buttons.forEach((button) => {
+          button.addEventListener("click", () => setView(button.dataset.view));
+        });
+      })();
+    </script>
+  </body>
+</html>
