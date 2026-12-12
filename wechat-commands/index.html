@@ -733,6 +733,7 @@ const menuRows = [
   { n: '', t: '发帖', d: '标题 · 正文 · 发布' },
   { n: '', t: '发布失物', d: '寻物 · 招领' },
   { n: '', t: '申请评分对象', d: '食堂 · 课程 · 设施' },
+  { n: '', t: '消息', d: '通知 · 审核结果' },
 ];
 
 const b = (text) => ({ kind: 'bot', text });
@@ -769,7 +770,8 @@ const groups = [
     desc: '今天直接发图，不做摘要二次选择；没有新内容或部分卡片失败时只回一条短文本。',
     cases: [
       { name: '成功', input: '今天', expect: '文字头 + 卡片按 01/05 顺序', messages: [tm('今天 10:26'), u('今天'), b('今天 · 5 条'), post(), product(), lost()] },
-      { name: '没有新内容', input: '今天', expect: '不生成卡片', messages: [u('今天'), b('今天没有新内容。')] },
+      { name: '没有新内容', input: '今天', expect: '提示重看今天', messages: [u('今天'), b('今天没有新内容。\n回复「重看今天」可重看。')] },
+      { name: '重看今天', input: '重看今天', expect: '重新发送全部卡片', messages: [u('重看今天'), b('今天共 · 5 条'), post(), product(), lost()] },
       { name: '评论超过 50 条', input: '今天', expect: '卡片折叠 + 网页链接', messages: [u('今天'), b('今天 · 1 条'), post('帖子 28', '评论28', '01 / 01', 61), b('完整评论请到网页查看：\nhttp://192.168.1.50:5173/posts/28')] },
       { name: '部分卡片失败', input: '今天', expect: '已发送的保留，其余下次补发', messages: [u('今天'), b('今天 · 5 条'), b('有 2 张卡片未发出，回复「今天」重试。')] },
     ],
@@ -895,6 +897,15 @@ const groups = [
     ],
   },
   {
+    id: 'messages', name: '消息', short: '未读 / 已读 / 空',
+    desc: '消息命令只做通知列表；回复「已读」全部已读。审核结果和评论通知都在这里兜底，不依赖推送是否送达。',
+    cases: [
+      { name: '未读消息', input: '消息', expect: '最近 10 条通知', messages: [u('消息'), b('消息 · 未读\n\n· 有人评论了你的帖子 28（未读）\n  小林：第三个窗口看着不错。\n  10:31\n\n· 帖子 28 已通过审核（未读）\n  10:28')] },
+      { name: '全部已读', input: '已读', expect: '标记全部已读并刷新列表', messages: [u('已读'), b('已全部标记为已读。'), b('消息\n\n· 有人评论了你的帖子 28\n  小林：第三个窗口看着不错。\n  10:31')] },
+      { name: '没有消息', input: '消息', expect: '空状态', messages: [u('消息'), b('暂时没有新消息。')] },
+    ],
+  },
+  {
     id: 'push', name: '消息推送', short: '评论 / 审核 / 处罚',
     desc: '推送是自动消息，不需要命令；只推评论、审核结果、处罚等关键事件，网页已读后不再推。',
     cases: [
@@ -958,7 +969,7 @@ function render() {
   document.getElementById('group-desc').textContent = g.desc;
   document.getElementById('group-count').textContent = `${g.cases.length} 个状态`;
   casesEl.innerHTML = g.cases.map((c, i) => phone(c, i)).join('');
-  document.getElementById('coverage').innerHTML = `<b>覆盖：</b>${groups.map(x => `${esc(x.name)}（${x.cases.length}）`).join(' · ')}<br><b>统一编号：</b>帖子 <code>28</code> · 商品 <code>5</code> · 失物 <code>5</code> · 评分对象 <code>7</code>。不包含搜索、我的、回复评论。<br><b>闭环结论：</b>命令级成功/空/失败/取消/限额都有出口；审核结果当前依赖消息推送，推送失败时没有 Bot 内查询入口。<br><b>待确认：</b>「今天」无新内容后是否保留「重看今天」；是否增加一个隐藏的「状态」查询。`;
+  document.getElementById('coverage').innerHTML = `<b>覆盖：</b>${groups.map(x => `${esc(x.name)}（${x.cases.length}）`).join(' · ')}<br><b>统一编号：</b>帖子 <code>28</code> · 商品 <code>5</code> · 失物 <code>5</code> · 评分对象 <code>7</code>。不包含搜索、我的、回复评论。<br><b>闭环结论：</b>命令级成功/空/失败/取消/限额都有出口；审核结果可通过「消息」查看，「今天」无新内容时可用「重看今天」重看。`;
 }
 render();
 </script>
