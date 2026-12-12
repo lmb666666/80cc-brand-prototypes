@@ -328,12 +328,49 @@
   .theme-poster .bar i { background: #3f6b54; }
   .theme-poster .rating-title { font-size: 50px; line-height: 1.2; font-weight: 800; letter-spacing: -.04em; padding: 26px 36px 6px; }
 
+
+  .legacy-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 22px;
+  }
+  .legacy-item { color: inherit; text-decoration: none; display: block; }
+  .legacy-shot { position: relative; display: block; }
+  .legacy-shot img {
+    display: block; width: 100%; height: auto; border-radius: 10px;
+    border: 1px solid rgba(37,36,31,.16); background: #fff;
+    box-shadow: 0 8px 24px rgba(37,36,31,.08);
+  }
+  .legacy-item:hover .legacy-shot img { border-color: rgba(37,36,31,.4); }
+  .legacy-tag {
+    position: absolute; top: 10px; left: 10px;
+    padding: 5px 8px; border-radius: 999px;
+    background: rgba(251,247,238,.94); color: #3f4a40;
+    font: 600 10px/1 var(--mono); letter-spacing: .05em;
+  }
+  .legacy-item.is-current .legacy-shot img { outline: 3px solid #3f6b54; outline-offset: 2px; }
+  .legacy-item.is-current .legacy-tag { background: #3f6b54; color: #fbf7ee; }
+  .legacy-meta { display: block; padding: 10px 2px 0; }
+  .legacy-meta b { display: block; font-size: 15px; letter-spacing: -.02em; }
+  .legacy-meta span { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+  .all-table { margin-top: 34px; border-top: 1px solid rgba(37,36,31,.16); overflow-x: auto; }
+  .all-table table { width: 100%; border-collapse: collapse; min-width: 760px; }
+  .all-table th, .all-table td {
+    padding: 12px 12px 12px 0; text-align: left; vertical-align: top;
+    border-bottom: 1px solid rgba(37,36,31,.1); font-size: 13px; line-height: 1.5;
+  }
+  .all-table th { font: 600 10px/1 var(--mono); letter-spacing: .12em; color: #7c776b; text-transform: uppercase; }
+  .all-table td:first-child { font: 600 12px/1 var(--mono); color: #5b6d60; white-space: nowrap; }
+  .all-table .muted { color: #77736a; }
+  .all-table .status { display: inline-block; padding: 4px 8px; border-radius: 999px; background: #eef1e9; font-size: 11px; }
+  .all-table .status.live { background: #3f6b54; color: #fbf7ee; }
+
   .footer-note {
     margin-top: 80px; padding-top: 24px; border-top: 1px solid rgba(37,36,31,.16);
     color: #77736a; font-size: 13px; line-height: 1.8;
   }
 
   @media (max-width: 1000px) {
+    .legacy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
     .page { padding: 34px 18px 80px; }
     h1.page-title { font-size: 38px; }
     .overview { grid-template-columns: 360px; gap: 30px; }
@@ -346,6 +383,8 @@
     .mini-grid .preview .card { zoom: .30; }
   }
   @media (max-width: 420px) {
+    .legacy-grid { grid-template-columns: 1fr; }
+
     .page { padding: 26px 14px 64px; }
     h1.page-title { font-size: 32px; }
     .overview { grid-template-columns: 336px; }
@@ -357,14 +396,15 @@
 <body>
 <main class="page">
   <header class="page-head">
-    <div class="eyebrow">80CC · WeChat Card Direction</div>
+    <div class="eyebrow">80CC · 12 Card Directions</div>
     <h1 class="page-title">把卡片从“黑底长图”<br>换成会呼吸的纸张</h1>
-    <p>四套浅色方向，同一组真实内容对比。所有卡片按 1200px 原始宽度设计，页面上以微信手机宽度等比预览；重点看标题层级、图片占比、评论区可读性和商品/失物的操作感。</p>
+    <p>本轮 4 套浅色方向 + 上一轮 8 套全部收进同一页。所有卡片按 1200px 原始宽度设计，页面上以微信手机宽度等比预览；重点看标题层级、图片占比、评论区可读性和商品/失物的操作感。</p>
     <nav class="jump">
       <a href="#paper"><b>A</b> 纸页</a>
       <a href="#journal"><b>B</b> 青苔手帐</a>
       <a href="#brief"><b>C</b> 雾白简报</a>
       <a href="#poster"><b>D</b> 青苔海报</a>
+      <a href="#legacy"><b>旧 A–H</b> 上一轮</a>
     </nav>
   </header>
 
@@ -469,6 +509,74 @@
       <div class="preview"><article class="card theme-poster mini product" data-product></article></div>
       <div class="preview"><article class="card theme-poster mini lost" data-lost></article></div>
       <div class="preview"><article class="card theme-poster mini rating" data-rating></article></div>
+    </div>
+  </section>
+
+
+  <section class="scheme" id="legacy">
+    <div class="scheme-head">
+      <div>
+        <h2>上一轮 · A–H</h2>
+        <p>上一轮 8 套只做了帖子卡，这次全部原样收进来，方便和本轮 4 套放在同一页对比。点任意一张进入旧页面看对应方案。</p>
+        <div class="chips">
+          <span class="chip">旧 A–G 全部为浅色</span>
+          <span class="chip">旧 H 为当前生产版</span>
+        </div>
+      </div>
+      <div class="note">旧页的图片是渐变占位，只用于比较版式；本轮新方案使用真实照片。</div>
+    </div>
+    <div class="legacy-grid">
+      <a class="legacy-item" href="https://lmb666666.github.io/80cc-brand-prototypes/bot-cards/#a" target="_blank" rel="noreferrer">
+        <span class="legacy-shot"><img src="assets/legacy-a.jpg" alt="旧方案 A 纸笺"><span class="legacy-tag">旧 A</span></span>
+        <span class="legacy-meta"><b>A · 纸笺</b><span>暖纸、细边框、最稳</span></span>
+      </a>
+      <a class="legacy-item" href="https://lmb666666.github.io/80cc-brand-prototypes/bot-cards/#b" target="_blank" rel="noreferrer">
+        <span class="legacy-shot"><img src="assets/legacy-b.jpg" alt="旧方案 B 青苔档案"><span class="legacy-tag">旧 B</span></span>
+        <span class="legacy-meta"><b>B · 青苔档案</b><span>顶部色带、编号评论</span></span>
+      </a>
+      <a class="legacy-item" href="https://lmb666666.github.io/80cc-brand-prototypes/bot-cards/#c" target="_blank" rel="noreferrer">
+        <span class="legacy-shot"><img src="assets/legacy-c.jpg" alt="旧方案 C 留白阅读"><span class="legacy-tag">旧 C</span></span>
+        <span class="legacy-meta"><b>C · 留白阅读</b><span>去边框、大字号、留白</span></span>
+      </a>
+      <a class="legacy-item" href="https://lmb666666.github.io/80cc-brand-prototypes/bot-cards/#d" target="_blank" rel="noreferrer">
+        <span class="legacy-shot"><img src="assets/legacy-d.jpg" alt="旧方案 D 柿橙点睛"><span class="legacy-tag">旧 D</span></span>
+        <span class="legacy-meta"><b>D · 柿橙点睛</b><span>青苔骨架 + 柿橙提示</span></span>
+      </a>
+      <a class="legacy-item" href="https://lmb666666.github.io/80cc-brand-prototypes/bot-cards/#e" target="_blank" rel="noreferrer">
+        <span class="legacy-shot"><img src="assets/legacy-e.jpg" alt="旧方案 E 青苔票根"><span class="legacy-tag">旧 E</span></span>
+        <span class="legacy-meta"><b>E · 青苔票根</b><span>票根分区、等宽元信息</span></span>
+      </a>
+      <a class="legacy-item" href="https://lmb666666.github.io/80cc-brand-prototypes/bot-cards/#f" target="_blank" rel="noreferrer">
+        <span class="legacy-shot"><img src="assets/legacy-f.jpg" alt="旧方案 F 讨论优先"><span class="legacy-tag">旧 F</span></span>
+        <span class="legacy-meta"><b>F · 讨论优先</b><span>压缩正文、放大评论区</span></span>
+      </a>
+      <a class="legacy-item" href="https://lmb666666.github.io/80cc-brand-prototypes/bot-cards/#g" target="_blank" rel="noreferrer">
+        <span class="legacy-shot"><img src="assets/legacy-g.jpg" alt="旧方案 G 封面故事"><span class="legacy-tag">旧 G</span></span>
+        <span class="legacy-meta"><b>G · 封面故事</b><span>大图开场、杂志式标题</span></span>
+      </a>
+      <a class="legacy-item is-current" href="https://lmb666666.github.io/80cc-brand-prototypes/bot-cards/#h" target="_blank" rel="noreferrer">
+        <span class="legacy-shot"><img src="assets/legacy-h.jpg" alt="旧方案 H 夜读"><span class="legacy-tag">当前生产</span></span>
+        <span class="legacy-meta"><b>H · 夜读</b><span>暖炭底、米白字（本次要替换）</span></span>
+      </a>
+    </div>
+    <div class="all-table" aria-label="全部方案统计">
+      <table>
+        <thead><tr><th>编号</th><th>方案</th><th>底色 / 字体</th><th>特点</th><th>状态</th></tr></thead>
+        <tbody>
+          <tr><td>新 A</td><td>纸页</td><td class="muted">暖纸 / 宋体标题</td><td class="muted">刊物感，长帖和评论最好读</td><td><span class="status">本轮候选</span></td></tr>
+          <tr><td>新 B</td><td>青苔手帐</td><td class="muted">浅青 / 圆角</td><td class="muted">亲和、适合商品与失物</td><td><span class="status">本轮候选</span></td></tr>
+          <tr><td>新 C</td><td>雾白简报</td><td class="muted">白底 / 网格</td><td class="muted">最清楚、最现代，偏冷</td><td><span class="status">本轮候选</span></td></tr>
+          <tr><td>新 D</td><td>青苔海报</td><td class="muted">奶油 / 色块</td><td class="muted">冲击力强，适合活动与精选</td><td><span class="status">本轮候选</span></td></tr>
+          <tr><td>旧 A</td><td>纸笺</td><td class="muted">暖纸 / 细边框</td><td class="muted">稳定、信息密度适中</td><td><span class="status">上轮</span></td></tr>
+          <tr><td>旧 B</td><td>青苔档案</td><td class="muted">色带 / 编号</td><td class="muted">长帖、多图分区清楚</td><td><span class="status">上轮</span></td></tr>
+          <tr><td>旧 C</td><td>留白阅读</td><td class="muted">无边框 / 大字号</td><td class="muted">最容易读，密度最低</td><td><span class="status">上轮</span></td></tr>
+          <tr><td>旧 D</td><td>柿橙点睛</td><td class="muted">青苔 + 柿橙</td><td class="muted">比 A 活跃，颜色更多</td><td><span class="status">上轮</span></td></tr>
+          <tr><td>旧 E</td><td>青苔票根</td><td class="muted">票根 / 等宽</td><td class="muted">记录感强，适合单件事</td><td><span class="status">上轮</span></td></tr>
+          <tr><td>旧 F</td><td>讨论优先</td><td class="muted">浅青 / 讨论区</td><td class="muted">评论比正文更突出</td><td><span class="status">上轮</span></td></tr>
+          <tr><td>旧 G</td><td>封面故事</td><td class="muted">大图 / 杂志</td><td class="muted">适合好图和强标题</td><td><span class="status">上轮</span></td></tr>
+          <tr><td>旧 H</td><td>夜读</td><td class="muted">暖炭 / 米白字</td><td class="muted">当前生产版，本次要替换</td><td><span class="status live">当前生产</span></td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
