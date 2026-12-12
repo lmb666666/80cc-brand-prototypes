@@ -63,13 +63,9 @@
   .author-line b { display: block; font-size: 28px; line-height: 1.2; }
   .author-line time { display: block; margin-top: 5px; font-size: 22px; color: #7b8d80; }
   .top-right { display: flex; align-items: center; gap: 22px; flex: none; }
-  .brand { display: inline-flex; align-items: center; gap: 14px; font-size: 27px; font-weight: 800; color: var(--brand); letter-spacing: -.04em; }
-  .mark {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 52px; height: 52px; border-radius: 16px; background: var(--yellow);
-    color: var(--brand); font-size: 17px; font-weight: 800; letter-spacing: -.07em;
-    transform: rotate(-3deg);
-  }
+  .brand { display: inline-flex; align-items: center; gap: 12px; }
+  .brand-svg { display: block; width: 52px; height: 52px; flex: none; }
+  .brand-wordmark { color: #1b2a24; font-size: 29px; font-weight: 800; letter-spacing: -.05em; line-height: 1; }
   .id-badge {
     display: inline-flex; align-items: center; justify-content: center;
     padding: 10px 16px; border-radius: 13px; background: var(--yellow); color: #5d5227;
@@ -224,7 +220,15 @@
     { name: "操场夜跑", meta: "校园活动 · 4 人", score: "8.6", width: "86%" }
   ];
 
-  const brand = () => `<div class="brand"><span class="mark">80</span><span>80CC</span></div>`;
+  const brand = () => `
+    <span class="brand" aria-hidden="true">
+      <svg class="brand-svg" viewBox="0 0 48 48" role="presentation">
+        <path d="M14.4 0H33.6A14.4 14.4 0 0 1 48 14.4V44.16A3.84 3.84 0 0 1 44.16 48H14.4A14.4 14.4 0 0 1 0 33.6V14.4A14.4 14.4 0 0 1 14.4 0Z" fill="#1f5a45"/>
+        <path d="M35.52 48L48 35.52V48Z" fill="#c96b3b"/>
+        <text x="24" y="31" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif" font-size="22.1" font-weight="900" letter-spacing="-1.4" fill="#fffcf5">80</text>
+      </svg>
+      <span class="brand-wordmark">80CC</span>
+    </span>`;
 
   const topRow = (left, right) => `
     <div class="topline">
