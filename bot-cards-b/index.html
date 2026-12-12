@@ -72,8 +72,8 @@
     font: 700 28px/1 var(--mono); letter-spacing: .02em; transform: rotate(1.5deg);
     white-space: nowrap;
   }
-  h1.title { margin: 28px 0 18px; font-size: 60px; line-height: 1.25; font-weight: 800; letter-spacing: -.045em; }
-  .byline { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+  h1.title { margin: 0 0 18px; font-size: 60px; line-height: 1.25; font-weight: 800; letter-spacing: -.045em; }
+  .byline { display: flex; align-items: center; gap: 14px; margin: 26px 0 12px; }
   .avatar {
     display: inline-flex; align-items: center; justify-content: center;
     width: 58px; height: 58px; border-radius: 18px; background: var(--soft);
@@ -152,7 +152,7 @@
   <header class="head">
     <div class="eyebrow">80CC · Scheme B</div>
     <h1>青苔手帐 · 全类型预览</h1>
-    <p>帖子按「标题 → 正文 → 图片 → 评论」重排；编号统一在右上角；去掉右上角栏目小字、右下角字标、左下角操作按钮和评论数，只保留赞数。</p>
+    <p>帖子按「作者 → 标题 → 正文 → 图片 → 评论」重排；编号统一在右上角；去掉右上角栏目小字、右下角字标、左下角操作按钮和评论数，只保留赞数。</p>
     <div class="chips">
       <span class="chip"><i style="background:#fbfcf6"></i>#FBFCF6</span>
       <span class="chip"><i style="background:#eaf2e6"></i>#EAF2E6</span>
@@ -162,7 +162,7 @@
       <span class="chip"><i style="background:#d9774a"></i>#D9774A</span>
     </div>
     <div class="rules">
-      <span><b>结构</b> 标题 → 作者 → 正文 → 图片/视频 → 评论</span>
+      <span><b>结构</b> 作者 → 标题 → 正文 → 图片/视频 → 评论</span>
       <span><b>编号</b> 只在右上角出现一次</span>
       <span><b>底部</b> 无按钮、无字标，卡片到评论结束</span>
     </div>
@@ -253,12 +253,12 @@
 
   const postCard = (media) => `
     ${cardTop("帖子 #28")}
-    <h1 class="title">${post.title}</h1>
     <div class="byline">
       <span class="avatar">${post.avatar}</span>
       <div><b>${post.author}</b><time>${post.time}</time></div>
       <span class="stats">${post.likes}</span>
     </div>
+    <h1 class="title">${post.title}</h1>
     <p class="body">${post.body}</p>
     ${media}
     ${comments()}`;
