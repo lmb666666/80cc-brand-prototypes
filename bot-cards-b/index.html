@@ -50,6 +50,7 @@
   .slot figcaption span { font-size: 12px; color: var(--muted); }
   .preview { width: 408px; }
   .preview .card { zoom: .34; }
+  .static-card { display: block; width: 100%; height: auto; border-radius: 15px; box-shadow: 0 16px 44px rgba(30,58,44,.13); }
 
   .card {
     width: 1200px; color: var(--ink); font-family: var(--sans);
@@ -161,7 +162,7 @@
     <div class="rules">
       <span><b>结构</b> 顶行：作者 · 赞数 · 编号；下面：标题 → 正文 → 图片/视频 → 评论</span>
       <span><b>品牌</b> 帖子/商品/失物不出现；评分榜/评分动态保留 80CC</span>
-      <span><b>底部</b> 无按钮，卡片到评论结束</span>
+      <span><b>底部</b> 无按钮；菜单改为图片</span>
     </div>
   </header>
 
@@ -169,10 +170,11 @@
     <figure class="slot"><figcaption><b>帖子 · 3 图</b><span>图片在正文下</span></figcaption><div class="preview"><article class="card post" data-post3></article></div></figure>
     <figure class="slot"><figcaption><b>帖子 · 单图 / 视频</b><span>封面在正文下</span></figcaption><div class="preview"><article class="card post" data-post1></article></div></figure>
     <figure class="slot"><figcaption><b>帖子 · 纯文字</b><span>无媒体</span></figcaption><div class="preview"><article class="card post text-only" data-posttext></article></div></figure>
-    <figure class="slot"><figcaption><b>商品</b><span>图片在描述下</span></figcaption><div class="preview"><article class="card mini" data-product></article></div></figure>
-    <figure class="slot"><figcaption><b>失物招领</b><span>图片在描述下</span></figcaption><div class="preview"><article class="card mini" data-lost></article></div></figure>
+    <figure class="slot"><figcaption><b>商品</b><span>类型、联系方式、图片</span></figcaption><div class="preview"><img class="static-card" src="assets/product-final.jpg" alt="商品卡"></div></figure>
+    <figure class="slot"><figcaption><b>失物招领</b><span>类型、联系方式、处置</span></figcaption><div class="preview"><img class="static-card" src="assets/lost-final.jpg" alt="失物卡"></div></figure>
     <figure class="slot"><figcaption><b>评分榜</b><span>编号在右上角</span></figcaption><div class="preview"><article class="card mini" data-board></article></div></figure>
     <figure class="slot"><figcaption><b>评分动态</b><span>新对象与分数变化</span></figcaption><div class="preview"><article class="card mini" data-digest></article></div></figure>
+    <figure class="slot"><figcaption><b>菜单</b><span>发图片，不再发文字</span></figcaption><div class="preview"><img class="static-card" src="assets/menu.jpg" alt="图片菜单"></div></figure>
   </section>
 </main>
 
@@ -321,8 +323,6 @@
   document.querySelector('[data-post3]').innerHTML = postCard(media3());
   document.querySelector('[data-post1]').innerHTML = postCard(media1());
   document.querySelector('[data-posttext]').innerHTML = postCard("");
-  document.querySelector('[data-product]').innerHTML = productCard();
-  document.querySelector('[data-lost]').innerHTML = lostCard();
   document.querySelector('[data-board]').innerHTML = boardCard();
   document.querySelector('[data-digest]').innerHTML = digestCard();
 </script>
