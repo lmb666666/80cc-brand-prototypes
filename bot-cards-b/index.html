@@ -58,29 +58,23 @@
   }
   .card img { display: block; }
   .card h1, .card h2, .card p { margin: 0; }
-  .topline { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
-  .brand { display: inline-flex; align-items: center; gap: 14px; font-size: 27px; font-weight: 800; color: var(--brand); letter-spacing: -.04em; }
-  .mark {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 52px; height: 52px; border-radius: 16px; background: var(--yellow);
-    color: var(--brand); font-size: 17px; font-weight: 800; letter-spacing: -.07em;
-    transform: rotate(-3deg);
-  }
+  .topline { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .author-line { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .author-line b { display: block; font-size: 28px; line-height: 1.2; }
+  .author-line time { display: block; margin-top: 5px; font-size: 22px; color: #7b8d80; }
+  .top-right { display: flex; align-items: center; gap: 22px; flex: none; }
   .id-badge {
     display: inline-flex; align-items: center; justify-content: center;
     padding: 10px 16px; border-radius: 13px; background: var(--yellow); color: #5d5227;
     font: 700 28px/1 var(--mono); letter-spacing: .02em; transform: rotate(1.5deg);
     white-space: nowrap;
   }
-  h1.title { margin: 0 0 18px; font-size: 60px; line-height: 1.25; font-weight: 800; letter-spacing: -.045em; }
-  .byline { display: flex; align-items: center; gap: 14px; margin: 26px 0 12px; }
+  h1.title { margin: 26px 0 18px; font-size: 60px; line-height: 1.25; font-weight: 800; letter-spacing: -.045em; }
   .avatar {
     display: inline-flex; align-items: center; justify-content: center;
     width: 58px; height: 58px; border-radius: 18px; background: var(--soft);
     color: var(--brand); font-size: 24px; font-weight: 800; flex: none;
   }
-  .byline b { display: block; font-size: 28px; line-height: 1.2; }
-  .byline time { display: block; margin-top: 5px; font-size: 22px; color: #7b8d80; }
   .stats { margin-left: auto; font: 600 22px/1 var(--mono); color: #6f8274; letter-spacing: .02em; }
   .body { font-size: 31px; line-height: 1.8; color: #3d5548; margin-bottom: 28px; }
 
@@ -152,7 +146,7 @@
   <header class="head">
     <div class="eyebrow">80CC · Scheme B</div>
     <h1>青苔手帐 · 全类型预览</h1>
-    <p>帖子按「作者 → 标题 → 正文 → 图片 → 评论」重排；编号统一在右上角；去掉右上角栏目小字、右下角字标、左下角操作按钮和评论数，只保留赞数。</p>
+    <p>帖子顶行只放作者、赞数、编号；不显示 logo / 品牌字标；正文后接图片和评论，去掉底部按钮和评论数。</p>
     <div class="chips">
       <span class="chip"><i style="background:#fbfcf6"></i>#FBFCF6</span>
       <span class="chip"><i style="background:#eaf2e6"></i>#EAF2E6</span>
@@ -162,9 +156,9 @@
       <span class="chip"><i style="background:#d9774a"></i>#D9774A</span>
     </div>
     <div class="rules">
-      <span><b>结构</b> 作者 → 标题 → 正文 → 图片/视频 → 评论</span>
-      <span><b>编号</b> 只在右上角出现一次</span>
-      <span><b>底部</b> 无按钮、无字标，卡片到评论结束</span>
+      <span><b>结构</b> 顶行：作者 · 赞数 · 编号；下面：标题 → 正文 → 图片/视频 → 评论</span>
+      <span><b>品牌</b> 卡片内不出现 logo / 80CC 字标</span>
+      <span><b>底部</b> 无按钮，卡片到评论结束</span>
     </div>
   </header>
 
@@ -197,19 +191,21 @@
   };
 
   const product = {
+    seller: "阿青",
     title: "台灯，暖光可调",
     type: "出售",
     image: "assets/lamp.jpg",
     price: "¥30",
-    meta: "阿青 · 今天 09:12",
+    meta: "出售 · 九成新",
     desc: "宿舍搬走，九成新。三档暖光，送一个备用灯泡。"
   };
 
   const lost = {
+    publisher: "阿青",
     title: "黑色水杯",
     type: "招领",
     image: "assets/cup.jpg",
-    meta: "图书馆四楼 · 今天 14:10",
+    meta: "图书馆四楼 · 招领",
     desc: "杯身有白色贴纸，放在四楼靠窗第二排。"
   };
 
@@ -221,10 +217,16 @@
     { name: "操场夜跑", meta: "校园活动 · 4 人", score: "8.6", width: "86%" }
   ];
 
-  const cardTop = (id) => `
+  const topRow = (left, right) => `
     <div class="topline">
-      <div class="brand"><span class="mark">80</span><span>80CC</span></div>
-      <div class="id-badge">${id}</div>
+      <div class="left">${left}</div>
+      <div class="top-right">${right}</div>
+    </div>`;
+
+  const author = (name, avatar, time) => `
+    <div class="author-line">
+      <span class="avatar">${avatar}</span>
+      <div><b>${name}</b><time>${time}</time></div>
     </div>`;
 
   const comments = () => `
@@ -252,19 +254,14 @@
     </div>`;
 
   const postCard = (media) => `
-    ${cardTop("帖子 #28")}
-    <div class="byline">
-      <span class="avatar">${post.avatar}</span>
-      <div><b>${post.author}</b><time>${post.time}</time></div>
-      <span class="stats">${post.likes}</span>
-    </div>
+    ${topRow(author(post.author, post.avatar, post.time), `<span class="stats">${post.likes}</span><span class="id-badge">帖子 #28</span>`)}
     <h1 class="title">${post.title}</h1>
     <p class="body">${post.body}</p>
     ${media}
     ${comments()}`;
 
   const productCard = () => `
-    ${cardTop("商品 #5")}
+    ${topRow(author(product.seller, "青", "今天 09:12"), `<span class="id-badge">商品 #5</span>`)}
     <h2>${product.title}</h2>
     <div class="price">${product.price}</div>
     <div class="mini-meta">${product.meta}</div>
@@ -272,14 +269,14 @@
     <div class="mini-media"><img src="${product.image}" alt=""><span class="tag">${product.type}</span></div>`;
 
   const lostCard = () => `
-    ${cardTop("失物 #5")}
+    ${topRow(author(lost.publisher, "青", "今天 14:10"), `<span class="id-badge">失物 #5</span>`)}
     <h2>${lost.title}</h2>
     <div class="mini-meta">${lost.meta}</div>
     <p class="mini-desc">${lost.desc}</p>
     <div class="mini-media"><img src="${lost.image}" alt=""><span class="tag">${lost.type}</span></div>`;
 
   const boardCard = () => `
-    ${cardTop("评分榜")}
+    ${topRow(`<span class="stats">TOP 5</span>`, `<span class="id-badge">评分榜</span>`)}
     <h2 class="rating-title">评分榜 · 总榜</h2>
     <div class="rating-sub">12-12 · 满 5 人评分后入榜</div>
     <div class="rows">
@@ -293,7 +290,7 @@
     </div>`;
 
   const digestCard = () => `
-    ${cardTop("评分动态")}
+    ${topRow(`<span class="stats">12-12</span>`, `<span class="id-badge">评分动态</span>`)}
     <h2 class="rating-title">今日评分动态</h2>
     <div class="rating-sub">12-12 · 与昨日结束时的分数对比</div>
     <div class="digest-section">
