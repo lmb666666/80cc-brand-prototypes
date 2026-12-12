@@ -232,7 +232,14 @@
   .theme-journal footer { margin-top: 28px; }
   .theme-journal .action { padding: 15px 28px; border-radius: 999px; background: #2f6b4f; color: #fbfcf6; font-size: 22px; }
   .theme-journal .foot-brand { color: #788b7d; }
-  .theme-journal.mini { padding: 40px 40px 34px; }
+  .theme-journal { position: relative; }
+  .theme-journal .type-label { display: none; }
+  .theme-journal .id-line { position: absolute; top: 36px; right: 44px; margin: 0; }
+  .theme-journal .id-hint { display: none; }
+  .theme-journal footer { display: none; }
+  .theme-journal h1 { margin-top: 28px; }
+  .theme-journal.mini { padding: 40px 40px 48px; }
+  .theme-journal.mini h2 { margin-top: 24px; }
   .theme-journal .mini-media { border-radius: 28px; border: 7px solid #fff; box-shadow: 0 10px 24px rgba(30,58,44,.1); margin: 0 0 26px; }
   .theme-journal .mini-media img { height: 370px; }
   .theme-journal .tag { background: #d9774a; color: #fffaf2; border-radius: 999px; }
@@ -389,6 +396,12 @@
   .all-table .muted { color: #77736a; }
   .all-table .status { display: inline-block; padding: 4px 8px; border-radius: 999px; background: #eef1e9; font-size: 11px; }
   .all-table .status.live { background: #3f6b54; color: #fbf7ee; }
+  .solo-link {
+    display: inline-flex; align-items: center; gap: 7px; margin-top: 12px;
+    color: #2f6b4f; text-decoration: none; font-size: 13px; font-weight: 700;
+    border-bottom: 1px solid rgba(47,107,79,.3); padding-bottom: 2px;
+  }
+  .solo-link:hover { border-color: #2f6b4f; }
 
   .footer-note {
     margin-top: 80px; padding-top: 24px; border-top: 1px solid rgba(37,36,31,.16);
@@ -484,7 +497,7 @@
     <div class="scheme-head">
       <div>
         <h2>B · 青苔手帐</h2>
-        <p>浅青纸、圆角照片、胶带标签和柔和的评论区。更像同学之间传的便签，亲和力最强，也最适合商品/失物这种轻量信息。</p>
+        <p>浅青纸、圆角照片、胶带标签和柔和的评论区。编号在右上角，去掉底部按钮和边角小字；更像同学之间传的便签。</p>
         <div class="chips">
           <span class="chip"><i style="background:#fbfcf6"></i>#FBFCF6</span>
           <span class="chip"><i style="background:#eaf2e6"></i>#EAF2E6</span>
@@ -493,7 +506,7 @@
           <span class="chip"><i style="background:#d9774a"></i>#D9774A</span>
         </div>
       </div>
-      <div class="note">适合：校园社区、二手、失物、活动。<br>风险：圆角和贴纸用多了会显幼，需要克制。</div>
+      <div class="note">适合：校园社区、二手、失物、活动。<br>风险：圆角和贴纸用多了会显幼，需要克制。<br><a class="solo-link" href="https://lmb666666.github.io/80cc-brand-prototypes/bot-cards-b/">B 全类型单独预览 →</a></div>
     </div>
     <div class="mini-grid">
       <div class="preview"><article class="card theme-journal mini product" data-product></article></div>
@@ -625,7 +638,7 @@
     author: "阿青",
     avatar: "青",
     time: "12-12 10:24",
-    stats: "12 赞 · 4 评论",
+    stats: "12 赞",
     body: "四楼靠窗的位置今天几乎没人，插座也都有电。带了电脑来写作业，顺手拍了几张。",
     images: ["assets/library.jpg", "assets/a1.jpg", "assets/a3.jpg"],
     comments: [
