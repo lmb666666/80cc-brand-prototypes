@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>80CC 微信卡片 · 浅色方案</title>
+<style>
+  :root {
+    --sans: "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --serif: "Noto Serif CJK SC", "Songti SC", "STSong", serif;
+    --mono: "JetBrains Maple Mono", "SFMono-Regular", Consolas, monospace;
+    --page: #e9e4d8;
+    --ink: #25241f;
+    --muted: #6d6b61;
+    --line: #d8d1c2;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--sans);
+    background:
+      radial-gradient(900px 500px at 8% -10%, rgba(255,252,244,.9), transparent 60%),
+      radial-gradient(800px 500px at 100% 0%, rgba(216,228,214,.55), transparent 62%),
+      var(--page);
+  }
+  .page { max-width: 1320px; margin: 0 auto; padding: 56px 32px 110px; }
+  .page-head { max-width: 760px; margin-bottom: 38px; }
+  .eyebrow { font: 600 12px/1 var(--mono); letter-spacing: .18em; color: #5b6d60; text-transform: uppercase; }
+  h1.page-title { margin: 16px 0 14px; font: 600 54px/1.15 var(--serif); letter-spacing: -.045em; }
+  .page-head p { margin: 0; color: #5f5d54; font-size: 16px; line-height: 1.8; }
+  .jump {
+    display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 0; padding: 0;
+  }
+  .jump a {
+    display: inline-flex; align-items: center; gap: 8px; padding: 10px 15px;
+    border: 1px solid rgba(37,36,31,.16); border-radius: 999px;
+    color: #34372f; text-decoration: none; font-size: 13px;
+    background: rgba(255,253,247,.55);
+  }
+  .jump a:hover { background: #fffdf7; border-color: rgba(37,36,31,.35); }
+  .jump b { font-family: var(--mono); font-size: 11px; opacity: .6; }
+
+  .overview {
+    display: grid; grid-template-columns: repeat(2, 408px); gap: 34px 44px;
+    justify-content: center; margin: 46px 0 80px;
+  }
+  .scheme-cover { width: 408px; }
+  .scheme-cover .scheme-label {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 12px; padding: 0 4px;
+  }
+  .scheme-cover .scheme-label strong { font-size: 18px; letter-spacing: -.02em; }
+  .scheme-cover .scheme-label span { font-size: 12px; color: var(--muted); }
+  .preview { width: 408px; }
+  .preview .card { zoom: .34; }
+
+  .scheme {
+    padding: 58px 0 66px; border-top: 1px solid rgba(37,36,31,.16);
+  }
+  .scheme-head {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 420px);
+    gap: 44px; align-items: end; margin-bottom: 30px;
+  }
+  .scheme-head h2 { margin: 0 0 8px; font: 600 36px/1.2 var(--serif); letter-spacing: -.035em; }
+  .scheme-head p { margin: 0; color: #5f5d54; font-size: 15px; line-height: 1.75; }
+  .scheme-head .note { font-size: 13px; color: #6d6b61; line-height: 1.7; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 7px;
+    font: 500 11px/1 var(--mono); color: #474a42; letter-spacing: .04em;
+  }
+  .chip i { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0,0,0,.12); }
+  .mini-grid { display: grid; grid-template-columns: repeat(3, 408px); gap: 24px; justify-content: center; }
+  .mini-grid .preview { width: 408px; }
+
+  .card {
+    width: 1200px; color: #24231f; font-family: var(--sans);
+    transform-origin: top left;
+  }
+  .card img { display: block; }
+  .card h1, .card h2, .card p { margin: 0; }
+  .card .topline { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .card .brand { display: inline-flex; align-items: center; gap: 14px; font-weight: 800; letter-spacing: -.04em; }
+  .card .mark {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 52px; height: 52px; font: 800 17px/1 var(--sans); letter-spacing: -.07em;
+  }
+  .card .id { font: 500 22px/1 var(--mono); letter-spacing: .08em; color: #7b786c; }
+  .card .media { position: relative; }
+  .card .hero { position: relative; overflow: hidden; }
+  .card .hero img { width: 100%; height: 100%; object-fit: cover; }
+  .card .hero .img-count {
+    position: absolute; right: 14px; top: 14px;
+    padding: 6px 10px; font: 600 16px/1 var(--mono);
+  }
+  .card .thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .card .thumbs img { width: 100%; height: 100%; object-fit: cover; }
+  .card .headline h1 { letter-spacing: -.045em; }
+  .card .byline { display: flex; align-items: center; gap: 14px; }
+  .card .avatar {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 58px; height: 58px; flex: none; font-weight: 800;
+  }
+  .card .byline b { display: block; font-size: 28px; line-height: 1.2; }
+  .card .byline time { display: block; margin-top: 5px; font-size: 22px; color: #858174; }
+  .card .stats { margin-left: auto; font: 500 20px/1 var(--mono); color: #7b786c; letter-spacing: .02em; }
+  .card .body { letter-spacing: -.01em; }
+  .card .comments { position: relative; }
+  .card .c-title { display: flex; align-items: baseline; gap: 12px; font-weight: 800; letter-spacing: -.02em; }
+  .card .c-title span { font: 500 18px/1 var(--mono); color: #8a8679; }
+  .card .comment { position: relative; }
+  .card .c-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .card .c-author { font-weight: 800; }
+  .card .c-reply { font-size: 20px; color: #8a8679; }
+  .card .comment p { margin-top: 6px; color: #4c4c43; }
+  .card .c-index { font: 500 18px/1 var(--mono); color: #9b978a; }
+  .card footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .card .action { display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+  .card .foot-brand { font: 500 18px/1 var(--mono); letter-spacing: .06em; color: #8a8679; }
+
+  .mini { padding-bottom: 42px; }
+  .mini .mini-media { position: relative; overflow: hidden; }
+  .mini .mini-media img { width: 100%; height: 100%; object-fit: cover; }
+  .mini .tag {
+    position: absolute; left: 18px; top: 18px;
+    padding: 8px 14px; font-size: 18px; font-weight: 800; letter-spacing: .02em;
+  }
+  .mini h2 { letter-spacing: -.04em; }
+  .mini .price { font-weight: 700; letter-spacing: -.05em; }
+  .mini .mini-meta { font-size: 20px; color: #7b786c; }
+  .mini .mini-desc { color: #505047; }
+  .mini .rows { display: flex; flex-direction: column; }
+  .mini .row { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: baseline; }
+  .mini .row small { display: block; margin-top: 4px; font-size: 16px; color: #7b786c; }
+  .mini .score { font: 600 44px/1 var(--mono); letter-spacing: -.05em; }
+  .mini .bar { grid-column: 1 / -1; height: 4px; margin-top: 12px; background: rgba(0,0,0,.08); }
+  .mini .bar i { display: block; height: 100%; }
+
+  /* A · 纸页 */
+  .theme-paper {
+    background: #fbf7ee; border: 1px solid #d9d0bf; border-radius: 26px;
+    padding: 54px 56px 42px; color: #20241e;
+  }
+  .theme-paper .mark { background: #3f6b54; color: #fbf7ee; border-radius: 50% 50% 50% 14px; }
+  .theme-paper .brand { font-size: 28px; }
+  .theme-paper .id { color: #777264; }
+  .theme-paper .media { margin: 34px 0 38px; }
+  .theme-paper .hero { height: 620px; border-radius: 4px; }
+  .theme-paper .hero .img-count { background: rgba(251,247,238,.92); color: #3f4a40; border-radius: 3px; }
+  .theme-paper .thumbs { gap: 14px; }
+  .theme-paper .thumbs img { height: 250px; border-radius: 4px; }
+  .theme-paper h1 { font: 600 64px/1.22 var(--serif); letter-spacing: -.04em; margin-bottom: 24px; }
+  .theme-paper .byline { padding: 20px 0; border-top: 1px solid #d9d0bf; border-bottom: 1px solid #d9d0bf; margin-bottom: 30px; }
+  .theme-paper .avatar { border-radius: 50%; background: #dce8df; color: #3f6b54; font: 800 24px/1 var(--serif); }
+  .theme-paper .body { font-size: 32px; line-height: 1.82; color: #3a3d34; margin-bottom: 38px; }
+  .theme-paper .comments { border-top: 1px solid #d9d0bf; padding-top: 24px; }
+  .theme-paper .c-title { font-size: 28px; margin-bottom: 4px; }
+  .theme-paper .comment { padding: 18px 0; border-bottom: 1px solid #e6dfd1; }
+  .theme-paper .comment:last-child { border-bottom: 0; }
+  .theme-paper .c-author { font-size: 25px; }
+  .theme-paper .comment p { font-size: 27px; line-height: 1.65; }
+  .theme-paper .comment.reply { margin-left: 42px; padding-left: 22px; border-left: 2px solid #3f6b54; }
+  .theme-paper .c-index { display: none; }
+  .theme-paper footer { margin-top: 36px; padding-top: 28px; border-top: 1px solid #d9d0bf; }
+  .theme-paper .action { padding: 12px 22px; border: 1.5px solid #3f6b54; border-radius: 999px; color: #3f6b54; font-size: 22px; }
+  .theme-paper.mini { padding: 44px 46px 36px; }
+  .theme-paper.mini .topline { margin-bottom: 24px; }
+  .theme-paper .mini-media { border-radius: 4px; margin-bottom: 26px; }
+  .theme-paper .mini-media img { height: 390px; }
+  .theme-paper .tag { background: #3f6b54; color: #fbf7ee; border-radius: 3px; }
+  .theme-paper.mini h2 { font: 600 48px/1.25 var(--serif); margin-bottom: 12px; }
+  .theme-paper .price { font: 600 58px/1 var(--serif); color: #3f6b54; margin: 4px 0 14px; }
+  .theme-paper .mini-desc { font-size: 27px; line-height: 1.7; margin: 22px 0 30px; }
+  .theme-paper.mini footer { margin-top: auto; padding-top: 22px; border-top: 1px solid #d9d0bf; }
+  .theme-paper .rows { gap: 0; }
+  .theme-paper .row { padding: 22px 0; border-top: 1px solid #d9d0bf; }
+  .theme-paper .row b { font: 600 32px/1.3 var(--serif); }
+  .theme-paper .bar { background: #e4ddcf; }
+  .theme-paper .bar i { background: #3f6b54; }
+  .theme-paper .rating-title { font: 600 54px/1.2 var(--serif); margin-bottom: 8px; }
+
+  /* B · 青苔手帐 */
+  .theme-journal {
+    background: #fbfcf6; border-radius: 44px; padding: 44px 44px 36px; color: #1e3a2c;
+    box-shadow: 0 22px 60px rgba(30,58,44,.13);
+  }
+  .theme-journal .mark { background: #f4e6b8; color: #2f6b4f; border-radius: 16px; transform: rotate(-3deg); }
+  .theme-journal .brand { font-size: 27px; color: #2f6b4f; }
+  .theme-journal .id {
+    padding: 9px 14px; background: #f4e6b8; color: #5d5227; border-radius: 12px;
+    font: 600 17px/1 var(--mono); transform: rotate(1.5deg);
+  }
+  .theme-journal .media { margin: 28px 0 30px; }
+  .theme-journal .hero { height: 600px; border-radius: 30px; border: 7px solid #fff; box-shadow: 0 10px 28px rgba(30,58,44,.12); }
+  .theme-journal .hero .img-count { background: rgba(251,252,246,.92); color: #2f6b4f; border-radius: 999px; }
+  .theme-journal .thumbs { gap: 14px; }
+  .theme-journal .thumbs img { height: 245px; border-radius: 22px; border: 6px solid #fff; }
+  .theme-journal h1 { font-size: 60px; line-height: 1.25; font-weight: 800; margin-bottom: 20px; }
+  .theme-journal .byline { gap: 12px; }
+  .theme-journal .avatar { border-radius: 18px; background: #eaf2e6; color: #2f6b4f; font-size: 24px; }
+  .theme-journal .byline b { font-size: 28px; }
+  .theme-journal .stats { font-size: 17px; color: #687d70; }
+  .theme-journal .body { font-size: 31px; line-height: 1.8; color: #3d5548; margin: 24px 0 28px; }
+  .theme-journal .comments { background: #eaf2e6; border-radius: 30px; padding: 26px 28px 18px; }
+  .theme-journal .c-title { font-size: 25px; color: #2f6b4f; margin-bottom: 6px; }
+  .theme-journal .comment { padding: 16px 0; border-bottom: 1px dashed #c8d8c9; }
+  .theme-journal .comment:last-child { border-bottom: 0; }
+  .theme-journal .c-author { font-size: 24px; }
+  .theme-journal .comment p { font-size: 26px; line-height: 1.6; color: #466052; }
+  .theme-journal .c-reply { color: #b66a4b; font-weight: 700; }
+  .theme-journal .comment.reply { margin-left: 24px; padding-left: 18px; border-left: 3px solid #d9774a; border-bottom: 0; }
+  .theme-journal footer { margin-top: 28px; }
+  .theme-journal .action { padding: 15px 28px; border-radius: 999px; background: #2f6b4f; color: #fbfcf6; font-size: 22px; }
+  .theme-journal .foot-brand { color: #788b7d; }
+  .theme-journal.mini { padding: 40px 40px 34px; }
+  .theme-journal .mini-media { border-radius: 28px; border: 7px solid #fff; box-shadow: 0 10px 24px rgba(30,58,44,.1); margin-bottom: 26px; }
+  .theme-journal .mini-media img { height: 370px; }
+  .theme-journal .tag { background: #d9774a; color: #fffaf2; border-radius: 999px; }
+  .theme-journal.mini h2 { font-size: 46px; line-height: 1.3; font-weight: 800; margin-bottom: 10px; }
+  .theme-journal .price { font-size: 52px; color: #d9774a; margin: 2px 0 12px; }
+  .theme-journal .mini-desc { font-size: 26px; line-height: 1.7; color: #4c6457; margin: 20px 0 26px; }
+  .theme-journal.mini footer { margin-top: auto; }
+  .theme-journal .rows { gap: 0; }
+  .theme-journal .row { padding: 20px 0; border-top: 1px dashed #c8d8c9; }
+  .theme-journal .row b { font-size: 29px; font-weight: 800; }
+  .theme-journal .bar { background: #d6e4d5; border-radius: 99px; }
+  .theme-journal .bar i { background: #2f6b4f; border-radius: 99px; }
+  .theme-journal .rating-title { font-size: 50px; line-height: 1.2; font-weight: 800; margin-bottom: 8px; }
+
+  /* C · 雾白简报 */
+  .theme-brief {
+    background: #fcfdfb; border-top: 12px solid #4a7761; padding: 0 56px 42px; color: #1d2420;
+  }
+  .theme-brief .topline { padding: 28px 0; border-bottom: 1px solid #dde3de; }
+  .theme-brief .mark { background: #1d2420; color: #fcfdfb; border-radius: 0; }
+  .theme-brief .brand { font-size: 27px; letter-spacing: -.03em; }
+  .theme-brief .id { font-size: 18px; letter-spacing: .14em; color: #7c8780; }
+  .theme-brief .media { margin: 30px 0 30px; }
+  .theme-brief .hero { height: 620px; border-radius: 0; }
+  .theme-brief .hero .img-count { background: #1d2420; color: #fcfdfb; border-radius: 0; font-size: 14px; }
+  .theme-brief .thumbs { gap: 4px; margin-top: 4px; }
+  .theme-brief .thumbs img { height: 245px; }
+  .theme-brief h1 { font-size: 66px; line-height: 1.16; font-weight: 800; letter-spacing: -.055em; margin: 26px 0 22px; }
+  .theme-brief .byline { padding: 0 0 20px; border-bottom: 1px solid #dde3de; margin-bottom: 24px; }
+  .theme-brief .avatar { border-radius: 0; background: #e6eee8; color: #4a7761; font: 800 22px/1 var(--mono); }
+  .theme-brief .byline b { font-size: 26px; }
+  .theme-brief .stats { font-size: 16px; letter-spacing: .06em; }
+  .theme-brief .body { font-size: 31px; line-height: 1.8; color: #3e4842; margin-bottom: 34px; }
+  .theme-brief .comments { border-top: 2px solid #1d2420; padding-top: 18px; }
+  .theme-brief .c-title { font-size: 24px; margin-bottom: 4px; }
+  .theme-brief .comment {
+    display: grid; grid-template-columns: 58px 1fr; column-gap: 18px;
+    padding: 16px 0; border-bottom: 1px solid #e2e7e2;
+  }
+  .theme-brief .comment:last-child { border-bottom: 0; }
+  .theme-brief .c-index { display: block; grid-row: 1 / 3; padding-top: 4px; font-size: 16px; }
+  .theme-brief .c-head { grid-column: 2; }
+  .theme-brief .comment p { grid-column: 2; font-size: 26px; line-height: 1.62; }
+  .theme-brief .c-author { font: 700 18px/1.3 var(--mono); letter-spacing: .09em; text-transform: uppercase; }
+  .theme-brief .comment.reply { margin-left: 0; background: #f2f5f2; padding-left: 18px; padding-right: 18px; }
+  .theme-brief footer { margin-top: 30px; }
+  .theme-brief .action { padding: 12px 22px; border: 1.5px solid #1d2420; border-radius: 0; font: 700 18px/1 var(--mono); letter-spacing: .06em; }
+  .theme-brief .foot-brand { letter-spacing: .1em; }
+  .theme-brief.mini { padding: 0 44px 34px; }
+  .theme-brief.mini .topline { padding: 22px 0; }
+  .theme-brief .mini-media { margin-bottom: 24px; }
+  .theme-brief .mini-media img { height: 370px; }
+  .theme-brief .tag { background: #1d2420; color: #fcfdfb; border-radius: 0; font: 700 16px/1 var(--mono); letter-spacing: .1em; }
+  .theme-brief.mini h2 { font-size: 46px; line-height: 1.2; font-weight: 800; letter-spacing: -.05em; margin-bottom: 10px; }
+  .theme-brief .price { font: 800 54px/1 var(--mono); color: #4a7761; margin: 4px 0 12px; letter-spacing: -.06em; }
+  .theme-brief .mini-desc { font-size: 26px; line-height: 1.7; color: #4c5650; margin: 20px 0 26px; }
+  .theme-brief.mini footer { margin-top: auto; }
+  .theme-brief .rows { gap: 0; }
+  .theme-brief .row { padding: 18px 0; border-top: 1px solid #dde3de; }
+  .theme-brief .row b { font-size: 28px; font-weight: 700; }
+  .theme-brief .bar { background: #e3e9e4; height: 6px; }
+  .theme-brief .bar i { background: #4a7761; }
+  .theme-brief .rating-title { font-size: 50px; line-height: 1.2; font-weight: 800; letter-spacing: -.04em; margin-bottom: 6px; }
+
+  /* D · 青苔海报 */
+  .theme-poster {
+    background: #f5eddf; border-radius: 24px; overflow: hidden; padding-bottom: 40px; color: #29251e;
+    border: 1px solid #e0d4c0;
+  }
+  .theme-poster .topline { background: #3f6b54; color: #f8f1e4; padding: 26px 46px; }
+  .theme-poster .mark { background: #f5eddf; color: #3f6b54; border-radius: 4px; }
+  .theme-poster .brand { font-size: 27px; color: #f8f1e4; }
+  .theme-poster .id { color: #d9e4d9; letter-spacing: .1em; }
+  .theme-poster h1 { font-size: 72px; line-height: 1.15; font-weight: 800; letter-spacing: -.06em; padding: 38px 46px 22px; }
+  .theme-poster .byline { padding: 0 46px 24px; }
+  .theme-poster .avatar { border-radius: 50%; background: #d9a441; color: #3f3320; font-size: 22px; }
+  .theme-poster .byline b { font-size: 26px; }
+  .theme-poster .stats { font-size: 16px; letter-spacing: .05em; }
+  .theme-poster .media { margin: 0 0 28px; }
+  .theme-poster .hero { height: 610px; }
+  .theme-poster .hero .img-count { background: #d9a441; color: #3f3320; border-radius: 2px; font-weight: 700; }
+  .theme-poster .thumbs { gap: 4px; margin-top: 4px; }
+  .theme-poster .thumbs img { height: 240px; }
+  .theme-poster .body { font-size: 31px; line-height: 1.8; color: #514b40; padding: 0 46px; margin-bottom: 28px; }
+  .theme-poster .comments { margin: 0 46px; padding-top: 20px; border-top: 3px solid #29251e; }
+  .theme-poster .c-title { font-size: 25px; margin-bottom: 4px; }
+  .theme-poster .comment { padding: 14px 0; border-bottom: 1px solid #ded2c0; }
+  .theme-poster .comment:last-child { border-bottom: 0; }
+  .theme-poster .c-author { font-size: 24px; }
+  .theme-poster .comment p { font-size: 26px; line-height: 1.6; color: #5a5347; }
+  .theme-poster .c-reply { color: #b85f3d; font-weight: 700; }
+  .theme-poster .comment.reply { margin-left: 32px; padding-left: 18px; border-left: 3px solid #d9a441; border-bottom: 0; }
+  .theme-poster .c-index { display: none; }
+  .theme-poster footer { margin: 28px 46px 0; }
+  .theme-poster .action { padding: 14px 26px; background: #b85f3d; color: #fff8ec; border-radius: 4px; font-size: 22px; }
+  .theme-poster .foot-brand { color: #7e7464; }
+  .theme-poster.mini { padding-bottom: 32px; }
+  .theme-poster.mini .topline { padding: 22px 36px; }
+  .theme-poster.mini h2 { font-size: 48px; line-height: 1.2; font-weight: 800; letter-spacing: -.05em; padding: 26px 36px 10px; }
+  .theme-poster .mini-media { margin: 0 0 22px; }
+  .theme-poster .mini-media img { height: 350px; }
+  .theme-poster .tag { background: #d9a441; color: #3f3320; border-radius: 2px; }
+  .theme-poster.mini .price { font-size: 54px; color: #b85f3d; padding: 0 36px; margin: 2px 0 10px; }
+  .theme-poster .mini-meta, .theme-poster .mini-desc { padding: 0 36px; }
+  .theme-poster .mini-desc { font-size: 26px; line-height: 1.7; color: #5a5347; margin: 18px 0 26px; }
+  .theme-poster.mini footer { margin: 0 36px; padding-top: 20px; border-top: 2px solid #29251e; }
+  .theme-poster .rows { padding: 0 36px; }
+  .theme-poster .row { padding: 18px 0; border-top: 1px solid #ded2c0; }
+  .theme-poster .row b { font-size: 28px; }
+  .theme-poster .bar { background: #e4d6c1; height: 6px; }
+  .theme-poster .bar i { background: #3f6b54; }
+  .theme-poster .rating-title { font-size: 50px; line-height: 1.2; font-weight: 800; letter-spacing: -.04em; padding: 26px 36px 6px; }
+
+  .footer-note {
+    margin-top: 80px; padding-top: 24px; border-top: 1px solid rgba(37,36,31,.16);
+    color: #77736a; font-size: 13px; line-height: 1.8;
+  }
+
+  @media (max-width: 1000px) {
+    .page { padding: 34px 18px 80px; }
+    h1.page-title { font-size: 38px; }
+    .overview { grid-template-columns: 360px; gap: 30px; }
+    .scheme-cover { width: 360px; margin: 0 auto; }
+    .scheme-cover .preview { width: 360px; }
+    .scheme-cover .preview .card { zoom: .30; }
+    .scheme-head { grid-template-columns: 1fr; gap: 18px; }
+    .mini-grid { grid-template-columns: 360px; gap: 26px; }
+    .mini-grid .preview { width: 360px; }
+    .mini-grid .preview .card { zoom: .30; }
+  }
+  @media (max-width: 420px) {
+    .page { padding: 26px 14px 64px; }
+    h1.page-title { font-size: 32px; }
+    .overview { grid-template-columns: 336px; }
+    .scheme-cover, .scheme-cover .preview, .mini-grid, .mini-grid .preview { width: 336px; }
+    .scheme-cover .preview .card, .mini-grid .preview .card { zoom: .28; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="page-head">
+    <div class="eyebrow">80CC · WeChat Card Direction</div>
+    <h1 class="page-title">把卡片从“黑底长图”<br>换成会呼吸的纸张</h1>
+    <p>四套浅色方向，同一组真实内容对比。所有卡片按 1200px 原始宽度设计，页面上以微信手机宽度等比预览；重点看标题层级、图片占比、评论区可读性和商品/失物的操作感。</p>
+    <nav class="jump">
+      <a href="#paper"><b>A</b> 纸页</a>
+      <a href="#journal"><b>B</b> 青苔手帐</a>
+      <a href="#brief"><b>C</b> 雾白简报</a>
+      <a href="#poster"><b>D</b> 青苔海报</a>
+    </nav>
+  </header>
+
+  <section class="overview" aria-label="四套帖子卡对比">
+    <div class="scheme-cover">
+      <div class="scheme-label"><strong>A · 纸页</strong><span>暖纸 / 宋体 / 克制</span></div>
+      <div class="preview"><article class="card theme-paper post" data-post></article></div>
+    </div>
+    <div class="scheme-cover">
+      <div class="scheme-label"><strong>B · 青苔手帐</strong><span>浅青 / 圆角 / 亲近</span></div>
+      <div class="preview"><article class="card theme-journal post" data-post></article></div>
+    </div>
+    <div class="scheme-cover">
+      <div class="scheme-label"><strong>C · 雾白简报</strong><span>白底 / 网格 / 清楚</span></div>
+      <div class="preview"><article class="card theme-brief post" data-post></article></div>
+    </div>
+    <div class="scheme-cover">
+      <div class="scheme-label"><strong>D · 青苔海报</strong><span>色块 / 大标题 / 活跃</span></div>
+      <div class="preview"><article class="card theme-poster post" data-post></article></div>
+    </div>
+  </section>
+
+  <section class="scheme" id="paper">
+    <div class="scheme-head">
+      <div>
+        <h2>A · 纸页</h2>
+        <p>暖纸底、宋体标题、细线分隔。最像一本校园刊物，阅读长正文和评论最舒服，也不会和网页的青苔品牌打架。</p>
+        <div class="chips">
+          <span class="chip"><i style="background:#fbf7ee"></i>#FBF7EE</span>
+          <span class="chip"><i style="background:#20241e"></i>#20241E</span>
+          <span class="chip"><i style="background:#3f6b54"></i>#3F6B54</span>
+          <span class="chip"><i style="background:#d9d0bf"></i>#D9D0BF</span>
+        </div>
+      </div>
+      <div class="note">适合：长帖、评论多的帖子、每天固定浏览。<br>风险：图片不够好时，纸感会显得素。</div>
+    </div>
+    <div class="mini-grid">
+      <div class="preview"><article class="card theme-paper mini product" data-product></article></div>
+      <div class="preview"><article class="card theme-paper mini lost" data-lost></article></div>
+      <div class="preview"><article class="card theme-paper mini rating" data-rating></article></div>
+    </div>
+  </section>
+
+  <section class="scheme" id="journal">
+    <div class="scheme-head">
+      <div>
+        <h2>B · 青苔手帐</h2>
+        <p>浅青纸、圆角照片、胶带标签和柔和的评论区。更像同学之间传的便签，亲和力最强，也最适合商品/失物这种轻量信息。</p>
+        <div class="chips">
+          <span class="chip"><i style="background:#fbfcf6"></i>#FBFCF6</span>
+          <span class="chip"><i style="background:#eaf2e6"></i>#EAF2E6</span>
+          <span class="chip"><i style="background:#1e3a2c"></i>#1E3A2C</span>
+          <span class="chip"><i style="background:#2f6b4f"></i>#2F6B4F</span>
+          <span class="chip"><i style="background:#d9774a"></i>#D9774A</span>
+        </div>
+      </div>
+      <div class="note">适合：校园社区、二手、失物、活动。<br>风险：圆角和贴纸用多了会显幼，需要克制。</div>
+    </div>
+    <div class="mini-grid">
+      <div class="preview"><article class="card theme-journal mini product" data-product></article></div>
+      <div class="preview"><article class="card theme-journal mini lost" data-lost></article></div>
+      <div class="preview"><article class="card theme-journal mini rating" data-rating></article></div>
+    </div>
+  </section>
+
+  <section class="scheme" id="brief">
+    <div class="scheme-head">
+      <div>
+        <h2>C · 雾白简报</h2>
+        <p>白底、方形图片、等宽编号和清晰的网格。信息最清楚，接近设计工作室的简报；在微信里缩到手机宽度也不容易糊。</p>
+        <div class="chips">
+          <span class="chip"><i style="background:#fcfdfb"></i>#FCFDFB</span>
+          <span class="chip"><i style="background:#1d2420"></i>#1D2420</span>
+          <span class="chip"><i style="background:#4a7761"></i>#4A7761</span>
+          <span class="chip"><i style="background:#dde3de"></i>#DDE3DE</span>
+        </div>
+      </div>
+      <div class="note">适合：信息密度高、每天刷很多条。<br>风险：偏冷，校园感弱一点；需要靠文案和照片补温度。</div>
+    </div>
+    <div class="mini-grid">
+      <div class="preview"><article class="card theme-brief mini product" data-product></article></div>
+      <div class="preview"><article class="card theme-brief mini lost" data-lost></article></div>
+      <div class="preview"><article class="card theme-brief mini rating" data-rating></article></div>
+    </div>
+  </section>
+
+  <section class="scheme" id="poster">
+    <div class="scheme-head">
+      <div>
+        <h2>D · 青苔海报</h2>
+        <p>青苔色块、超大标题、柿橙操作按钮。最有“今天发生了什么”的冲击力，适合图片好、标题短的帖子，但长评论会稍显吵。</p>
+        <div class="chips">
+          <span class="chip"><i style="background:#f5eddf"></i>#F5EDDF</span>
+          <span class="chip"><i style="background:#3f6b54"></i>#3F6B54</span>
+          <span class="chip"><i style="background:#b85f3d"></i>#B85F3D</span>
+          <span class="chip"><i style="background:#d9a441"></i>#D9A441</span>
+        </div>
+      </div>
+      <div class="note">适合：活动、摄影、公告、当天头条。<br>风险：每条都这么重会疲劳；更适合作为“置顶/精选”样式。</div>
+    </div>
+    <div class="mini-grid">
+      <div class="preview"><article class="card theme-poster mini product" data-product></article></div>
+      <div class="preview"><article class="card theme-poster mini lost" data-lost></article></div>
+      <div class="preview"><article class="card theme-poster mini rating" data-rating></article></div>
+    </div>
+  </section>
+
+  <div class="footer-note">
+    图片只用于版式预览，正式卡片仍由 Go 在服务端生成。预览页按 1200px 画布设计，缩放到手机宽度查看；真实字体、图片裁切和信息密度以最终渲染为准。
+  </div>
+</main>
+
+<script>
+  const post = {
+    id: "帖子 #28",
+    brand: "80CC",
+    title: "图书馆四楼今天很空",
+    author: "阿青",
+    avatar: "青",
+    time: "12-12 10:24",
+    stats: "12 赞 · 4 评论",
+    body: "四楼靠窗的位置今天几乎没人，插座也都有电。带了电脑来写作业，顺手拍了几张。",
+    images: ["assets/library.jpg", "assets/a1.jpg", "assets/a3.jpg"],
+    comments: [
+      { author: "小林", text: "真的吗？我下午去的时候人很多 😭" },
+      { author: "阿青", reply: "小林", text: "可能我去的比较早，十点前几乎没人。" },
+      { author: "路过的同学", reply: "小林", text: "靠窗下午会晒，记得带伞 🌂" },
+      { author: "社团负责人", text: "图书馆四楼本周六上午闭馆检修，别白跑。" }
+    ],
+    action: "评论28"
+  };
+
+  const product = {
+    id: "商品 #5",
+    type: "出售",
+    title: "台灯，暖光可调",
+    image: "assets/lamp.jpg",
+    price: "¥30",
+    meta: "阿青 · 今天 09:12",
+    desc: "宿舍搬走，九成新。三档暖光，送一个备用灯泡。",
+    action: "联系商品5"
+  };
+
+  const lost = {
+    id: "失物 #5",
+    type: "招领",
+    title: "黑色水杯",
+    image: "assets/cup.jpg",
+    meta: "图书馆四楼 · 今天 14:10",
+    desc: "杯身有白色贴纸，放在四楼靠窗第二排。",
+    action: "联系失物5"
+  };
+
+  const rating = {
+    title: "今日评分",
+    subtitle: "12-12 · 校园评分动态",
+    rows: [
+      { name: "一食堂麻辣香锅", meta: "食堂餐饮 · 12 人", score: "8.4", width: "84%" },
+      { name: "图书馆四楼", meta: "校园设施 · 5 人", score: "8.1", width: "81%" },
+      { name: "晚霞", meta: "校园事件 · 8 人", score: "9.2", width: "92%" }
+    ],
+    action: "评分榜"
+  };
+
+  const cardTop = (id, brand = "80CC") => `
+    <div class="topline">
+      <div class="brand"><span class="mark">80</span><span>${brand}</span></div>
+      <div class="id">${id}</div>
+    </div>`;
+
+  const postCard = () => `
+    ${cardTop(post.id)}
+    <div class="media">
+      <div class="hero"><img src="${post.images[0]}" alt=""><span class="img-count">1/3</span></div>
+      <div class="thumbs">
+        <img src="${post.images[1]}" alt="">
+        <img src="${post.images[2]}" alt="">
+      </div>
+    </div>
+    <div class="headline">
+      <h1>${post.title}</h1>
+      <div class="byline">
+        <span class="avatar">${post.avatar}</span>
+        <div><b>${post.author}</b><time>${post.time}</time></div>
+        <span class="stats">${post.stats}</span>
+      </div>
+    </div>
+    <p class="body">${post.body}</p>
+    <section class="comments">
+      <div class="c-title">评论 <span>${post.comments.length}</span></div>
+      ${post.comments.map((c, i) => `
+        <div class="comment ${c.reply ? "reply" : ""}">
+          <div class="c-head">
+            <span class="c-index">${String(i + 1).padStart(2, "0")}</span>
+            <span class="c-author">${c.author}</span>
+            ${c.reply ? `<span class="c-reply">→ 回复 ${c.reply}</span>` : ""}
+          </div>
+          <p>${c.text}</p>
+        </div>`).join("")}
+    </section>
+    <footer>
+      <span class="action">${post.action}</span>
+      <span class="foot-brand">80CC · 校园圈</span>
+    </footer>`;
+
+  const productCard = () => `
+    ${cardTop(product.id)}
+    <div class="mini-media"><img src="${product.image}" alt=""><span class="tag">${product.type}</span></div>
+    <h2>${product.title}</h2>
+    <div class="price">${product.price}</div>
+    <div class="mini-meta">${product.meta}</div>
+    <p class="mini-desc">${product.desc}</p>
+    <footer><span class="action">${product.action}</span><span class="foot-brand">80CC</span></footer>`;
+
+  const lostCard = () => `
+    ${cardTop(lost.id)}
+    <div class="mini-media"><img src="${lost.image}" alt=""><span class="tag">${lost.type}</span></div>
+    <h2>${lost.title}</h2>
+    <div class="mini-meta">${lost.meta}</div>
+    <p class="mini-desc">${lost.desc}</p>
+    <footer><span class="action">${lost.action}</span><span class="foot-brand">80CC</span></footer>`;
+
+  const ratingCard = () => `
+    ${cardTop("评分动态")}
+    <h2 class="rating-title">${rating.title}</h2>
+    <div class="mini-meta">${rating.subtitle}</div>
+    <div class="rows">
+      ${rating.rows.map(row => `
+        <div class="row">
+          <div><b>${row.name}</b><small>${row.meta}</small></div>
+          <div class="score">${row.score}</div>
+          <div class="bar"><i style="width:${row.width}"></i></div>
+        </div>`).join("")}
+    </div>
+    <footer><span class="action">${rating.action}</span><span class="foot-brand">80CC</span></footer>`;
+
+  document.querySelectorAll("[data-post]").forEach(el => { el.innerHTML = postCard(); });
+  document.querySelectorAll("[data-product]").forEach(el => { el.innerHTML = productCard(); });
+  document.querySelectorAll("[data-lost]").forEach(el => { el.innerHTML = lostCard(); });
+  document.querySelectorAll("[data-rating]").forEach(el => { el.innerHTML = ratingCard(); });
+</script>
+</body>
+</html>
