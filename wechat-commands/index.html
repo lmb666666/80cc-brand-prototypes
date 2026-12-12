@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>80CC 微信 Bot · 02 全命令全状态</title>
+<style>
+  * { box-sizing: border-box; }
+  html { background: #e9e7e1; }
+  body {
+    margin: 0;
+    color: #1b1a17;
+    background: #e9e7e1;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  button { font: inherit; }
+  .page { width: min(1560px, calc(100% - 36px)); margin: 0 auto; padding: 28px 0 48px; }
+
+  .hero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(27,26,23,.15);
+  }
+  .eyebrow {
+    margin: 0 0 7px;
+    color: #2f7a5c;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .17em;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(28px, 3.2vw, 42px);
+    line-height: 1.08;
+    letter-spacing: -.055em;
+    font-weight: 900;
+  }
+  .hero p {
+    max-width: 520px;
+    margin: 0;
+    color: #6b6760;
+    font-size: 12px;
+    line-height: 1.7;
+    text-align: right;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+    margin-top: 24px;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 18px;
+    display: grid;
+    gap: 6px;
+    max-height: calc(100vh - 36px);
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .side-title {
+    margin: 0 0 7px;
+    color: #6b6760;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+  .scheme-btn {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 9px;
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: #4f4b44;
+    text-align: left;
+    cursor: pointer;
+  }
+  .scheme-btn:hover { background: rgba(255,255,255,.55); }
+  .scheme-btn.active {
+    border-color: #2f7a5c;
+    background: #fffdf4;
+    box-shadow: 0 4px 14px rgba(47,122,92,.09);
+  }
+  .scheme-btn b {
+    color: #2f7a5c;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.35;
+  }
+  .scheme-btn strong {
+    display: block;
+    color: #1b1a17;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .scheme-btn small {
+    display: block;
+    margin-top: 3px;
+    color: #8a857c;
+    font-size: 9px;
+    line-height: 1.45;
+  }
+
+  .content { min-width: 0; }
+  .scheme-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 4px 0 18px;
+  }
+  .scheme-head h2 {
+    margin: 0;
+    font-size: 25px;
+    line-height: 1.2;
+    letter-spacing: -.04em;
+  }
+  .scheme-head h2 span {
+    margin-left: 10px;
+    color: #2f7a5c;
+    font-size: 12px;
+    letter-spacing: .08em;
+  }
+  .scheme-head p {
+    max-width: 620px;
+    margin: 8px 0 0;
+    color: #6b6760;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+  .rec {
+    flex: none;
+    padding: 7px 10px;
+    border: 1px solid rgba(47,122,92,.35);
+    border-radius: 999px;
+    color: #2f7a5c;
+    background: rgba(47,122,92,.08);
+    font-size: 10px;
+    font-weight: 800;
+  }
+
+  .phones {
+    display: grid;
+    grid-template-columns: repeat(3, 410px);
+    gap: 20px;
+    overflow-x: auto;
+    padding: 4px 2px 16px;
+    scrollbar-width: thin;
+  }
+  .device-wrap { width: 410px; }
+  .device {
+    position: relative;
+    width: 390px;
+    height: 844px;
+    border: 10px solid #101010;
+    border-radius: 56px;
+    background: #000;
+    box-shadow: 0 26px 60px rgba(0,0,0,.2), 0 3px 10px rgba(0,0,0,.15);
+    overflow: hidden;
+  }
+  .screen {
+    position: relative;
+    width: 370px;
+    height: 824px;
+    overflow: hidden;
+    border-radius: 46px;
+    background: #ededed;
+  }
+  .island {
+    position: absolute;
+    z-index: 20;
+    top: 10px;
+    left: 50%;
+    width: 112px;
+    height: 28px;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: #050505;
+  }
+  .status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 54px;
+    padding: 15px 22px 0;
+    color: #111;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .status-right { display: flex; align-items: center; gap: 5px; }
+  .signal { display: flex; align-items: flex-end; gap: 1.5px; height: 10px; }
+  .signal i { display: block; width: 3px; border-radius: 1px; background: #111; }
+  .signal i:nth-child(1) { height: 4px; }
+  .signal i:nth-child(2) { height: 6px; }
+  .signal i:nth-child(3) { height: 8px; }
+  .signal i:nth-child(4) { height: 10px; }
+  .wifi { width: 15px; height: 11px; position: relative; overflow: hidden; }
+  .wifi::before, .wifi::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    border: 1.7px solid #111;
+    border-bottom: 0;
+    border-left-color: transparent;
+    border-right-color: transparent;
+    border-radius: 50% 50% 0 0;
+    transform: translateX(-50%);
+  }
+  .wifi::before { bottom: 0; width: 15px; height: 8px; }
+  .wifi::after { bottom: 0; width: 7px; height: 4px; }
+  .battery {
+    position: relative;
+    width: 22px;
+    height: 10px;
+    border: 1.2px solid rgba(17,17,17,.55);
+    border-radius: 2.5px;
+  }
+  .battery::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    right: -3px;
+    width: 1.5px;
+    height: 4px;
+    border-radius: 0 1px 1px 0;
+    background: rgba(17,17,17,.55);
+  }
+  .battery i { display: block; width: 70%; height: 100%; border-radius: 1px; background: #111; }
+
+  .nav {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding: 0 14px;
+    border-bottom: .5px solid rgba(0,0,0,.12);
+    background: #ededed;
+    color: #111;
+  }
+  .back {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-52%);
+    font-size: 34px;
+    font-weight: 300;
+    line-height: 1;
+  }
+  .nav-title {
+    max-width: 220px;
+    overflow: hidden;
+    font-size: 16px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .nav-right {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transform: translateY(-50%);
+    color: #111;
+    font-size: 21px;
+    letter-spacing: .04em;
+  }
+  .nav-circle {
+    width: 18px;
+    height: 18px;
+    border: 1.7px solid #111;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 0;
+  }
+  .nav-circle::after { content: ""; width: 3px; height: 3px; border-radius: 50%; background: #111; }
+
+  .chat {
+    height: 641px;
+    overflow-y: auto;
+    padding: 13px 12px 18px;
+    background:
+      linear-gradient(rgba(237,237,237,.96), rgba(237,237,237,.96)),
+      radial-gradient(circle at 20% 20%, #d8d8d8 0 .7px, transparent .7px);
+    background-size: auto, 14px 14px;
+    scrollbar-width: none;
+  }
+  .chat::-webkit-scrollbar { display: none; }
+  .time { margin: 4px 0 13px; color: #9b9b9b; text-align: center; font-size: 11px; }
+  .row { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 13px; }
+  .row.out { justify-content: flex-end; }
+  .avatar {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 5px;
+    overflow: hidden;
+    background: #d8d8d8;
+  }
+  .avatar.bot {
+    display: grid;
+    place-items: center;
+    color: #fffdf4;
+    background: #2f7a5c;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: -.05em;
+  }
+  .avatar.me {
+    display: grid;
+    place-items: center;
+    color: #5b554b;
+    background: #d9d5cc;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .bubble {
+    position: relative;
+    max-width: 265px;
+    padding: 9px 11px;
+    border-radius: 6px;
+    color: #191919;
+    background: #fff;
+    font-size: 14px;
+    line-height: 1.55;
+    white-space: pre-line;
+    box-shadow: 0 .5px 0 rgba(0,0,0,.05);
+  }
+  .bubble::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: -5px;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-right: 5px solid #fff;
+  }
+  .bubble.out { background: #95ec69; color: #14200d; }
+  .bubble.out::before {
+    left: auto;
+    right: -5px;
+    border-right: 0;
+    border-left: 5px solid #95ec69;
+  }
+  .bubble small { color: #8b8b8b; font-size: 10px; }
+  .bubble b { font-weight: 700; }
+
+  .img-msg {
+    width: 300px;
+    overflow: hidden;
+    border-radius: 5px;
+    background: #fff;
+    box-shadow: 0 .5px 2px rgba(0,0,0,.12);
+  }
+  .menu-card { padding: 17px 15px 13px; color: #f2efe7; background: #1b1a17; }
+  .menu-brand { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 15px; }
+  .menu-brand b { font-size: 21px; line-height: 1; letter-spacing: -.06em; }
+  .menu-brand span { color: #a8a59e; font-size: 8px; letter-spacing: .13em; text-transform: uppercase; }
+  .menu-row {
+    display: grid;
+    grid-template-columns: 28px 1fr 10px;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 0;
+    border-top: 1px solid #32302b;
+  }
+  .menu-row .n { color: #66a88b; font-size: 9px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .menu-row .t { display: flex; align-items: baseline; gap: 7px; min-width: 0; }
+  .menu-row strong { font-size: 14px; font-weight: 700; letter-spacing: -.02em; }
+  .menu-row small {
+    overflow: hidden;
+    color: #a8a59e;
+    font-size: 8px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .menu-row .arrow { color: #66a88b; font-size: 15px; }
+  .menu-foot {
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px solid #32302b;
+    color: #a8a59e;
+    font-size: 8px;
+    line-height: 1.5;
+  }
+
+  .post-card, .product-card, .lost-card { color: #f2efe7; background: #141310; }
+  .media { position: relative; overflow: hidden; background: #2a2823; }
+  .media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .media.single { height: 165px; }
+  .media.three {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    height: 132px;
+  }
+  .media.three img { min-width: 0; min-height: 0; }
+  .media.nine {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 1.5px;
+    height: 180px;
+  }
+  .media.nine img { min-width: 0; min-height: 0; }
+  .shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,.2), transparent 35%, rgba(0,0,0,.6));
+  }
+  .media-top {
+    position: absolute;
+    top: 8px;
+    right: 9px;
+    left: 9px;
+    display: flex;
+    justify-content: space-between;
+    color: #fff;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-shadow: 0 1px 6px rgba(0,0,0,.5);
+  }
+  .media-title {
+    position: absolute;
+    right: 10px;
+    bottom: 8px;
+    left: 10px;
+    color: #fff;
+    font-size: 16px;
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -.035em;
+    text-shadow: 0 1px 8px rgba(0,0,0,.55);
+  }
+  .card-body { padding: 11px 12px 9px; background: #1b1a17; }
+  .card-kicker {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    color: #66a88b;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .card-kicker .idx { color: #a8a59e; letter-spacing: .02em; }
+  .post-card h3, .product-card h3, .lost-card h3 {
+    margin: 6px 0 0;
+    color: #f2efe7;
+    font-size: 16px;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -.035em;
+  }
+  .card-meta { margin: 5px 0 0; color: #a8a59e; font-size: 8px; }
+  .card-excerpt {
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 7px 0 0;
+    color: #d6d1c7;
+    font-size: 9px;
+    line-height: 1.55;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .comments {
+    margin-top: 8px;
+    padding-top: 7px;
+    border-top: 1px solid #32302b;
+    color: #a8a59e;
+    font-size: 8px;
+    line-height: 1.55;
+  }
+  .comments b { color: #f2efe7; font-weight: 700; }
+  .comments .more { display: block; margin-top: 3px; color: #66a88b; }
+  .card-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 8px;
+    padding-top: 7px;
+    border-top: 1px solid #32302b;
+    color: #a8a59e;
+    font-size: 7px;
+    letter-spacing: .06em;
+  }
+  .card-foot .action { color: #e28a5f; font-size: 9px; font-weight: 800; letter-spacing: 0; }
+  .price { margin: 5px 0 0; color: #e28a5f; font-size: 10px; font-weight: 800; }
+
+  .input {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 84px;
+    padding: 9px 10px 26px;
+    border-top: .5px solid rgba(0,0,0,.14);
+    background: #f7f7f7;
+  }
+  .input-row { display: flex; align-items: center; gap: 9px; }
+  .round-icon {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    border: 1.5px solid #242424;
+    border-radius: 50%;
+    position: relative;
+    opacity: .82;
+  }
+  .round-icon.voice::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 9px;
+    width: 8px;
+    height: 10px;
+    border: 1.5px solid #242424;
+    border-radius: 5px;
+  }
+  .round-icon.voice::after {
+    content: "";
+    position: absolute;
+    bottom: 7px;
+    left: 7px;
+    width: 12px;
+    height: 7px;
+    border: 1.5px solid #242424;
+    border-top: 0;
+    border-radius: 0 0 8px 8px;
+  }
+  .round-icon.smile::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    width: 10px;
+    height: 10px;
+    border: 1.5px solid #242424;
+    border-radius: 50%;
+  }
+  .round-icon.smile::after {
+    content: "";
+    position: absolute;
+    top: 13px;
+    left: 11px;
+    width: 5px;
+    height: 3px;
+    border-bottom: 1.5px solid #242424;
+    border-radius: 0 0 5px 5px;
+  }
+  .round-icon.plus::before, .round-icon.plus::after {
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: 7px;
+    width: 12px;
+    height: 1.5px;
+    background: #242424;
+  }
+  .round-icon.plus::after { transform: rotate(90deg); }
+  .input-field {
+    flex: 1;
+    height: 34px;
+    border-radius: 7px;
+    background: #fff;
+    box-shadow: inset 0 0 0 .5px rgba(0,0,0,.13);
+  }
+  .home-bar {
+    position: absolute;
+    bottom: 7px;
+    left: 50%;
+    width: 134px;
+    height: 5px;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: #111;
+  }
+  .caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 11px 3px 0;
+    color: #6b6760;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+  .caption b { color: #1b1a17; }
+  .caption span { text-align: right; }
+
+  .spec {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
+    gap: 22px;
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(27,26,23,.14);
+  }
+  .spec h3 {
+    margin: 0 0 10px;
+    font-size: 11px;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: #6b6760;
+  }
+  .cmd-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+  .cmd-table th, .cmd-table td {
+    padding: 8px 9px;
+    border-bottom: 1px solid rgba(27,26,23,.1);
+    text-align: left;
+    vertical-align: top;
+  }
+  .cmd-table th { color: #8a857c; font-size: 9px; font-weight: 700; letter-spacing: .08em; }
+  .cmd-table td:first-child {
+    width: 38%;
+    color: #1b1a17;
+    font-weight: 700;
+    font-family: "SF Mono", "Cascadia Code", ui-monospace, monospace;
+    font-size: 10px;
+  }
+  .eval p { margin: 0 0 9px; color: #4f4b44; font-size: 12px; line-height: 1.7; }
+  .eval p b { color: #1b1a17; }
+  .pros, .cons { margin: 0; padding-left: 16px; color: #4f4b44; font-size: 11px; line-height: 1.75; }
+  .pros { margin-bottom: 8px; }
+  .pros li::marker { color: #2f7a5c; }
+  .cons li::marker { color: #c96a42; }
+
+  .summary {
+    margin-top: 38px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(27,26,23,.15);
+  }
+  .summary h2 { margin: 0 0 12px; font-size: 18px; letter-spacing: -.03em; }
+  .summary-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+  .summary-table th, .summary-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid rgba(27,26,23,.1);
+    text-align: left;
+    vertical-align: top;
+  }
+  .summary-table th { color: #8a857c; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+  .summary-table td:first-child { color: #2f7a5c; font-weight: 800; font-variant-numeric: tabular-nums; width: 34px; }
+  .summary-table td:nth-child(2) { font-weight: 700; width: 150px; }
+  .summary-table tr.rec-row td { background: rgba(47,122,92,.07); }
+
+  .foot {
+    margin-top: 28px;
+    color: #7a756c;
+    font-size: 10px;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 1100px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; display: flex; overflow-x: auto; max-height: none; padding-bottom: 6px; }
+    .side-title { display: none; }
+    .scheme-btn { flex: 0 0 180px; }
+    .spec { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .page { width: calc(100% - 20px); padding-top: 18px; }
+    .hero { display: block; }
+    .hero p { margin-top: 10px; text-align: left; }
+    .phones { grid-template-columns: repeat(3, 390px); gap: 18px; }
+    .device-wrap { width: 390px; }
+    .scheme-head { display: block; }
+    .rec { display: inline-block; margin-top: 10px; }
+  }
+
+  .board-card { padding: 16px 15px 13px; color: #f2efe7; background: #1b1a17; }
+  .board-card h3 { margin: 0; font-size: 21px; letter-spacing: -.05em; }
+  .board-sub { margin: 4px 0 13px; color: #a8a59e; font-size: 9px; }
+  .board-row { display: grid; grid-template-columns: 28px 1fr auto; gap: 8px; align-items: baseline; padding: 8px 0; border-top: 1px solid #32302b; }
+  .board-row .rank { color: #66a88b; font-size: 10px; font-weight: 800; }
+  .board-row .name { color: #f2efe7; font-size: 12px; font-weight: 700; }
+  .board-row .score { color: #e28a5f; font-size: 11px; font-weight: 800; }
+  .board-foot { margin-top: 9px; padding-top: 8px; border-top: 1px solid #32302b; color: #a8a59e; font-size: 8px; }
+  .case-meta { margin-top: 3px; color: #8a857c; font-size: 9px; line-height: 1.5; }
+  .coverage { margin-top: 24px; padding-top: 16px; border-top: 1px solid rgba(27,26,23,.14); color: #6b6760; font-size: 10px; line-height: 1.7; }
+  .coverage code { color: #2f7a5c; }
+</style>
+</head>
+
+<body>
+<div class="page">
+  <header class="hero">
+    <div>
+      <p class="eyebrow">80CC × 微信 Bot</p>
+      <h1>02 精简版 · 全命令全状态</h1>
+    </div>
+    <p>左侧按命令分组；每组列出成功、空、校验失败、取消等真实状态。所有示例统一使用帖子 28、商品 5、失物 5、评分对象 7。</p>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar"></nav>
+    <main class="content">
+      <div class="scheme-head">
+        <div>
+          <h2 id="group-title"></h2>
+          <p id="group-desc"></p>
+        </div>
+        <div class="rec" id="group-count"></div>
+      </div>
+      <div class="phones" id="cases"></div>
+      <div class="coverage" id="coverage"></div>
+    </main>
+  </div>
+</div>
+
+<script>
+const IMG = { post: ['assets/a1.jpg','assets/a2.jpg','assets/a3.jpg'], product: 'assets/p1.jpg', lost: 'assets/lost1.jpg' };
+
+const menuRows = [
+  { n: '', t: '今天', d: '新帖 · 商品 · 失物' },
+  { n: '', t: '市场', d: '出售 · 求购' },
+  { n: '', t: '评分榜', d: '食堂 · 课程 · 设施' },
+  { n: '', t: '失物', d: '寻物 · 招领' },
+  { n: '', t: '发帖', d: '标题 · 正文 · 发布' },
+  { n: '', t: '发布失物', d: '寻物 · 招领' },
+  { n: '', t: '申请评分对象', d: '食堂 · 课程 · 设施' },
+];
+
+const b = (text) => ({ kind: 'bot', text });
+const u = (text) => ({ kind: 'user', text });
+const tm = (text) => ({ kind: 'time', text });
+const menu = (rows = menuRows, foot = '直接回复栏目名') => ({ kind: 'menu', rows, foot });
+const post = (label = '帖子 28', action = '评论28', index = '01 / 05', comments = 5) => ({
+  kind: 'post', label, action, index, title: '图书馆四楼今天很空',
+  meta: `演示·阿青 · 12 赞 · ${comments} 条评论`,
+  excerpt: '四楼靠窗的位置今天几乎没人，插座也都有电。',
+  comments,
+});
+const product = (label = '商品 5', action = '联系商品5', index = '02 / 05') => ({
+  kind: 'product', label, action, index, title: '台灯，暖光可调',
+  price: '¥45 · 可议', meta: '演示·阿青 · 宿舍自提',
+});
+const lost = (label = '失物 5', action = '联系失物5', index = '03 / 05') => ({
+  kind: 'lost', label, action, index, title: '黑色水杯', meta: '二教 305 · 2 小时前',
+});
+const board = () => ({ kind: 'board' });
+
+const groups = [
+  {
+    id: 'menu', name: '菜单与兜底', short: '入口 / 取消 / 未知输入',
+    desc: '所有操作都从菜单或栏目名开始；取消回到菜单；无法识别时只给一个出口，不做搜索。',
+    cases: [
+      { name: '菜单', input: '菜单', expect: '返回 7 个入口', messages: [tm('今天 10:26'), u('菜单'), menu()] },
+      { name: '取消当前操作', input: '取消', expect: '清空表单，回到菜单', messages: [u('取消'), menu()] },
+      { name: '未知输入', input: '随便看看', expect: '不搜索，提示回菜单', messages: [u('随便看看'), b('没太理解。\n回复「菜单」查看入口。'), menu()] },
+    ],
+  },
+  {
+    id: 'today', name: '今天', short: '成功 / 无新 / 部分失败',
+    desc: '今天直接发图，不做摘要二次选择；没有新内容或部分卡片失败时只回一条短文本。',
+    cases: [
+      { name: '成功', input: '今天', expect: '文字头 + 卡片按 01/05 顺序', messages: [tm('今天 10:26'), u('今天'), b('今天 · 5 条'), post(), product(), lost()] },
+      { name: '没有新内容', input: '今天', expect: '不生成卡片', messages: [u('今天'), b('今天没有新内容。')] },
+      { name: '评论超过 50 条', input: '今天', expect: '卡片折叠 + 网页链接', messages: [u('今天'), b('今天 · 1 条'), post('帖子 28', '评论28', '01 / 01', 61), b('完整评论请到网页查看：\nhttp://192.168.1.50:5173/posts/28')] },
+      { name: '部分卡片失败', input: '今天', expect: '已发送的保留，其余下次补发', messages: [u('今天'), b('今天 · 5 条'), b('有 2 张卡片未发出，回复「今天」重试。')] },
+    ],
+  },
+  {
+    id: 'market', name: '市场', short: '成功 / 空 / 降级',
+    desc: '市场一次发最新 5 条商品卡；没有商品或卡片生成失败时退回文本列表，不阻塞对话。',
+    cases: [
+      { name: '成功', input: '市场', expect: '最多 5 张商品卡', messages: [u('市场'), b('市场 · 最新 5 条'), product('商品 5', '联系商品5', '01 / 05'), product('商品 6', '联系商品6', '02 / 05')] },
+      { name: '暂无商品', input: '市场', expect: '一句空状态', messages: [u('市场'), b('这里还没有商品。')] },
+      { name: '卡片失败降级', input: '市场', expect: '文本列表 + 编号动作', messages: [u('市场'), b('市场 · 最新 5 条'), b('商品 #5 · 台灯，暖光可调 · ¥45（可议）\n商品 #6 · 求购二手自行车 · 面议')] },
+    ],
+  },
+  {
+    id: 'ratings', name: '评分榜', short: '成功 / 不足 5 人',
+    desc: '评分榜只发一张榜卡；不足 5 人时明确说明暂不上榜。',
+    cases: [
+      { name: '榜单成功', input: '评分榜', expect: 'Top 5 榜卡', messages: [u('评分榜'), b('评分榜 · 总榜'), board(), b('评分 一食堂')] },
+      { name: '不足 5 人', input: '评分榜', expect: '不发空榜卡', messages: [u('评分榜'), b('这个榜单还没有满 5 人评分的对象。')] },
+    ],
+  },
+  {
+    id: 'lost', name: '失物', short: '成功 / 空 / 降级',
+    desc: '失物一次发最新 5 条卡片；寻物和招领都在同一入口，联系用失物编号。',
+    cases: [
+      { name: '成功', input: '失物', expect: '最多 5 张失物卡', messages: [u('失物'), b('失物招领 · 最新 5 条'), lost('失物 5', '联系失物5', '01 / 05'), lost('失物 6', '联系失物6', '02 / 05')] },
+      { name: '暂无失物', input: '失物', expect: '一句空状态', messages: [u('失物'), b('这里还没有失物信息。')] },
+      { name: '卡片失败降级', input: '失物', expect: '文本列表 + 编号动作', messages: [u('失物'), b('失物招领 · 最新 5 条'), b('失物 #5 · 黑色水杯 · 二教 305 · 2 小时前\n失物 #6 · 一串钥匙 · 图书馆一楼 · 3 小时前')] },
+    ],
+  },
+  {
+    id: 'post', name: '发帖', short: '开始 / 预览 / 成功 / 失败',
+    desc: '发帖保持三步：标题 → 正文 → 预览 → 发布；校验失败留在当前步骤，取消回菜单。',
+    cases: [
+      { name: '开始', input: '发帖', expect: '进入标题步骤', messages: [u('发帖'), b('发帖 · 1/3\n先发标题（1–100 字）。\n回复「取消」退出。')] },
+      { name: '预览', input: '标题 + 正文', expect: '预览标题和正文', messages: [u('发帖'), b('发帖 · 1/3\n先发标题（1–100 字）。'), u('图书馆四楼今天很空'), b('发帖 · 2/3\n现在发正文（1–2000 字）。'), u('四楼今天很空，插座都有电。'), b('预览\n标题：图书馆四楼今天很空\n正文：四楼今天很空，插座都有电。\n\n回复「发布」提交审核 · 「取消」放弃')] },
+      { name: '发布成功', input: '发布', expect: '提交审核', messages: [b('预览\n标题：图书馆四楼今天很空\n正文：四楼今天很空，插座都有电。'), u('发布'), b('帖子已提交审核，通过后会出现在发帖墙。\n审核结果会通过消息推送通知。')] },
+      { name: '标题超长', input: '101 字标题', expect: '留在标题步骤', messages: [u('发帖'), u('这是一段超过一百字的标题……'), b('标题不能超过 100 字，请重新发送。')] },
+      { name: '正文超长', input: '2001 字正文', expect: '留在正文步骤', messages: [u('发帖'), u('图书馆四楼今天很空'), u('这是一段超过两千字的正文……'), b('正文不能超过 2000 字，请重新发送。')] },
+      { name: '取消', input: '取消', expect: '清空表单回菜单', messages: [u('发帖'), u('取消'), menu()] },
+    ],
+  },
+  {
+    id: 'publish-lost', name: '发布失物', short: '寻物 / 招领 / 可选 / 失败',
+    desc: '寻物和招领共用入口；招领多处置和存放地点；描述、联系方式可跳过；提交后进审核。',
+    cases: [
+      { name: '寻物完整流程', input: '发布失物 → 寻物', expect: '预览 → 发布 → 审核', messages: [u('发布失物'), b('发布失物\n是寻物还是招领？\n回复「寻物」或「招领」。'), u('寻物'), b('确认发布失物\n类型：寻物\n物品：黑色水杯\n时间：今天 09:30\n地点：二教 305\n联系方式：微信 demo-cup\n\n回复「发布」提交审核 · 「取消」放弃'), u('发布'), b('失物信息 #7 已提交审核，通过后会出现在失物招领。\n审核结果会通过消息推送通知。')] },
+      { name: '招领含存放地点', input: '发布失物 → 招领', expect: '处置 + 存放地点', messages: [u('发布失物'), u('招领'), b('你打算怎么处理？\n回复「原地」「送交」或「带走」。'), u('送交'), b('送交到哪个地点？'), u('图书馆一楼服务台'), b('确认发布失物\n类型：招领\n物品：一串钥匙\n处置：送交指定地点\n存放：图书馆一楼服务台')] },
+      { name: '可选字段跳过', input: '跳过', expect: '描述/联系方式可空', messages: [u('发布失物'), u('寻物'), b('补充描述一下物品特征（可跳过）。'), u('跳过'), b('留一个联系方式，方便对方联系你。\n回复「跳过」不填。'), u('跳过'), b('确认发布失物\n类型：寻物\n物品：黑色水杯\n描述：—\n联系方式：—')] },
+      { name: '类型不合法', input: '不知道', expect: '留在类型步骤', messages: [u('发布失物'), u('不知道'), b('回复「寻物」或「招领」，或「取消」。')] },
+      { name: '取消', input: '取消', expect: '清空表单回菜单', messages: [u('发布失物'), u('取消'), menu()] },
+    ],
+  },
+  {
+    id: 'rating-apply', name: '申请评分对象', short: '食堂 / 人物外号 / 失败',
+    desc: '保留申请评分对象；分类、名称、简介、理由后提交审核；人物类必须用外号。',
+    cases: [
+      { name: '食堂对象', input: '申请评分对象 → 食堂', expect: '预览 → 发布 → 审核', messages: [u('申请评分对象'), b('申请评分对象\n分类：食堂 / 课程 / 设施 / 事件 / 人物 / 其他'), u('食堂'), b('对象名称是什么？'), u('一食堂麻辣香锅'), b('确认申请\n对象：一食堂麻辣香锅\n分类：食堂\n简介：二楼窗口，排队但出餐快。\n理由：想看看大家评价。'), u('发布'), b('申请已提交（#12），等待管理员审核。\n通过后会出现在评分榜，审核结果会推送。')] },
+      { name: '人物外号', input: '申请评分对象 → 人物', expect: '强制填写外号', messages: [u('申请评分对象'), u('人物'), b('人物类必须使用外号。\n外号不超过 40 字。'), u('图书馆战神'), b('确认申请\n对象：图书馆战神\n分类：人物\n外号：图书馆战神')] },
+      { name: '名称为空', input: '空名称', expect: '留在名称步骤', messages: [u('申请评分对象'), u('食堂'), b('对象名称是什么？'), u(''), b('对象名称不能为空，请重新发送。')] },
+      { name: '取消', input: '取消', expect: '回菜单', messages: [u('申请评分对象'), u('取消'), menu()] },
+    ],
+  },
+  {
+    id: 'publish-product', name: '发布商品', short: '只给网页链接',
+    desc: '商品需要 1–9 张图片，Bot 不做完整表单；只返回网页发布链接，避免半成品。',
+    cases: [
+      { name: '网页发布', input: '发布商品', expect: '返回网页链接', messages: [u('发布商品'), b('商品需要 1–9 张图片，请在网页发布：\nhttp://192.168.1.50:5173/publish?type=product'), b('商品可以先在「市场」查看。')] },
+    ],
+  },
+  {
+    id: 'comment', name: '评论', short: '提示 / 预览 / 成功 / 失败',
+    desc: '评论只发一级评论，不做回复评论；目标必须用帖子编号，内容最多 500 字，先预览再发送。',
+    cases: [
+      { name: '开始写评论', input: '评论28', expect: '进入内容步骤', messages: [u('评论28'), b('给「图书馆四楼今天很空」写评论。\n发送内容，回复「取消」退出。')] },
+      { name: '预览', input: '我也想去', expect: '预览内容', messages: [u('评论28'), b('给「图书馆四楼今天很空」写评论。'), u('我也想去'), b('预览\n评论 · 图书馆四楼今天很空\n我也想去\n\n回复「发送」确认 · 「取消」放弃')] },
+      { name: '发送成功', input: '发送', expect: '落库并回菜单', messages: [b('预览\n评论 · 图书馆四楼今天很空\n我也想去'), u('发送'), b('评论已发布。')] },
+      { name: '内容超长', input: '501 字', expect: '留在内容步骤', messages: [u('评论28'), u('这是一段超过五百字的评论……'), b('内容最多 500 字，请重新发送。')] },
+      { name: '帖子不存在', input: '评论999', expect: '明确失败，不猜', messages: [u('评论999'), b('没找到这篇帖子。\n回复「菜单」重新开始。')] },
+      { name: '取消', input: '取消', expect: '回菜单', messages: [u('评论28'), u('取消'), menu()] },
+    ],
+  },
+  {
+    id: 'rating', name: '评分', short: '打分 / 越界 / 预览 / 成功',
+    desc: '评分对象用名称；分数一至十分；锐评可跳过；预览后发送。',
+    cases: [
+      { name: '开始打分', input: '评分 一食堂', expect: '进入分数步骤', messages: [u('评分 一食堂'), b('给「一食堂麻辣香锅」打分，回复一至十分。\n回复「取消」退出。')] },
+      { name: '分数越界', input: '11', expect: '留在分数步骤', messages: [u('评分 一食堂'), u('11'), b('分数需要一至十分，请重新回复。')] },
+      { name: '跳过锐评', input: '8分 → 跳过', expect: '进入确认预览', messages: [u('评分 一食堂'), u('8分'), b('八分。写一句锐评，或回「跳过」。'), u('跳过'), b('预览\n评分 · 一食堂麻辣香锅\n八分\n\n回复「发送」确认 · 「取消」放弃')] },
+      { name: '提交成功', input: '发送', expect: '落库并返回分数', messages: [b('预览\n评分 · 一食堂麻辣香锅\n八分'), u('发送'), b('已记录八分。当前 7.8 分 · 5 人评分。')] },
+      { name: '对象不存在', input: '评分999', expect: '明确失败', messages: [u('评分999'), b('没找到这个评分对象。\n回复「评分榜」看看。')] },
+      { name: '取消', input: '取消', expect: '回菜单', messages: [u('评分 一食堂'), u('取消'), menu()] },
+    ],
+  },
+  {
+    id: 'contact', name: '联系', short: '商品 / 失物 / 失败 / 限额',
+    desc: '联系只用编号：联系商品5、联系失物5；不存在或达到每日次数时给出明确原因。',
+    cases: [
+      { name: '商品联系方式', input: '联系商品5', expect: '返回联系方式', messages: [u('联系商品5'), b('商品 5 · 台灯，暖光可调\n¥45 · 可议\n卖家：演示·阿青\n\n微信 demo-light')] },
+      { name: '失物联系方式', input: '联系失物5', expect: '返回联系方式', messages: [u('联系失物5'), b('失物 5 · 黑色水杯\n二教 305 · 2 小时前\n微信 demo-cup')] },
+      { name: '对象不存在', input: '联系商品999', expect: '明确失败', messages: [u('联系商品999'), b('商品不存在或已删除。')] },
+      { name: '今日次数用完', input: '联系商品5', expect: '不再返回联系方式', messages: [u('联系商品5'), b('今日联系方式查看次数已用完，请明天再试。')] },
+    ],
+  },
+  {
+    id: 'limits', name: '限制与异常', short: '禁言 / 配额 / 失败',
+    desc: '写操作共用账号状态与每日配额；失败必须明确原因，不把用户留在死循环里。',
+    cases: [
+      { name: '账号禁言', input: '发帖', expect: '直接拒绝，不进入表单', messages: [u('发帖'), b('账号当前处于禁言状态，暂时不能发布或修改内容。')] },
+      { name: '发帖配额用完', input: '发布', expect: '提交时拒绝', messages: [u('发帖'), b('今日发帖次数已用完，请明天再试。')] },
+      { name: '评论配额用完', input: '发送', expect: '提交时拒绝', messages: [u('评论28'), u('我也想去'), u('发送'), b('今日评论次数已用完，明天再试。')] },
+      { name: '评分配额用完', input: '发送', expect: '提交时拒绝', messages: [u('评分 一食堂'), u('8分'), u('跳过'), u('发送'), b('今日评分次数已用完，请明天再试。')] },
+    ],
+  },
+  {
+    id: 'boundary', name: '边界与账号', short: '图片 / 昵称 / 封禁 / 限流',
+    desc: '非文字消息、未完成昵称、封禁和限流都必须有明确出口；不能静默忽略。',
+    cases: [
+      { name: '发送图片/文件', input: '图片或文件', expect: '引导文字投稿或网页', messages: [u('[图片]'), b('图片、视频和文件暂不支持投稿，请用文字描述；帖子图片可以到网页发布：\nhttp://192.168.1.50:5173/publish')] },
+      { name: '未完成昵称', input: '任意命令', expect: '先完成资料', messages: [u('今天'), b('请先在网页完成昵称设置：\nhttp://192.168.1.50:5173/me/settings')] },
+      { name: '账号封禁', input: '任意命令', expect: '说明原因并给申诉入口', messages: [u('今天'), b('账号已被封禁，请到网页查看原因并提交申诉：\nhttp://192.168.1.50:5173/me/records?type=appeal')] },
+      { name: '操作过于频繁', input: '连续发命令', expect: '提示稍后再试', messages: [u('今天'), b('操作有点频繁，稍等一下再试。')] },
+    ],
+  },
+  {
+    id: 'push', name: '消息推送', short: '评论 / 审核 / 处罚',
+    desc: '推送是自动消息，不需要命令；只推评论、审核结果、处罚等关键事件，网页已读后不再推。',
+    cases: [
+      { name: '评论通知', input: '自动', expect: '评论人和内容 + 帖子链接', messages: [b('有人评论了你的帖子 28\n\n小林：第三个窗口看着不错，明天去试试。'), b('查看帖子\nhttp://192.168.1.50:5173/posts/28'), b('回复「评论28」可以给帖子 28 继续评论。')] },
+      { name: '审核通过', input: '自动', expect: '审核结果 + 详情链接', messages: [b('你的帖子 28 已通过审核。'), b('查看帖子\nhttp://192.168.1.50:5173/posts/28')] },
+      { name: '处罚通知', input: '自动', expect: '原因 + 申诉入口', messages: [b('你的账号收到处罚。\n原因：发布违规内容\n期限：3 天'), b('查看与申诉\nhttp://192.168.1.50:5173/me/punishments')] },
+    ],
+  },
+];
+
+const sidebar = document.getElementById('sidebar');
+const casesEl = document.getElementById('cases');
+let active = 'menu';
+
+function esc(value) {
+  return String(value).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+}
+function avatar(kind) { return `<div class="avatar ${kind}">${kind === 'bot' ? '80' : 'A'}</div>`; }
+function bubble(text, out = false) {
+  return `<div class="row ${out ? 'out' : ''}">${out ? '' : avatar('bot')}<div class="bubble ${out ? 'out' : ''}">${esc(text)}</div>${out ? avatar('me') : ''}</div>`;
+}
+function menuCard(m) {
+  const rows = m.rows.map(r => `<div class="menu-row"><span class="n">${esc(r.n)}</span><div class="t"><strong>${esc(r.t)}</strong><small>${esc(r.d)}</small></div><span class="arrow">›</span></div>`).join('');
+  return `<div class="row">${avatar('bot')}<div class="img-msg"><div class="menu-card"><div class="menu-brand"><b>80CC</b><span>校园圈</span></div>${rows}<div class="menu-foot">${esc(m.foot)}</div></div></div></div>`;
+}
+function postCard(m) {
+  const imgs = IMG.post.map(seed => `<img src="${seed}" alt="">`).join('');
+  return `<div class="row">${avatar('bot')}<div class="img-msg post-card"><div class="media three">${imgs}<div class="shade"></div><div class="media-top"><span>${esc(m.label)}</span><span>${esc(m.index)}</span></div></div><div class="card-body"><div class="card-kicker"><span>发帖墙</span><span class="idx">10:26</span></div><h3>${esc(m.title)}</h3><p class="card-meta">${esc(m.meta)}</p><p class="card-excerpt">${esc(m.excerpt)}</p><div class="comments"><b>小林</b> 第三个窗口看着不错，明天去试试。<span class="more">还有 ${m.comments - 1} 条</span></div><div class="card-foot"><span>80CC · 评论 ${m.comments}</span><span class="action">${esc(m.action)}</span></div></div></div></div>`;
+}
+function productCard(m) {
+  return `<div class="row">${avatar('bot')}<div class="img-msg product-card"><div class="media single"><img src="${IMG.product}" alt=""><div class="shade"></div><div class="media-top"><span>${esc(m.label)}</span><span>${esc(m.index)}</span></div></div><div class="card-body"><div class="card-kicker"><span>出售</span><span class="idx">市场</span></div><h3>${esc(m.title)}</h3><p class="price">${esc(m.price)}</p><p class="card-meta">${esc(m.meta)}</p><div class="card-foot"><span>80CC · 市场</span><span class="action">${esc(m.action)}</span></div></div></div></div>`;
+}
+function lostCard(m) {
+  return `<div class="row">${avatar('bot')}<div class="img-msg lost-card"><div class="media single"><img src="${IMG.lost}" alt=""><div class="shade"></div><div class="media-top"><span>${esc(m.label)}</span><span>${esc(m.index)}</span></div></div><div class="card-body"><div class="card-kicker"><span>寻物</span><span class="idx">失物招领</span></div><h3>${esc(m.title)}</h3><p class="card-meta">${esc(m.meta)}</p><div class="card-foot"><span>80CC · 失物</span><span class="action">${esc(m.action)}</span></div></div></div></div>`;
+}
+function boardCard() {
+  return `<div class="row">${avatar('bot')}<div class="img-msg board-card"><h3>评分榜</h3><p class="board-sub">总榜 · Top 5</p><div class="board-row"><span class="rank">01</span><span class="name">一食堂麻辣香锅</span><span class="score">7.8 · 5人</span></div><div class="board-foot">满 5 人后自动上榜 · 评分 一食堂</div></div></div>`;
+}
+function renderMessage(m) {
+  if (m.kind === 'time') return `<div class="time">${esc(m.text)}</div>`;
+  if (m.kind === 'user') return bubble(m.text, true);
+  if (m.kind === 'bot') return bubble(m.text);
+  if (m.kind === 'menu') return menuCard(m);
+  if (m.kind === 'post') return postCard(m);
+  if (m.kind === 'product') return productCard(m);
+  if (m.kind === 'lost') return lostCard(m);
+  if (m.kind === 'board') return boardCard();
+  return '';
+}
+function phone(c, index) {
+  return `<div class="device-wrap"><div class="device"><div class="screen"><div class="island"></div><div class="status"><span>9:41</span><span class="status-right"><span class="signal"><i></i><i></i><i></i><i></i></span><span class="wifi"></span><span class="battery"><i></i></span></span></div><div class="nav"><span class="back">‹</span><span class="nav-title">80CC 校园圈</span><span class="nav-right"><span>···</span><span class="nav-circle"></span></span></div><div class="chat">${c.messages.map(renderMessage).join('')}</div><div class="input"><div class="input-row"><span class="round-icon voice"></span><div class="input-field"></div><span class="round-icon smile"></span><span class="round-icon plus"></span></div><div class="home-bar"></div></div></div></div><div class="caption"><b>${esc(c.name)}</b><span>${esc(c.input)} → ${esc(c.expect)}</span></div><div class="case-meta">状态 ${String(index + 1).padStart(2, '0')}</div></div>`;
+}
+function renderSidebar() {
+  sidebar.innerHTML = '<p class="side-title">命令分组</p>' + groups.map(g => `<button class="scheme-btn ${g.id === active ? 'active' : ''}" data-id="${g.id}"><b>${String(groups.indexOf(g) + 1).padStart(2, '0')}</b><span><strong>${esc(g.name)}</strong><small>${esc(g.short)}</small></span></button>`).join('');
+  sidebar.querySelectorAll('.scheme-btn').forEach(btn => btn.addEventListener('click', () => { active = btn.dataset.id; render(); }));
+}
+function render() {
+  const g = groups.find(x => x.id === active) || groups[0];
+  renderSidebar();
+  document.getElementById('group-title').innerHTML = `${esc(g.name)} <span>${esc(g.short)}</span>`;
+  document.getElementById('group-desc').textContent = g.desc;
+  document.getElementById('group-count').textContent = `${g.cases.length} 个状态`;
+  casesEl.innerHTML = g.cases.map((c, i) => phone(c, i)).join('');
+  document.getElementById('coverage').innerHTML = `<b>覆盖：</b>${groups.map(x => `${esc(x.name)}（${x.cases.length}）`).join(' · ')}<br><b>统一编号：</b>帖子 <code>28</code> · 商品 <code>5</code> · 失物 <code>5</code> · 评分对象 <code>7</code>。不包含搜索、我的、回复评论。<br><b>闭环结论：</b>命令级成功/空/失败/取消/限额都有出口；审核结果当前依赖消息推送，推送失败时没有 Bot 内查询入口。<br><b>待确认：</b>「今天」无新内容后是否保留「重看今天」；是否增加一个隐藏的「状态」查询。`;
+}
+render();
+</script>
+</body>
+</html>
