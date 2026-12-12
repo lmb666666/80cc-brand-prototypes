@@ -63,6 +63,13 @@
   .author-line b { display: block; font-size: 28px; line-height: 1.2; }
   .author-line time { display: block; margin-top: 5px; font-size: 22px; color: #7b8d80; }
   .top-right { display: flex; align-items: center; gap: 22px; flex: none; }
+  .brand { display: inline-flex; align-items: center; gap: 14px; font-size: 27px; font-weight: 800; color: var(--brand); letter-spacing: -.04em; }
+  .mark {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 52px; height: 52px; border-radius: 16px; background: var(--yellow);
+    color: var(--brand); font-size: 17px; font-weight: 800; letter-spacing: -.07em;
+    transform: rotate(-3deg);
+  }
   .id-badge {
     display: inline-flex; align-items: center; justify-content: center;
     padding: 10px 16px; border-radius: 13px; background: var(--yellow); color: #5d5227;
@@ -157,7 +164,7 @@
     </div>
     <div class="rules">
       <span><b>结构</b> 顶行：作者 · 赞数 · 编号；下面：标题 → 正文 → 图片/视频 → 评论</span>
-      <span><b>品牌</b> 卡片内不出现 logo / 80CC 字标</span>
+      <span><b>品牌</b> 帖子/商品/失物不出现；评分榜/评分动态保留 80CC</span>
       <span><b>底部</b> 无按钮，卡片到评论结束</span>
     </div>
   </header>
@@ -216,6 +223,8 @@
     { name: "二教 201", meta: "课程教学 · 6 人", score: "7.8", width: "78%" },
     { name: "操场夜跑", meta: "校园活动 · 4 人", score: "8.6", width: "86%" }
   ];
+
+  const brand = () => `<div class="brand"><span class="mark">80</span><span>80CC</span></div>`;
 
   const topRow = (left, right) => `
     <div class="topline">
@@ -276,7 +285,7 @@
     <div class="mini-media"><img src="${lost.image}" alt=""><span class="tag">${lost.type}</span></div>`;
 
   const boardCard = () => `
-    ${topRow(`<span class="stats">TOP 5</span>`, `<span class="id-badge">评分榜</span>`)}
+    ${topRow(brand(), `<span class="id-badge">评分榜</span>`)}
     <h2 class="rating-title">评分榜 · 总榜</h2>
     <div class="rating-sub">12-12 · 满 5 人评分后入榜</div>
     <div class="rows">
@@ -290,7 +299,7 @@
     </div>`;
 
   const digestCard = () => `
-    ${topRow(`<span class="stats">12-12</span>`, `<span class="id-badge">评分动态</span>`)}
+    ${topRow(brand(), `<span class="id-badge">评分动态</span>`)}
     <h2 class="rating-title">今日评分动态</h2>
     <div class="rating-sub">12-12 · 与昨日结束时的分数对比</div>
     <div class="digest-section">
