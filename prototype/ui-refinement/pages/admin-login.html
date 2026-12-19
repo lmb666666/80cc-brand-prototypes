@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>管理后台登录 · 80CC UI 精修原型</title>
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/shell.css">
+  <link rel="stylesheet" href="../assets/pages.css">
+</head>
+<body>
+  <main class="admin-login-page">
+    <section class="admin-login-brand" aria-label="80CC 管理后台介绍">
+      <div class="admin-login-brand__top">
+        <span class="brand" style="--mark-size:34px">
+          <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M14.4 0H33.6A14.4 14.4 0 0 1 48 14.4V44.16A3.84 3.84 0 0 1 44.16 48H14.4A14.4 14.4 0 0 1 0 33.6V14.4A14.4 14.4 0 0 1 14.4 0Z" fill="var(--logo-bg)"/>
+            <path d="M35.52 48L48 35.52V48Z" fill="var(--logo-fold)"/>
+            <text x="24" y="31" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif" font-size="22.1" font-weight="900" letter-spacing="-1.4" fill="var(--logo-fg)">80</text>
+          </svg>
+          <span class="brand__wordmark">80CC</span>
+        </span>
+        <span class="admin-login-tag">管理后台</span>
+      </div>
+
+      <div class="admin-login-intro">
+        <h1>80CC 管理后台</h1>
+        <p>审核、举报、申诉与用户管理都在这里完成。</p>
+      </div>
+
+      <span class="admin-login-watermark" aria-hidden="true">80</span>
+    </section>
+
+    <section class="admin-login-panel">
+      <div class="admin-login-mobile-brand" aria-label="80CC 管理后台">
+        <span class="brand-badge" style="--mark-size:32px">
+          <svg viewBox="0 0 96 48" aria-hidden="true">
+            <path d="M14.4 0H81.6A14.4 14.4 0 0 1 96 14.4V44.16A3.84 3.84 0 0 1 92.16 48H14.4A14.4 14.4 0 0 1 0 33.6V14.4A14.4 14.4 0 0 1 14.4 0Z" fill="var(--logo-bg)"/>
+            <path d="M83.52 48L96 35.52V48Z" fill="var(--logo-fold)"/>
+            <text x="48" y="31" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif" font-size="20" font-weight="900" letter-spacing="-1.2" fill="var(--logo-fg)">80CC</text>
+          </svg>
+        </span>
+        <span class="admin-login-tag">管理后台</span>
+      </div>
+
+      <div class="admin-login-card" data-panels>
+        <header class="admin-login-head">
+          <h2>登录管理后台</h2>
+          <p>使用管理员账号登录。所有操作都会记录。</p>
+        </header>
+
+        <div class="tabs tabs--full tabs--lg admin-login-mode" role="tablist" aria-label="管理员类型">
+          <button type="button" class="tabs__trigger" role="tab" id="admin-tab-super" aria-controls="admin-super-panel" aria-selected="true" data-tab-target="admin-super-panel">超级管理员登录</button>
+          <button type="button" class="tabs__trigger" role="tab" id="admin-tab-normal" aria-controls="admin-normal-panel" aria-selected="false" data-tab-target="admin-normal-panel">普通管理员登录</button>
+        </div>
+
+        <div data-panels>
+          <form id="admin-super-panel" class="admin-login-form" data-tab-panel role="tabpanel" aria-labelledby="admin-tab-super">
+            <div class="admin-login-field">
+              <label for="admin-username">用户名</label>
+              <input id="admin-username" class="input input--lg" autocomplete="username" placeholder="输入管理员用户名">
+            </div>
+            <div class="admin-login-field">
+              <label for="admin-password">密码</label>
+              <input id="admin-password" class="input input--lg" type="password" autocomplete="current-password" placeholder="输入密码">
+            </div>
+            <div class="admin-login-field">
+              <label for="admin-code">动态验证码</label>
+              <input id="admin-code" class="input input--lg input--center" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code">
+              <div class="admin-login-help">
+                <span>验证器 App 每 30 秒刷新</span>
+                <button type="button">使用备份码</button>
+              </div>
+            </div>
+            <button type="submit" class="btn btn--brand btn--cta btn--block">登录</button>
+          </form>
+
+          <form id="admin-normal-panel" class="admin-login-form" data-tab-panel role="tabpanel" aria-labelledby="admin-tab-normal" hidden>
+            <div class="admin-login-field">
+              <label for="admin-phone">管理员手机号</label>
+              <input id="admin-phone" class="input input--lg" type="tel" inputmode="numeric" autocomplete="tel" maxlength="11" placeholder="请输入管理员手机号">
+            </div>
+            <p class="admin-login-hint">仅已授权的普通管理员手机号可获取验证码。</p>
+            <button type="submit" class="btn btn--brand btn--cta btn--block">获取验证码</button>
+          </form>
+        </div>
+
+        <footer class="admin-login-foot">
+          仅授权管理员可访问<br>
+          <a href="../index.html">返回 80CC</a>
+        </footer>
+      </div>
+    </section>
+
+    <button type="button" class="btn btn--ghost btn--icon admin-login-theme" data-theme-toggle aria-label="切换主题">
+      <span data-icon="moon"></span>
+    </button>
+  </main>
+
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/page.js"></script>
+</body>
+</html>

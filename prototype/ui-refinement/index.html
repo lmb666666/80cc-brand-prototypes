@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>80CC UI 精细化打磨 · 1:1 原型</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/reviewer.css">
+</head>
+<body>
+  <div class="rv-shell">
+    <header class="rv-bar">
+      <div class="rv-bar__inner">
+        <a class="rv-brand" href="index.html" aria-label="80CC UI 精修原型">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M14.4 0H33.6A14.4 14.4 0 0 1 48 14.4V44.16A3.84 3.84 0 0 1 44.16 48H14.4A14.4 14.4 0 0 1 0 33.6V14.4A14.4 14.4 0 0 1 14.4 0Z" fill="#1f5a45"/>
+            <path d="M35.52 48L48 35.52V48Z" fill="#c96b3b"/>
+            <text x="24" y="31" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif" font-size="22.1" font-weight="900" letter-spacing="-1.4" fill="#fffcf5">80</text>
+          </svg>
+          <span class="rv-brand__name">80CC UI 精修原型</span>
+        </a>
+        <span class="rv-bar__badge">已确认方向</span>
+        <a class="rv-bar__link" href="../index.html">全部原型</a>
+      </div>
+    </header>
+
+    <main class="rv-main">
+      <section class="rv-intro">
+        <p class="rv-eyebrow">UI REFINEMENT PROTOTYPE · 2026-12-19</p>
+        <h1 class="rv-title">界面组件精细化 · 1:1 页面原型</h1>
+        <p class="rv-lead">
+          不改现有布局排版，只打磨组件层：页面分类与登录方式统一为「浅色分段条 + 小卡片选中块」，输入框/选择器统一为 11px 圆角边框体系，按钮明确为主 CTA 胶囊与普通 11px 圆角两种形状。以下页面按真实应用壳、真实尺寸和真实数据密度还原。
+        </p>
+      </section>
+
+      <section class="rv-controls" aria-label="原型预览控制">
+        <div class="rv-control-row">
+          <span class="rv-control-label">页面场景</span>
+          <div class="rv-tabs" id="rv-pages" role="tablist" aria-label="页面场景"></div>
+        </div>
+        <div class="rv-control-row">
+          <span class="rv-control-label">预览平台</span>
+          <div class="rv-seg" id="rv-platform" role="group" aria-label="预览平台">
+            <button type="button" class="rv-seg__btn is-active" data-platform="desktop" aria-pressed="true">桌面端 1440×900</button>
+            <button type="button" class="rv-seg__btn" data-platform="mobile" aria-pressed="false">手机 390×844</button>
+          </div>
+          <div class="rv-control-right">
+            <span class="rv-control-label">主题</span>
+            <div class="rv-seg" id="rv-theme" role="group" aria-label="主题">
+              <button type="button" class="rv-seg__btn is-active" data-theme="light" aria-pressed="true">浅色</button>
+              <button type="button" class="rv-seg__btn" data-theme="dark" aria-pressed="false">深色</button>
+            </div>
+            <button type="button" class="rv-fit-btn is-active" id="rv-fit" aria-pressed="true">适应窗口</button>
+            <a class="rv-open-link" id="rv-open" target="_blank" rel="noopener">新窗口 1:1 <span data-icon="external-link"></span></a>
+          </div>
+        </div>
+      </section>
+
+      <div class="rv-note" id="rv-note"></div>
+
+      <section class="rv-stage" aria-label="页面预览">
+        <div class="rv-stage__meta">
+          <span id="rv-meta"><strong>发帖墙</strong> · 桌面端 1440×900</span>
+          <span class="rv-stage__hint" id="rv-hint">页内可滚动 · 真实断点渲染</span>
+        </div>
+        <div class="rv-viewport-wrap" id="rv-wrap">
+          <div class="rv-viewport" id="rv-viewport">
+            <div class="rv-canvas" id="rv-canvas" data-platform="desktop">
+              <iframe class="rv-frame" id="rv-frame" title="页面原型预览"></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="rv-footer">
+        本页仅为原型评审，不参与构建。所有页面使用与正式前端一致的 tokens、断点、宽度与页面布局；数据为模拟内容。
+      </footer>
+    </main>
+  </div>
+
+  <script src="assets/icons.js"></script>
+  <script src="assets/reviewer.js"></script>
+</body>
+</html>

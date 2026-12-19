@@ -1,0 +1,1061 @@
+/* ============================================================
+   80CC 信息卡片设计系统（2026-12-19 选型）
+   帖子 P1 标准图文卡 / 商品 M4 统一头部封面标签卡（专页）与
+   M2 统一头部横向清单卡（首页）/ 失物 LC 统一头部封面标签卡（专页桌面）
+   与 L2 统一头部档案卡（专页移动 / 首页）/ 评分 R4 变色刻度 + 滚动锐评
+   ============================================================ */
+
+.cc-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 1.125rem;
+  background: var(--card);
+  color: var(--foreground);
+  transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.cc-card:focus-within {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 30%, transparent);
+}
+
+@media (min-width: 60rem) {
+  .cc-card {
+    border-color: var(--border);
+  }
+
+  .cc-card:hover {
+    border-color: color-mix(in srgb, var(--brand) 38%, var(--border));
+  }
+}
+
+.cc-query {
+  container-type: inline-size;
+}
+
+/* ---------- 统一头部 ---------- */
+
+.cc-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  margin-bottom: 10px;
+}
+
+.cc-head .cc-avatar {
+  width: 26px;
+  height: 26px;
+}
+
+.cc-author {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--foreground);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cc-dot {
+  flex: none;
+  color: color-mix(in srgb, var(--muted-foreground) 65%, transparent);
+}
+
+.cc-time {
+  flex: none;
+  color: var(--muted-foreground);
+  font-size: 11.5px;
+  line-height: 18px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.cc-head-end {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 5px;
+  margin-left: auto;
+}
+
+.cc-head.is-compact {
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.cc-head.is-compact .cc-avatar {
+  width: 20px;
+  height: 20px;
+}
+
+.cc-head.is-compact .cc-author {
+  font-size: 11.5px;
+}
+
+.cc-head.is-compact .cc-time {
+  font-size: 10px;
+}
+
+.cc-head.is-compact .cc-dot {
+  display: none;
+}
+
+@container (min-width: 300px) {
+  .cc-head.is-compact {
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .cc-head.is-compact .cc-avatar {
+    width: 26px;
+    height: 26px;
+  }
+
+  .cc-head.is-compact .cc-author {
+    font-size: 13px;
+  }
+
+  .cc-head.is-compact .cc-time {
+    font-size: 11.5px;
+  }
+
+  .cc-head.is-compact .cc-dot {
+    display: inline;
+  }
+}
+
+/* ---------- 徽标 ---------- */
+
+.cc-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 4px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 0.375rem;
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cc-badge svg {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+
+.cc-badge--module {
+  height: 22px;
+  padding: 0 7px;
+}
+
+.cc-badge--module-lost {
+  background: color-mix(in srgb, var(--info) 12%, transparent);
+  color: var(--info);
+}
+
+.cc-badge--pin {
+  gap: 3px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 10.5px;
+}
+
+.cc-badge--pin svg {
+  width: 11px;
+  height: 11px;
+}
+
+.cc-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 0.375rem;
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cc-head .cc-status {
+  height: 21px;
+  padding: 0 7px;
+}
+
+.cc-head.is-compact .cc-status,
+.cc-head.is-compact .cc-badge {
+  height: 18px;
+  padding: 0 5px;
+  font-size: 10px;
+}
+
+.cc-head.is-compact .cc-badge--module {
+  height: 18px;
+  padding: 0 6px;
+  font-size: 10px;
+}
+
+@container (min-width: 300px) {
+  .cc-head.is-compact .cc-status {
+    height: 21px;
+    padding: 0 7px;
+    font-size: 11px;
+  }
+
+  .cc-head.is-compact .cc-badge {
+    height: 21px;
+    padding: 0 7px;
+    font-size: 11px;
+  }
+
+  .cc-head.is-compact .cc-badge--module {
+    height: 22px;
+  }
+}
+
+.cc-mod-post {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.cc-mod-product {
+  background: color-mix(in srgb, var(--warning) 12%, transparent);
+  color: var(--warning);
+}
+
+.cc-mod-lost {
+  background: color-mix(in srgb, var(--info) 12%, transparent);
+  color: var(--info);
+}
+
+.cc-mod-rating {
+  background: var(--highlight-soft);
+  color: var(--highlight-ink);
+}
+
+.cc-st-sell {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.cc-st-buy,
+.cc-st-lost {
+  background: color-mix(in srgb, var(--warning) 12%, transparent);
+  color: var(--warning);
+}
+
+.cc-st-found {
+  background: color-mix(in srgb, var(--success) 12%, transparent);
+  color: var(--success);
+}
+
+.cc-neg {
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ---------- 通用媒体 ---------- */
+
+.cc-media-pill {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: rgba(20, 18, 15, 0.62);
+  color: #fff;
+  font-size: 10.5px;
+  line-height: 1;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.cc-play-badge {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.cc-play-badge > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: rgba(20, 18, 15, 0.58);
+  color: #fff;
+}
+
+.cc-play-badge svg {
+  width: 16px;
+  height: 16px;
+  margin-left: 2px;
+  fill: currentColor;
+}
+
+/* ---------- 帖子 P1 标准图文卡 ---------- */
+
+.post-card {
+  padding: 14px 16px 15px;
+}
+
+.post-card-title {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+}
+
+.post-card-excerpt {
+  display: -webkit-box;
+  margin: 5px 0 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  line-height: 22px;
+  overflow-wrap: break-word;
+}
+
+.post-card-media {
+  position: relative;
+  margin-top: 11px;
+  overflow: hidden;
+  border-radius: 0.6875rem;
+  background: var(--secondary);
+}
+
+.post-card-media > img,
+.post-card-media-placeholder {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.post-card-media-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted-foreground);
+}
+
+.post-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 11px;
+  overflow: hidden;
+  border-radius: 0.6875rem;
+}
+
+.post-card-grid.is-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.post-card-grid-cell {
+  position: relative;
+  overflow: hidden;
+  background: var(--secondary);
+}
+
+.post-card-grid-cell img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.post-card-foot {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 11px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+
+.post-card-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.post-card-stat svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------- 商品 M4 统一头部封面标签卡（专页） ---------- */
+
+.product-card {
+  padding: 10px;
+}
+
+.product-card-cover {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 0.75rem;
+  background: var(--secondary);
+  color: var(--muted-foreground);
+}
+
+.product-card-cover > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-card-price {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 5px 9px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--card);
+  color: var(--foreground);
+  font-size: 16px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.product-card-price small {
+  margin-right: 1px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.product-card-price .cc-neg {
+  margin-left: 2px;
+  font-size: 10.5px;
+}
+
+.product-card-body {
+  padding: 9px 3px 3px;
+}
+
+.product-card-title {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 15px;
+  line-height: 21px;
+  font-weight: 600;
+  overflow-wrap: break-word;
+}
+
+/* ---------- 商品 M2 统一头部横向清单卡（首页） ---------- */
+
+.product-list-card {
+  padding: 13px 14px 14px;
+}
+
+.product-list-card .cc-head {
+  margin-bottom: 9px;
+}
+
+.product-list-card-row {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.product-list-card-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.product-list-card-title {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 15.5px;
+  line-height: 21px;
+  font-weight: 600;
+  overflow-wrap: break-word;
+}
+
+.product-list-card-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.product-list-card-price {
+  color: var(--foreground);
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.product-list-card-price small {
+  margin-right: 1px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.product-list-card-cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 104px;
+  height: 104px;
+  overflow: hidden;
+  border-radius: 0.6875rem;
+  background: var(--secondary);
+  color: var(--muted-foreground);
+}
+
+.product-list-card-cover > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- 失物 L2 统一头部档案卡（专页移动 / 首页） ---------- */
+
+.lost-card {
+  padding: 14px 16px 15px;
+}
+
+.lost-card-title {
+  display: -webkit-box;
+  margin: 0 0 8px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+}
+
+.lost-card-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.lost-card-fields {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 5px 8px;
+  min-width: 0;
+  font-size: 12.5px;
+  line-height: 18px;
+}
+
+.lost-card-fields dt,
+.lost-card-fields dd {
+  margin: 0;
+}
+
+.lost-card-label {
+  color: var(--muted-foreground);
+  font-size: 11.5px;
+}
+
+.lost-card-value {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  color: color-mix(in srgb, var(--foreground) 84%, var(--muted-foreground));
+}
+
+.lost-card-icon {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  color: var(--muted-foreground);
+  stroke-width: 1.8;
+}
+
+.lost-card-value-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lost-card-cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 78px;
+  height: 78px;
+  overflow: hidden;
+  border-radius: 0.6875rem;
+  background: var(--secondary);
+  color: var(--muted-foreground);
+}
+
+.lost-card-cover > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- 失物 LC 统一头部封面标签卡（专页桌面） ---------- */
+
+.lost-cover-card {
+  padding: 10px;
+}
+
+.lost-cover-media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 0.75rem;
+  background: var(--secondary);
+  color: var(--muted-foreground);
+}
+
+.lost-cover-media > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lost-cover-media.is-empty {
+  background: color-mix(in srgb, var(--info) 10%, var(--card));
+}
+
+.lost-cover-card.is-lost .lost-cover-media.is-empty {
+  background: color-mix(in srgb, var(--warning) 12%, var(--card));
+}
+
+.lost-cover-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--card) 64%, transparent);
+  color: var(--muted-foreground);
+}
+
+.lost-cover-time {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--card);
+  color: var(--foreground);
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.lost-cover-time svg {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  color: var(--muted-foreground);
+}
+
+.lost-cover-body {
+  padding: 9px 3px 3px;
+}
+
+.lost-cover-title {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 15px;
+  line-height: 21px;
+  font-weight: 600;
+  overflow-wrap: break-word;
+}
+
+.lost-cover-loc {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  margin-top: 6px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 17px;
+}
+
+.lost-cover-loc svg {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+
+.lost-cover-loc span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lost-cover-handling {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  margin-top: 4px;
+  color: color-mix(in srgb, var(--foreground) 84%, var(--muted-foreground));
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.lost-cover-handling svg {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  color: var(--muted-foreground);
+}
+
+.lost-cover-handling span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- 评分 R4+ 刻度条卡（变色刻度 + 滚动锐评） ---------- */
+
+.rating-card {
+  --r4-color: var(--brand);
+  padding: 14px 16px;
+}
+
+.rating-card[data-band='low'] {
+  --r4-color: var(--destructive);
+}
+
+.rating-card[data-band='mid'] {
+  --r4-color: var(--highlight);
+}
+
+.rating-card[data-band='high'] {
+  --r4-color: var(--brand);
+}
+
+.rating-card[data-band='none'] {
+  --r4-color: var(--muted-foreground);
+}
+
+.rating-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.rating-card-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.rating-card-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rating-card-rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: 26px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 0.375rem;
+  background: var(--secondary);
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.rating-card-rank.is-top {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.rating-card-cat {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 0.375rem;
+  background: var(--secondary);
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.rating-card-name {
+  min-width: 0;
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 23px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  overflow-wrap: break-word;
+}
+
+.rating-card-score {
+  flex: none;
+  color: var(--r4-color);
+  text-align: right;
+  font-size: 24px;
+  line-height: 26px;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+
+.rating-card-score small {
+  margin-left: 1px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.rating-card-insufficient {
+  color: color-mix(in srgb, var(--foreground) 78%, var(--muted-foreground));
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.rating-card-bar {
+  display: flex;
+  gap: 3px;
+  margin-top: 10px;
+}
+
+.rating-card-bar i {
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.rating-card-bar i.is-on {
+  background: var(--r4-color);
+}
+
+.rating-card-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 7px;
+  color: var(--muted-foreground);
+  font-size: 11.5px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rating-card-sub .cc-badge {
+  height: 19px;
+  padding: 0 6px;
+  font-size: 10px;
+}
+
+.rating-card-review {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  margin-top: 8px;
+  padding: 0 9px;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--secondary) 56%, transparent);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.rating-card-ticker-viewport {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.rating-card-ticker-viewport.is-scrolling {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
+}
+
+.rating-card-ticker {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+}
+
+.rating-card-ticker.is-scrolling {
+  animation: rating-card-marquee var(--ticker-duration, 16s) linear infinite;
+}
+
+.rating-card-review:hover .rating-card-ticker.is-scrolling {
+  animation-play-state: paused;
+}
+
+.rating-card-ticker-item {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding-right: 36px;
+  white-space: nowrap;
+}
+
+.rating-card-ticker-content {
+  display: inline-flex;
+  align-items: center;
+  color: color-mix(in srgb, var(--foreground) 82%, var(--muted-foreground));
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.rating-card-mark {
+  color: var(--highlight);
+  font-weight: 700;
+}
+
+.rating-card-by {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 1 auto;
+  max-width: 40%;
+  min-width: 0;
+  gap: 4px;
+  color: var(--muted-foreground);
+  font-size: 11.5px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.rating-card-by .cc-avatar {
+  width: 16px;
+  height: 16px;
+  margin-right: 1px;
+}
+
+.rating-card-by strong {
+  min-width: 0;
+  overflow: hidden;
+  color: color-mix(in srgb, var(--foreground) 82%, var(--muted-foreground));
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@keyframes rating-card-marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rating-card-ticker.is-scrolling {
+    animation: none;
+  }
+
+  .rating-card-ticker-viewport.is-scrolling {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .rating-card-ticker.is-scrolling .rating-card-ticker-item + .rating-card-ticker-item {
+    display: none;
+  }
+}

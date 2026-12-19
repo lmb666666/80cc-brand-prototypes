@@ -1,0 +1,98 @@
+/* 80CC 青苔 MOSS tokens — 与 web/src/styles/main.css 对齐，并补充本次精修 token */
+:root {
+  color-scheme: light;
+
+  --background: #f4f1e8;
+  --foreground: #1b2a24;
+  --card: #fffcf5;
+  --card-foreground: #1b2a24;
+  --popover: #fffcf5;
+  --popover-foreground: #1b2a24;
+  --primary: #1f5a45;
+  --primary-foreground: #ffffff;
+  --secondary: #ede9df;
+  --secondary-foreground: #1b2a24;
+  --muted: #ede9df;
+  --muted-foreground: #636a62;
+  --accent: #ede9df;
+  --accent-foreground: #1b2a24;
+  --destructive: #b91c1c;
+  --destructive-foreground: #fffcf5;
+  --border: #e1dccf;
+  --input: #e1dccf;
+  --ring: #1f5a45;
+  --success: #166534;
+  --warning: #92400e;
+  --info: #1d4ed8;
+  --brand: #1f5a45;
+  --brand-foreground: #ffffff;
+  --brand-soft: #d8e6dd;
+  --highlight: #c96b3b;
+  --highlight-soft: #f5e2d6;
+  --highlight-ink: #8e4522;
+  --logo-bg: #1f5a45;
+  --logo-fg: #fffcf5;
+  --logo-fold: #c96b3b;
+  --logo-wordmark: #1b2a24;
+
+  --radius: 0.5rem;
+  --radius-control: 11px;
+  --radius-card: 18px;
+  --radius-badge: 6px;
+  --radius-pill: 999px;
+
+  --shadow-xs: 0 1px 2px rgba(27, 42, 36, 0.06);
+  --shadow-popover: 0 16px 40px rgba(0, 0, 0, 0.12);
+  --overlay: rgba(18, 17, 15, 0.42);
+
+  --success-soft: #e6f1e8;
+  --warning-soft: #f5ead8;
+  --info-soft: #e5eefb;
+  --destructive-soft: #f7e3df;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: #131311;
+  --foreground: #f2efe7;
+  --card: #1b1a17;
+  --card-foreground: #f2efe7;
+  --popover: #1b1a17;
+  --popover-foreground: #f2efe7;
+  --primary: #66a88b;
+  --primary-foreground: #131311;
+  --secondary: #24231f;
+  --secondary-foreground: #f2efe7;
+  --muted: #24231f;
+  --muted-foreground: #a8a59e;
+  --accent: #24231f;
+  --accent-foreground: #f2efe7;
+  --destructive: #f87171;
+  --destructive-foreground: #131311;
+  --border: #32302b;
+  --input: #32302b;
+  --ring: #66a88b;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --info: #60a5fa;
+  --brand: #66a88b;
+  --brand-foreground: #131311;
+  --brand-soft: #25332b;
+  --highlight: #e28a5f;
+  --highlight-soft: #3a2418;
+  --highlight-ink: #f0a47e;
+  --logo-bg: #2f7a5c;
+  --logo-fg: #fffcf5;
+  --logo-fold: #e28a5f;
+  --logo-wordmark: #f2efe7;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.22);
+  --shadow-popover: 0 16px 40px rgba(0, 0, 0, 0.5);
+  --overlay: rgba(0, 0, 0, 0.58);
+
+  --success-soft: #203127;
+  --warning-soft: #3a3220;
+  --info-soft: #1f2c3d;
+  --destructive-soft: #372322;
+}

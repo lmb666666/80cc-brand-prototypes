@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>组件规范 · 80CC UI 精修原型</title>
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/shell.css">
+  <link rel="stylesheet" href="../assets/pages.css">
+</head>
+<body>
+  <main class="spec-wrap">
+    <header class="spec-header" style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px">
+      <div>
+        <p class="spec-eyebrow">80CC · UI REFINEMENT SYSTEM</p>
+        <h1 class="spec-title">组件精修规范</h1>
+        <p class="spec-desc">已确认方向：分段 Tab（浅色分段条 + 小卡片选中块）、统一 11px 表单控件；本页用于核对组件状态、尺寸与细节。</p>
+      </div>
+      <button type="button" class="btn btn--outline btn--icon" data-theme-toggle aria-label="切换主题" style="margin-top:2px">
+        <span data-icon="moon"></span>
+      </button>
+    </header>
+
+    <div class="spec-grid">
+      <section class="spec-card spec-card--wide">
+        <h2 class="spec-card__title">分段 Tabs · 页面分类 / 登录方式</h2>
+        <p class="spec-card__desc">浅色分段条 11px 圆角 + 内层 8px 小卡片选中块；选中项使用品牌色文字与极轻阴影，不颗颗做边框胶囊。</p>
+        <div class="spec-row">
+          <div class="tabs" role="tablist" aria-label="排序方式示例">
+            <button type="button" class="tabs__trigger" role="tab" aria-selected="true">最新</button>
+            <button type="button" class="tabs__trigger" role="tab" aria-selected="false">热门</button>
+          </div>
+          <div class="tabs" role="tablist" aria-label="带计数示例">
+            <button type="button" class="tabs__trigger" role="tab" aria-selected="true">全部<span class="tabs__count">28</span></button>
+            <button type="button" class="tabs__trigger" role="tab" aria-selected="false">内容<span class="tabs__count">12</span></button>
+            <button type="button" class="tabs__trigger" role="tab" aria-selected="false">举报<span class="tabs__count">9</span></button>
+          </div>
+          <div class="tabs" role="tablist" aria-label="多分类示例">
+            <button type="button" class="tabs__trigger" role="tab" aria-selected="false">总榜</button>
+            <button type="button" class="tabs__trigger" role="tab" aria-selected="true">高分</button>
+            <button type="button" class="tabs__trigger" role="tab" aria-selected="false">低分</button>
+            <button type="button" class="tabs__trigger" role="tab" aria-selected="false">最多评价</button>
+          </div>
+        </div>
+        <div class="spec-row" style="max-width:400px">
+          <div class="tabs tabs--full tabs--lg" role="tablist" aria-label="登录方式示例" style="--tab-count:2">
+            <button type="button" class="tabs__trigger" role="tab" aria-selected="true">验证码登录</button>
+            <button type="button" class="tabs__trigger" role="tab" aria-selected="false">密码登录</button>
+          </div>
+        </div>
+        <p class="spec-caption">桌面端高 40px、登录/移动端高 44px；外层 11px 圆角、内层 8px 圆角；同时用于前台登录、后台登录、页面顶部分类与后台筛选。</p>
+      </section>
+
+      <section class="spec-card">
+        <h2 class="spec-card__title">下划线 Tabs · 我的 / 长分类</h2>
+        <p class="spec-card__desc">选项较多或横向滚动场景使用；指示条精确等于文字宽度。</p>
+        <div class="spec-row" style="display:block">
+          <div class="line-tabs" role="tablist" aria-label="我的内容示例">
+            <button type="button" class="line-tabs__tab is-active" role="tab" aria-selected="true"><span class="line-tabs__label">帖子</span><span class="line-tabs__count">12</span></button>
+            <button type="button" class="line-tabs__tab" role="tab" aria-selected="false"><span class="line-tabs__label">商品</span><span class="line-tabs__count">2</span></button>
+            <button type="button" class="line-tabs__tab" role="tab" aria-selected="false"><span class="line-tabs__label">失物</span><span class="line-tabs__count">1</span></button>
+            <button type="button" class="line-tabs__tab" role="tab" aria-selected="false"><span class="line-tabs__label">评分</span><span class="line-tabs__count">6</span></button>
+            <button type="button" class="line-tabs__tab" role="tab" aria-selected="false"><span class="line-tabs__label">点赞</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="spec-card">
+        <h2 class="spec-card__title">徽标与状态</h2>
+        <p class="spec-card__desc">6px 圆角、21px 高、11px 字；状态色使用统一语义底，不靠临时透明度。</p>
+        <div class="spec-row">
+          <span class="badge badge--brand">置顶</span>
+          <span class="badge badge--neutral">待审核</span>
+          <span class="badge badge--warning">规则命中</span>
+          <span class="badge badge--info">举报</span>
+          <span class="badge badge--success">已发布</span>
+          <span class="badge badge--highlight">评分申请</span>
+          <span class="badge badge--danger">违规</span>
+        </div>
+        <div class="spec-row" style="margin-top:12px">
+          <span class="badge badge--brand"><span data-icon="pin"></span>置顶</span>
+          <span class="badge badge--info"><span data-icon="message-circle"></span>评论与回复</span>
+          <span class="badge badge--danger">已封禁</span>
+        </div>
+      </section>
+
+      <section class="spec-card spec-card--wide">
+        <h2 class="spec-card__title">按钮</h2>
+        <p class="spec-card__desc">主 CTA：品牌实底 + 999px 胶囊；次级/普通操作：11px 圆角；统一 40px 标准高、44px 大号、36px 小号。</p>
+        <div class="spec-row">
+          <button type="button" class="btn btn--brand btn--cta">发布</button>
+          <button type="button" class="btn btn--brand">通过发布</button>
+          <button type="button" class="btn btn--outline">取消</button>
+          <button type="button" class="btn btn--ghost">稍后处理</button>
+          <button type="button" class="btn btn--danger-outline">删除内容</button>
+          <button type="button" class="btn btn--destructive">确认删除</button>
+          <button type="button" class="btn btn--outline btn--icon" aria-label="刷新"><span data-icon="refresh-cw"></span></button>
+          <button type="button" class="btn btn--brand" disabled>已禁用</button>
+        </div>
+        <div class="spec-row" style="margin-top:12px">
+          <button type="button" class="btn btn--outline btn--sm"><span data-icon="search"></span>搜索</button>
+          <button type="button" class="btn btn--brand btn--sm">通过</button>
+          <button type="button" class="btn btn--ghost btn--sm"><span data-icon="more-horizontal"></span></button>
+          <button type="button" class="btn btn--outline btn--lg">取消</button>
+          <button type="button" class="btn btn--brand btn--cta"><span data-icon="log-in"></span>登录</button>
+        </div>
+      </section>
+
+      <section class="spec-card spec-card--wide">
+        <h2 class="spec-card__title">表单控件</h2>
+        <p class="spec-card__desc">统一 11px 圆角、1px 边框、卡片底、品牌色 focus 环；桌面 40px / 登录与移动 44px，标签 12px 半粗、错误文字 12px。</p>
+        <div class="spec-form-grid">
+          <div class="field">
+            <label class="field__label" for="spec-name">默认输入框</label>
+            <input id="spec-name" class="input" placeholder="请输入 11 位手机号">
+          </div>
+          <div class="field">
+            <label class="field__label" for="spec-filled">已填写</label>
+            <input id="spec-filled" class="input" value="九成新台灯">
+          </div>
+          <div class="field">
+            <label class="field__label" for="spec-error">错误态</label>
+            <input id="spec-error" class="input" aria-invalid="true" value="1380013800" aria-describedby="spec-error-msg">
+            <p class="field__error" id="spec-error-msg">手机号格式不正确</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="spec-select">选择控件</label>
+            <div class="select-wrap">
+              <select id="spec-select" class="select">
+                <option>优先级优先</option>
+                <option>最早进入</option>
+              </select>
+              <span data-icon="chevron-down"></span>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="spec-title">发布大标题</label>
+            <input id="spec-title" class="input input--title" value="九成新台灯">
+          </div>
+          <div class="field">
+            <label class="field__label" for="spec-code">验证码</label>
+            <input id="spec-code" class="input input--center" inputmode="numeric" maxlength="6" placeholder="000000">
+          </div>
+          <div class="field field--wide">
+            <label class="field__label" for="spec-textarea">多行文本</label>
+            <textarea id="spec-textarea" class="textarea" rows="3" placeholder="规格、使用情况、配件等">宿舍用了一学期，三档调光正常，灯罩无磕碰。</textarea>
+            <p class="field__hint">补充说明会显示在字段下方，不额外占用标题空间。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="spec-card">
+        <h2 class="spec-card__title">选择与开关</h2>
+        <p class="spec-card__desc">复选、开关、分类选项组各自有明确语义，不再混用胶囊按钮。</p>
+        <div class="spec-row">
+          <label class="check is-checked">
+            <input type="checkbox" checked class="sr-only">
+            <span class="check__box"><span data-icon="check"></span></span>
+            已勾选
+          </label>
+          <label class="check">
+            <input type="checkbox" class="sr-only">
+            <span class="check__box"><span data-icon="check"></span></span>
+            未勾选
+          </label>
+        </div>
+        <div class="spec-row">
+          <span style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px">深色模式 <button type="button" class="switch is-on" role="switch" aria-checked="true" aria-label="深色模式"></button></span>
+          <span style="display:inline-flex;align-items:center;gap:8px;font-size:12.5px">价格可议 <button type="button" class="switch" role="switch" aria-checked="false" aria-label="价格可议"></button></span>
+        </div>
+        <div class="toggle-group" role="group" aria-label="分类选择" style="margin-top:14px">
+          <button type="button" class="toggle-chip is-active" aria-pressed="true">食堂餐饮</button>
+          <button type="button" class="toggle-chip" aria-pressed="false">课程教学</button>
+          <button type="button" class="toggle-chip" aria-pressed="false">校园设施</button>
+          <button type="button" class="toggle-chip" aria-pressed="false">校园事件</button>
+          <button type="button" class="toggle-chip" aria-pressed="false">其他</button>
+        </div>
+      </section>
+
+      <section class="spec-card">
+        <h2 class="spec-card__title">提示与弹层</h2>
+        <p class="spec-card__desc">弹层 18px 圆角，浮层阴影统一；关闭按钮与底部操作使用同一套间距。</p>
+        <div class="alert">
+          <span data-icon="info"></span>
+          <span>建议当面交易，验货后再付款。</span>
+        </div>
+        <div class="spec-dialog-stage">
+          <div class="dialog-preview" role="dialog" aria-label="示例弹窗">
+            <div class="dialog-preview__head">
+              <div>
+                <h3 class="dialog-preview__title">编辑资料</h3>
+                <p class="dialog-preview__desc">昵称 2–20 个字，简介最多 120 字。</p>
+              </div>
+              <button type="button" class="dialog-preview__close" aria-label="关闭"><span data-icon="x"></span></button>
+            </div>
+            <div class="dialog-preview__body">
+              <div class="field">
+                <label class="field__label" for="spec-dialog-input">昵称</label>
+                <input id="spec-dialog-input" class="input" value="林晓">
+              </div>
+            </div>
+            <div class="dialog-preview__foot">
+              <button type="button" class="btn btn--outline">取消</button>
+              <button type="button" class="btn btn--brand">保存</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="spec-card spec-card--wide">
+        <h2 class="spec-card__title">圆角与尺寸 token</h2>
+        <div class="spec-token-grid">
+          <div class="spec-token"><strong>控件 · 11px</strong><span>输入框 / 次级按钮 / 下拉 / 分段容器</span></div>
+          <div class="spec-token"><strong>卡片 · 18px</strong><span>卡片 / 面板 / 弹层 · 仅 1px 边框</span></div>
+          <div class="spec-token"><strong>徽章 · 6px</strong><span>状态 / 类型标签 · 21px 高</span></div>
+          <div class="spec-token"><strong>胶囊 · 999px</strong><span>仅主操作 CTA / 头像 / 圆点</span></div>
+        </div>
+        <div class="spec-token-grid" style="margin-top:10px">
+          <div class="spec-token"><strong>页头标题 · 800</strong><span>桌面 28 / 移动 24 · −0.045em</span></div>
+          <div class="spec-token"><strong>表单标签 · 12px</strong><span>半粗 600 · 行高 1.4</span></div>
+          <div class="spec-token"><strong>正文 · 14px</strong><span>行高 22 · 辅助 13 / 12</span></div>
+          <div class="spec-token"><strong>触控 · ≥44px</strong><span>移动按钮 / 输入 / Tab 高度</span></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/page.js"></script>
+</body>
+</html>

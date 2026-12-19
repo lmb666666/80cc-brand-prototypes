@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>我的 · 80CC UI 精修原型</title>
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/shell.css">
+  <link rel="stylesheet" href="../assets/cards.css">
+  <link rel="stylesheet" href="../assets/pages.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="app-header__inner">
+        <a href="#" class="brand" style="--mark-size:34px" aria-label="80CC 首页">
+          <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M14.4 0H33.6A14.4 14.4 0 0 1 48 14.4V44.16A3.84 3.84 0 0 1 44.16 48H14.4A14.4 14.4 0 0 1 0 33.6V14.4A14.4 14.4 0 0 1 14.4 0Z" fill="var(--logo-bg)"/>
+            <path d="M35.52 48L48 35.52V48Z" fill="var(--logo-fold)"/>
+            <text x="24" y="31" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif" font-size="22.1" font-weight="900" letter-spacing="-1.4" fill="var(--logo-fg)">80</text>
+          </svg>
+          <span class="brand__wordmark">80CC</span>
+        </a>
+        <div class="app-header__search">
+          <div class="app-search">
+            <span class="app-search__icon" data-icon="search"></span>
+            <input class="app-search__input" type="search" maxlength="50" placeholder="搜索帖子、商品、失物、评分对象" aria-label="搜索">
+          </div>
+        </div>
+        <div class="app-header__actions">
+          <button type="button" class="btn btn--ghost btn--icon" data-theme-toggle aria-label="切换主题">
+            <span data-icon="moon"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <header class="mobile-header">
+      <div class="mobile-header__inner">
+        <a href="#" class="brand-badge" style="--mark-size:32px" aria-label="80CC 首页">
+          <svg viewBox="0 0 96 48" aria-hidden="true">
+            <path d="M14.4 0H81.6A14.4 14.4 0 0 1 96 14.4V44.16A3.84 3.84 0 0 1 92.16 48H14.4A14.4 14.4 0 0 1 0 33.6V14.4A14.4 14.4 0 0 1 14.4 0Z" fill="var(--logo-bg)"/>
+            <path d="M83.52 48L96 35.52V48Z" fill="var(--logo-fold)"/>
+            <text x="48" y="31" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif" font-size="20" font-weight="900" letter-spacing="-1.2" fill="var(--logo-fg)">80CC</text>
+          </svg>
+        </a>
+        <a href="#" class="mobile-search">
+          <span data-icon="search"></span>
+          <span class="mobile-search__text">搜索帖子、商品、失物、评分</span>
+        </a>
+        <button type="button" class="mobile-theme" data-theme-toggle aria-label="切换主题">
+          <span data-icon="moon"></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <aside class="app-sidebar">
+        <nav class="side-nav" aria-label="主导航">
+          <a href="#" class="side-link"><span data-icon="house"></span>首页</a>
+          <a href="#" class="side-link"><span data-icon="messages-square"></span>发帖墙</a>
+          <a href="#" class="side-link"><span data-icon="store"></span>交易市场</a>
+          <a href="#" class="side-link"><span data-icon="star"></span>评分榜</a>
+          <a href="#" class="side-link"><span data-icon="package-search"></span>失物招领</a>
+        </nav>
+        <div class="side-divider"></div>
+        <a href="#" class="side-publish"><span data-icon="plus"></span>发布</a>
+        <nav class="side-nav" style="margin-top:12px" aria-label="个人导航">
+          <a href="#" class="side-link">
+            <span data-icon="bell"></span>消息
+            <span class="side-badge">3</span>
+          </a>
+          <a href="#" class="side-link is-active">
+            <span class="avatar side-avatar"><span data-icon="user-round"></span></span>
+            林晓
+          </a>
+        </nav>
+        <div style="margin-top:auto;padding-top:16px">
+          <button type="button" class="side-more"><span data-icon="more-horizontal"></span>更多</button>
+        </div>
+      </aside>
+
+      <main class="app-main">
+        <div class="app-content">
+          <div class="me-mobile">
+            <div class="me-cover" aria-hidden="true"><span class="me-mark">80</span></div>
+            <section class="me-profile">
+              <div class="me-profile-top">
+                <span class="avatar me-avatar"><span data-icon="user-round"></span></span>
+                <button type="button" class="btn btn--outline me-edit"><span data-icon="pen-line"></span>编辑资料</button>
+              </div>
+              <div class="me-name-row">
+                <h1 class="me-name">林晓</h1>
+                <span class="me-id">账号 ID u_bwwdiddyx44</span>
+              </div>
+              <p class="me-bio">每天泡图书馆</p>
+              <div class="me-stats">
+                <div><b class="me-stat-num">12</b><span class="me-stat-label">帖子</span></div>
+                <div><b class="me-stat-num">48</b><span class="me-stat-label">获赞</span></div>
+                <div><b class="me-stat-num">6</b><span class="me-stat-label">评分</span></div>
+              </div>
+            </section>
+
+            <nav class="me-quick" aria-label="个人服务">
+              <a href="#" class="me-quick-item"><span class="me-quick-icon tone-info"><span data-icon="file-text"></span></span><span>举报与申诉</span></a>
+              <a href="#" class="me-quick-item"><span class="me-quick-icon tone-warning"><span data-icon="shield-alert"></span></span><span>处罚记录</span></a>
+              <a href="#" class="me-quick-item"><span class="me-quick-icon tone-brand"><span data-icon="settings"></span></span><span>账号与设置</span></a>
+              <a href="#" class="me-quick-item"><span class="me-quick-icon tone-danger"><span data-icon="circle-help"></span></span><span>帮助</span></a>
+            </nav>
+
+            <section class="me-content-card">
+              <div class="me-tabs-wrap">
+                <div class="line-tabs" role="tablist" aria-label="我的内容">
+                  <button type="button" class="line-tabs__tab is-active" role="tab" aria-selected="true"><span class="line-tabs__label">帖子</span></button>
+                  <button type="button" class="line-tabs__tab" role="tab" aria-selected="false"><span class="line-tabs__label">商品</span></button>
+                  <button type="button" class="line-tabs__tab" role="tab" aria-selected="false"><span class="line-tabs__label">失物</span></button>
+                  <button type="button" class="line-tabs__tab" role="tab" aria-selected="false"><span class="line-tabs__label">评分</span></button>
+                  <button type="button" class="line-tabs__tab" role="tab" aria-selected="false"><span class="line-tabs__label">点赞</span></button>
+                </div>
+              </div>
+              <div>
+                <article class="me-post-row">
+                  <span class="me-post-thumb"><img src="../assets/media/library.svg" alt=""></span>
+                  <div style="min-width:0;flex:1">
+                    <div style="display:flex;align-items:flex-start;gap:8px">
+                      <div style="min-width:0;flex:1">
+                        <h2 class="me-post-title">图书馆四楼今天很空</h2>
+                        <p class="me-post-meta">3 小时前 · 18 赞 · 4 评论</p>
+                      </div>
+                      <span class="badge badge--success">已发布</span>
+                      <button type="button" class="btn btn--ghost btn--icon btn--sm" aria-label="管理帖子" style="margin:-4px -4px 0 0"><span data-icon="more-horizontal"></span></button>
+                    </div>
+                  </div>
+                </article>
+                <article class="me-post-row">
+                  <span class="me-post-thumb"><img src="../assets/media/notes.svg" alt=""></span>
+                  <div style="min-width:0;flex:1">
+                    <div style="display:flex;align-items:flex-start;gap:8px">
+                      <div style="min-width:0;flex:1">
+                        <h2 class="me-post-title">求推荐晚上安静的自习地点</h2>
+                        <p class="me-post-meta">昨天 · 7 赞 · 12 评论</p>
+                      </div>
+                      <span class="badge badge--warning">审核中</span>
+                      <button type="button" class="btn btn--ghost btn--icon btn--sm" aria-label="管理帖子" style="margin:-4px -4px 0 0"><span data-icon="more-horizontal"></span></button>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <button type="button" class="me-logout-mobile"><span data-icon="log-out"></span>退出登录</button>
+          </div>
+
+          <div class="me-desktop">
+            <header class="page-header">
+              <div>
+                <h1 class="page-header__title">我的</h1>
+              </div>
+            </header>
+
+            <div class="me-desktop-grid">
+              <aside class="me-profile-card">
+                <div class="me-cover me-profile-cover" aria-hidden="true"><span class="me-mark me-mark--desktop">80</span></div>
+                <div class="me-profile-body">
+                  <span class="avatar me-profile-avatar"><span data-icon="user-round"></span></span>
+                  <h2 class="me-profile-name">林晓</h2>
+                  <p class="me-profile-id">账号 ID u_bwwdiddyx44</p>
+                  <p class="me-profile-bio">每天泡图书馆</p>
+                  <button type="button" class="btn btn--outline btn--sm btn--block me-profile-edit"><span data-icon="pen-line"></span>编辑资料</button>
+                  <div class="me-stats" style="margin-top:16px">
+                    <div><b class="me-stat-num" style="font-size:18px">12</b><span class="me-stat-label">帖子</span></div>
+                    <div><b class="me-stat-num" style="font-size:18px">48</b><span class="me-stat-label">获赞</span></div>
+                    <div><b class="me-stat-num" style="font-size:18px">6</b><span class="me-stat-label">评分</span></div>
+                  </div>
+                  <div style="margin-top:8px">
+                    <a href="#" class="me-menu-link"><span class="me-menu-icon tone-info"><span data-icon="file-text"></span></span><span style="flex:1">举报与申诉</span><span data-icon="chevron-right" class="me-menu-chevron"></span></a>
+                    <a href="#" class="me-menu-link"><span class="me-menu-icon tone-warning"><span data-icon="shield-alert"></span></span><span style="flex:1">处罚记录</span><span data-icon="chevron-right" class="me-menu-chevron"></span></a>
+                    <a href="#" class="me-menu-link"><span class="me-menu-icon tone-brand"><span data-icon="settings"></span></span><span style="flex:1">账号与设置</span><span data-icon="chevron-right" class="me-menu-chevron"></span></a>
+                  </div>
+                  <button type="button" class="me-logout-desktop"><span data-icon="log-out"></span>退出登录</button>
+                </div>
+              </aside>
+
+              <section class="me-content-card" style="margin-top:0">
+                <div class="me-panel-head">
+                  <h2>我的内容</h2>
+                  <span class="me-panel-count">12 条</span>
+                </div>
+                <div class="me-tabs-wrap">
+                  <div class="line-tabs" role="tablist" aria-label="我的内容">
+                    <button type="button" class="line-tabs__tab is-active" role="tab" aria-selected="true"><span class="line-tabs__label">帖子</span><span class="line-tabs__count">12</span></button>
+                    <button type="button" class="line-tabs__tab" role="tab" aria-selected="false"><span class="line-tabs__label">商品</span><span class="line-tabs__count">2</span></button>
+                    <button type="button" class="line-tabs__tab" role="tab" aria-selected="false"><span class="line-tabs__label">失物</span><span class="line-tabs__count">1</span></button>
+                    <button type="button" class="line-tabs__tab" role="tab" aria-selected="false"><span class="line-tabs__label">评分</span><span class="line-tabs__count">6</span></button>
+                    <button type="button" class="line-tabs__tab" role="tab" aria-selected="false"><span class="line-tabs__label">点赞</span></button>
+                  </div>
+                </div>
+                <div>
+                  <article class="me-post-row">
+                    <span class="me-post-thumb"><img src="../assets/media/library.svg" alt=""></span>
+                    <div style="min-width:0;flex:1">
+                      <div style="display:flex;align-items:flex-start;gap:8px">
+                        <div style="min-width:0;flex:1">
+                          <h2 class="me-post-title">图书馆四楼今天很空</h2>
+                          <p class="me-post-meta">3 小时前 · 18 赞 · 4 评论</p>
+                        </div>
+                        <span class="badge badge--success">已发布</span>
+                        <button type="button" class="btn btn--ghost btn--icon btn--sm" aria-label="管理帖子" style="margin:-4px -4px 0 0"><span data-icon="more-horizontal"></span></button>
+                      </div>
+                    </div>
+                  </article>
+                  <article class="me-post-row">
+                    <span class="me-post-thumb"><img src="../assets/media/notes.svg" alt=""></span>
+                    <div style="min-width:0;flex:1">
+                      <div style="display:flex;align-items:flex-start;gap:8px">
+                        <div style="min-width:0;flex:1">
+                          <h2 class="me-post-title">求推荐晚上安静的自习地点</h2>
+                          <p class="me-post-meta">昨天 · 7 赞 · 12 评论</p>
+                        </div>
+                        <span class="badge badge--warning">审核中</span>
+                        <button type="button" class="btn btn--ghost btn--icon btn--sm" aria-label="管理帖子" style="margin:-4px -4px 0 0"><span data-icon="more-horizontal"></span></button>
+                      </div>
+                    </div>
+                  </article>
+                  <article class="me-post-row">
+                    <span class="me-post-thumb"><img src="../assets/media/desk-lamp.svg" alt=""></span>
+                    <div style="min-width:0;flex:1">
+                      <div style="display:flex;align-items:flex-start;gap:8px">
+                        <div style="min-width:0;flex:1">
+                          <h2 class="me-post-title">东区食堂新窗口试吃</h2>
+                          <p class="me-post-meta">5 小时前 · 11 赞 · 3 评论</p>
+                        </div>
+                        <span class="badge badge--success">已发布</span>
+                        <button type="button" class="btn btn--ghost btn--icon btn--sm" aria-label="管理帖子" style="margin:-4px -4px 0 0"><span data-icon="more-horizontal"></span></button>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <nav class="mobile-nav" aria-label="底部导航">
+      <div class="mobile-nav__grid">
+        <a href="#" class="mobile-nav__item"><span data-icon="house"></span><span>首页</span></a>
+        <a href="#" class="mobile-nav__item"><span data-icon="layout-grid"></span><span>模块</span></a>
+        <a href="#" class="mobile-nav__publish"><span data-icon="plus"></span>发布</a>
+        <a href="#" class="mobile-nav__item"><span data-icon="bell"></span><span>消息</span></a>
+        <a href="#" class="mobile-nav__item is-active"><span data-icon="user"></span><span>我的</span></a>
+      </div>
+    </nav>
+  </div>
+
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/page.js"></script>
+</body>
+</html>

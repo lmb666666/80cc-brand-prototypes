@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>发布商品 · 80CC UI 精修原型</title>
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/shell.css">
+  <link rel="stylesheet" href="../assets/cards.css">
+  <link rel="stylesheet" href="../assets/pages.css">
+</head>
+<body class="body-no-bottom-nav">
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="app-header__inner">
+        <a href="#" class="brand" style="--mark-size:34px" aria-label="80CC 首页">
+          <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M14.4 0H33.6A14.4 14.4 0 0 1 48 14.4V44.16A3.84 3.84 0 0 1 44.16 48H14.4A14.4 14.4 0 0 1 0 33.6V14.4A14.4 14.4 0 0 1 14.4 0Z" fill="var(--logo-bg)"/>
+            <path d="M35.52 48L48 35.52V48Z" fill="var(--logo-fold)"/>
+            <text x="24" y="31" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif" font-size="22.1" font-weight="900" letter-spacing="-1.4" fill="var(--logo-fg)">80</text>
+          </svg>
+          <span class="brand__wordmark">80CC</span>
+        </a>
+        <div class="app-header__search">
+          <div class="app-search">
+            <span class="app-search__icon" data-icon="search"></span>
+            <input class="app-search__input" type="search" maxlength="50" placeholder="搜索帖子、商品、失物、评分对象" aria-label="搜索">
+          </div>
+        </div>
+        <div class="app-header__actions">
+          <button type="button" class="btn btn--ghost btn--icon" data-theme-toggle aria-label="切换主题">
+            <span data-icon="moon"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <header class="mobile-header">
+      <div class="mobile-header__inner">
+        <a href="#" class="brand-badge" style="--mark-size:32px" aria-label="80CC 首页">
+          <svg viewBox="0 0 96 48" aria-hidden="true">
+            <path d="M14.4 0H81.6A14.4 14.4 0 0 1 96 14.4V44.16A3.84 3.84 0 0 1 92.16 48H14.4A14.4 14.4 0 0 1 0 33.6V14.4A14.4 14.4 0 0 1 14.4 0Z" fill="var(--logo-bg)"/>
+            <path d="M83.52 48L96 35.52V48Z" fill="var(--logo-fold)"/>
+            <text x="48" y="31" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif" font-size="20" font-weight="900" letter-spacing="-1.2" fill="var(--logo-fg)">80CC</text>
+          </svg>
+        </a>
+        <a href="#" class="mobile-search">
+          <span data-icon="search"></span>
+          <span class="mobile-search__text">搜索帖子、商品、失物、评分</span>
+        </a>
+        <button type="button" class="mobile-theme" data-theme-toggle aria-label="切换主题">
+          <span data-icon="moon"></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <aside class="app-sidebar">
+        <nav class="side-nav" aria-label="主导航">
+          <a href="#" class="side-link"><span data-icon="house"></span>首页</a>
+          <a href="#" class="side-link"><span data-icon="messages-square"></span>发帖墙</a>
+          <a href="#" class="side-link"><span data-icon="store"></span>交易市场</a>
+          <a href="#" class="side-link"><span data-icon="star"></span>评分榜</a>
+          <a href="#" class="side-link"><span data-icon="package-search"></span>失物招领</a>
+        </nav>
+        <div class="side-divider"></div>
+        <a href="#" class="side-publish"><span data-icon="plus"></span>发布</a>
+        <nav class="side-nav" style="margin-top:12px" aria-label="个人导航">
+          <a href="#" class="side-link">
+            <span data-icon="bell"></span>消息
+            <span class="side-badge">3</span>
+          </a>
+          <a href="#" class="side-link">
+            <span class="avatar side-avatar"><span data-icon="user-round"></span></span>
+            林晓
+          </a>
+        </nav>
+        <div style="margin-top:auto;padding-top:16px">
+          <button type="button" class="side-more"><span data-icon="more-horizontal"></span>更多</button>
+        </div>
+      </aside>
+
+      <main class="app-main">
+        <div class="app-content">
+          <div class="publish-wrap">
+            <button type="button" class="publish-back"><span data-icon="chevron-left"></span>返回发布中心</button>
+
+            <header class="publish-head">
+              <div class="publish-title-row">
+                <h1 class="publish-title">发布商品</h1>
+                <span class="publish-status-badge">提交后审核</span>
+              </div>
+              <p class="publish-desc">填写商品信息、价格和联系方式。</p>
+            </header>
+
+            <div class="publish-mobile-tip">
+              <span data-icon="info"></span>
+              <span>建议当面交易，验货后再付款。</span>
+            </div>
+
+            <div class="publish-grid">
+              <form class="min-w-0" aria-label="发布商品表单">
+                <div class="pub-sheet">
+                  <section class="pub-section">
+                    <div class="pub-section__head">
+                      <span class="pub-section__icon"><span data-icon="package"></span></span>
+                      <h2 class="pub-section__title">基本信息</h2>
+                    </div>
+
+                    <div class="pub-stack">
+                      <div>
+                        <p class="pub-label" style="margin-bottom:8px">交易类型</p>
+                        <div class="tabs" role="tablist" aria-label="交易类型">
+                          <button type="button" class="tabs__trigger" role="tab" aria-selected="true">出售</button>
+                          <button type="button" class="tabs__trigger" role="tab" aria-selected="false">求购</button>
+                        </div>
+                      </div>
+
+                      <div>
+                        <div class="pub-label-row">
+                          <label class="pub-label" for="product-title">标题</label>
+                          <span class="pub-counter">5/60</span>
+                        </div>
+                        <input id="product-title" class="input input--lg input--title" maxlength="60" placeholder="物品名称，例如：自行车" value="九成新台灯">
+                      </div>
+
+                      <div>
+                        <div class="pub-label-row">
+                          <label class="pub-label" for="product-description">描述</label>
+                          <span class="pub-counter">24/1000</span>
+                        </div>
+                        <textarea id="product-description" class="textarea" rows="4" maxlength="1000" placeholder="规格、使用情况、配件等">宿舍用了一学期，三档调光正常，灯罩无磕碰。</textarea>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section class="pub-section">
+                    <div class="pub-section__head">
+                      <span class="pub-section__icon"><span data-icon="tag"></span></span>
+                      <h2 class="pub-section__title">价格</h2>
+                      <span class="pub-section__meta">留空表示面议</span>
+                    </div>
+                    <div class="pub-price-row">
+                      <label class="sr-only" for="product-price">价格</label>
+                      <input id="product-price" class="input input--lg" inputmode="decimal" placeholder="0.00" value="28">
+                      <span class="pub-price-unit">元</span>
+                    </div>
+                    <div class="pub-switch-row">
+                      <span class="pub-switch-row__copy">
+                        <span class="pub-switch-row__label">价格可议</span>
+                        <span class="pub-switch-row__hint">开启后详情页展示“可议”标记</span>
+                      </span>
+                      <button type="button" class="switch is-on" role="switch" aria-checked="true" aria-label="价格可议"></button>
+                    </div>
+                  </section>
+
+                  <section class="pub-section">
+                    <div class="pub-section__head">
+                      <span class="pub-section__icon"><span data-icon="image-plus"></span></span>
+                      <h2 class="pub-section__title">图片</h2>
+                      <span class="pub-section__meta">2/9</span>
+                    </div>
+                    <div class="pub-media-grid">
+                      <div class="pub-thumb">
+                        <img src="../assets/media/desk-lamp.svg" alt="台灯照片 1">
+                        <button type="button" class="pub-thumb__x" aria-label="移除图片"><span data-icon="x"></span></button>
+                      </div>
+                      <div class="pub-thumb">
+                        <img src="../assets/media/notes.svg" alt="台灯照片 2">
+                        <button type="button" class="pub-thumb__x" aria-label="移除图片"><span data-icon="x"></span></button>
+                      </div>
+                      <button type="button" class="pub-media-add">
+                        <span data-icon="image-plus"></span>
+                        <span>添加图片</span>
+                        <span class="pub-media-count">最多 9 张</span>
+                      </button>
+                    </div>
+                    <p class="field__hint" style="margin-top:10px">选填；首张图片将作为封面，上传前会自动压缩。</p>
+                  </section>
+
+                  <section class="pub-section">
+                    <div class="pub-section__head">
+                      <span class="pub-section__icon"><span data-icon="message-circle"></span></span>
+                      <h2 class="pub-section__title">联系方式</h2>
+                      <span class="pub-section__meta">必填</span>
+                    </div>
+                    <label class="sr-only" for="product-contact">联系方式</label>
+                    <input id="product-contact" class="input input--lg" maxlength="60" placeholder="微信号、手机号或 QQ" value="wx: lin_xiao_80">
+                    <p class="field__hint" style="margin-top:8px">登录用户可在详情页直接查看</p>
+                  </section>
+
+                  <div class="pub-actions-desktop">
+                    <button type="button" class="btn btn--outline btn--lg">取消</button>
+                    <button type="submit" class="btn btn--brand btn--cta">发布</button>
+                  </div>
+                </div>
+
+                <div class="pub-actions-mobile">
+                  <button type="button" class="btn btn--outline btn--lg" style="flex:0.8">取消</button>
+                  <button type="submit" class="btn btn--brand btn--cta" style="flex:1.2">发布</button>
+                </div>
+              </form>
+
+              <aside class="publish-tips" aria-label="发布检查与提示">
+                <div class="publish-tips-sticky">
+                  <section class="tips-card">
+                    <div class="tips-card__head">
+                      <h2 class="tips-card__title"><span data-icon="check"></span>发布检查</h2>
+                      <span class="tips-card__progress">3/4</span>
+                    </div>
+                    <ul class="tips-list">
+                      <li class="is-done"><span class="tips-check is-done"><span data-icon="check"></span></span><span>已填写标题和描述</span></li>
+                      <li class="is-done"><span class="tips-check is-done"><span data-icon="check"></span></span><span>已设置价格</span></li>
+                      <li class="is-done"><span class="tips-check is-done"><span data-icon="check"></span></span><span>已填写联系方式</span></li>
+                      <li><span class="tips-check"></span><span>建议至少上传 1 张实物图片</span></li>
+                    </ul>
+                    <div class="tips-card__divider"></div>
+                    <h3 class="tips-card__hint-title"><span data-icon="info"></span>发布提示</h3>
+                    <p class="tips-card__hint">建议当面交易，验货后再付款。</p>
+                  </section>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/page.js"></script>
+</body>
+</html>

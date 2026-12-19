@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>发帖墙 · 80CC UI 精修原型</title>
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/shell.css">
+  <link rel="stylesheet" href="../assets/cards.css">
+  <link rel="stylesheet" href="../assets/pages.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="app-header__inner">
+        <a href="#" class="brand" style="--mark-size:34px" aria-label="80CC 首页">
+          <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M14.4 0H33.6A14.4 14.4 0 0 1 48 14.4V44.16A3.84 3.84 0 0 1 44.16 48H14.4A14.4 14.4 0 0 1 0 33.6V14.4A14.4 14.4 0 0 1 14.4 0Z" fill="var(--logo-bg)"/>
+            <path d="M35.52 48L48 35.52V48Z" fill="var(--logo-fold)"/>
+            <text x="24" y="31" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif" font-size="22.1" font-weight="900" letter-spacing="-1.4" fill="var(--logo-fg)">80</text>
+          </svg>
+          <span class="brand__wordmark">80CC</span>
+        </a>
+        <div class="app-header__search">
+          <div class="app-search">
+            <span class="app-search__icon" data-icon="search"></span>
+            <input class="app-search__input" type="search" maxlength="50" placeholder="搜索帖子、商品、失物、评分对象" aria-label="搜索">
+          </div>
+        </div>
+        <div class="app-header__actions">
+          <button type="button" class="btn btn--ghost btn--icon" data-theme-toggle aria-label="切换主题">
+            <span data-icon="moon"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <header class="mobile-header">
+      <div class="mobile-header__inner">
+        <a href="#" class="brand-badge" style="--mark-size:32px" aria-label="80CC 首页">
+          <svg viewBox="0 0 96 48" aria-hidden="true">
+            <path d="M14.4 0H81.6A14.4 14.4 0 0 1 96 14.4V44.16A3.84 3.84 0 0 1 92.16 48H14.4A14.4 14.4 0 0 1 0 33.6V14.4A14.4 14.4 0 0 1 14.4 0Z" fill="var(--logo-bg)"/>
+            <path d="M83.52 48L96 35.52V48Z" fill="var(--logo-fold)"/>
+            <text x="48" y="31" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif" font-size="20" font-weight="900" letter-spacing="-1.2" fill="var(--logo-fg)">80CC</text>
+          </svg>
+        </a>
+        <a href="#" class="mobile-search">
+          <span data-icon="search"></span>
+          <span class="mobile-search__text">搜索帖子、商品、失物、评分</span>
+        </a>
+        <button type="button" class="mobile-theme" data-theme-toggle aria-label="切换主题">
+          <span data-icon="moon"></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <aside class="app-sidebar">
+        <nav class="side-nav" aria-label="主导航">
+          <a href="#" class="side-link"><span data-icon="house"></span>首页</a>
+          <a href="#" class="side-link is-active"><span data-icon="messages-square"></span>发帖墙</a>
+          <a href="#" class="side-link"><span data-icon="store"></span>交易市场</a>
+          <a href="#" class="side-link"><span data-icon="star"></span>评分榜</a>
+          <a href="#" class="side-link"><span data-icon="package-search"></span>失物招领</a>
+        </nav>
+        <div class="side-divider"></div>
+        <a href="#" class="side-publish"><span data-icon="plus"></span>发布</a>
+        <nav class="side-nav" style="margin-top:12px" aria-label="个人导航">
+          <a href="#" class="side-link">
+            <span data-icon="bell"></span>消息
+            <span class="side-badge">3</span>
+          </a>
+          <a href="#" class="side-link">
+            <span class="avatar side-avatar"><span data-icon="user-round"></span></span>
+            林晓
+          </a>
+        </nav>
+        <div style="margin-top:auto;padding-top:16px">
+          <button type="button" class="side-more"><span data-icon="more-horizontal"></span>更多</button>
+        </div>
+      </aside>
+
+      <main class="app-main">
+        <div class="app-content">
+          <div class="wall-page">
+            <div class="wall-main">
+              <header class="module-header">
+                <a href="#" class="module-header__back"><span data-icon="arrow-left"></span>全部模块</a>
+                <div class="module-header__row">
+                  <div>
+                    <h1 class="module-header__title">发帖墙</h1>
+                    <p class="module-header__desc">校内最新帖子</p>
+                  </div>
+                  <button type="button" class="btn btn--outline btn--icon module-header__refresh" aria-label="刷新">
+                    <span data-icon="refresh-cw"></span>
+                  </button>
+                </div>
+              </header>
+
+              <div class="wall-tabs-row">
+                <div class="tabs" role="tablist" aria-label="排序方式">
+                  <button type="button" class="tabs__trigger" role="tab" aria-selected="true">最新</button>
+                  <button type="button" class="tabs__trigger" role="tab" aria-selected="false">热门</button>
+                </div>
+              </div>
+
+              <div class="wall-cards">
+                <article class="cc-card post-card">
+                  <a href="#" class="cc-card-link" aria-label="打开帖子：期末周图书馆开放时间调整"></a>
+                  <div class="cc-inner">
+                    <div class="cc-head">
+                      <span class="avatar cc-avatar"><span data-icon="user-round"></span></span>
+                      <span class="cc-author">校园小助手</span>
+                      <span class="cc-dot" aria-hidden="true">·</span>
+                      <span class="cc-time">2 小时前</span>
+                      <span class="cc-head-end">
+                        <span class="cc-badge cc-badge--pin"><span data-icon="pin"></span>置顶</span>
+                      </span>
+                    </div>
+                    <h2 class="post-card-title">期末周图书馆开放时间调整</h2>
+                    <p class="post-card-excerpt">本周起主馆与东区分馆延长开放时间，考试周期间自习区 23:00 闭馆。</p>
+                    <div class="post-card-media">
+                      <img src="../assets/media/library.svg" alt="图书馆自习区">
+                    </div>
+                    <div class="post-card-foot">
+                      <span class="cc-like"><span data-icon="heart"></span>32</span>
+                      <span class="cc-like-comment"><span data-icon="message-circle"></span>5</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="cc-card post-card">
+                  <a href="#" class="cc-card-link" aria-label="打开帖子：图书馆四楼今天很空"></a>
+                  <div class="cc-inner">
+                    <div class="cc-head">
+                      <span class="avatar cc-avatar"><span data-icon="user-round"></span></span>
+                      <span class="cc-author">林晓</span>
+                      <span class="cc-dot" aria-hidden="true">·</span>
+                      <span class="cc-time">3 小时前</span>
+                    </div>
+                    <h2 class="post-card-title">图书馆四楼今天很空</h2>
+                    <p class="post-card-excerpt">下午三点还有位置，靠窗那一排插座也够用。</p>
+                    <div class="post-card-grid">
+                      <div class="post-card-grid-cell"><img src="../assets/media/library.svg" alt=""></div>
+                      <div class="post-card-grid-cell"><img src="../assets/media/notes.svg" alt=""></div>
+                      <div class="post-card-grid-cell">
+                        <img src="../assets/media/desk-lamp.svg" alt="">
+                        <span class="cc-media-pill">+2</span>
+                      </div>
+                    </div>
+                    <div class="post-card-foot">
+                      <span class="cc-like is-liked"><span data-icon="heart"></span>18</span>
+                      <span class="cc-like-comment"><span data-icon="message-circle"></span>4</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="cc-card post-card">
+                  <a href="#" class="cc-card-link" aria-label="打开帖子：东区食堂新窗口试吃"></a>
+                  <div class="cc-inner">
+                    <div class="cc-head">
+                      <span class="avatar cc-avatar"><span data-icon="user-round"></span></span>
+                      <span class="cc-author">罐头鱼</span>
+                      <span class="cc-dot" aria-hidden="true">·</span>
+                      <span class="cc-time">5 小时前</span>
+                    </div>
+                    <h2 class="post-card-title">东区食堂新窗口试吃</h2>
+                    <p class="post-card-excerpt">新开的砂锅窗口分量很足，牛肉粉丝 16 元，中午排队大约五分钟。</p>
+                    <div class="post-card-foot">
+                      <span class="cc-like"><span data-icon="heart"></span>11</span>
+                      <span class="cc-like-comment"><span data-icon="message-circle"></span>3</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="cc-card post-card">
+                  <a href="#" class="cc-card-link" aria-label="打开帖子：求推荐晚上安静的自习地点"></a>
+                  <div class="cc-inner">
+                    <div class="cc-head">
+                      <span class="avatar cc-avatar"><span data-icon="user-round"></span></span>
+                      <span class="cc-author">都行</span>
+                      <span class="cc-dot" aria-hidden="true">·</span>
+                      <span class="cc-time">昨天</span>
+                    </div>
+                    <h2 class="post-card-title">求推荐晚上安静的自习地点</h2>
+                    <p class="post-card-excerpt">最近宿舍有点吵，想找个晚上十点后还能安静看书的地方，希望大家给点建议。</p>
+                    <div class="post-card-foot">
+                      <span class="cc-like"><span data-icon="heart"></span>7</span>
+                      <span class="cc-like-comment"><span data-icon="message-circle"></span>12</span>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <aside class="wall-sidebar" aria-label="侧栏">
+              <div class="wall-side-stack">
+                <section class="wall-side-panel">
+                  <h2 class="wall-side-title"><span data-icon="flame"></span>热门讨论</h2>
+                  <div class="wall-side-list">
+                    <a href="#" class="wall-hot-item">
+                      <span class="wall-hot-rank is-top">1</span>
+                      <span class="wall-hot-copy">
+                        <span class="wall-hot-title">期末复习周，哪些教室会开到最晚？</span>
+                        <span class="wall-hot-meta">
+                          <span><span data-icon="heart"></span>24</span>
+                          <span><span data-icon="message-circle"></span>12</span>
+                        </span>
+                      </span>
+                    </a>
+                    <a href="#" class="wall-hot-item">
+                      <span class="wall-hot-rank is-top">2</span>
+                      <span class="wall-hot-copy">
+                        <span class="wall-hot-title">东区食堂新窗口试吃反馈</span>
+                        <span class="wall-hot-meta">
+                          <span><span data-icon="heart"></span>18</span>
+                          <span><span data-icon="message-circle"></span>8</span>
+                        </span>
+                      </span>
+                    </a>
+                    <a href="#" class="wall-hot-item">
+                      <span class="wall-hot-rank is-top">3</span>
+                      <span class="wall-hot-copy">
+                        <span class="wall-hot-title">图书馆四楼插座位置汇总</span>
+                        <span class="wall-hot-meta">
+                          <span><span data-icon="heart"></span>15</span>
+                          <span><span data-icon="message-circle"></span>6</span>
+                        </span>
+                      </span>
+                    </a>
+                    <a href="#" class="wall-hot-item">
+                      <span class="wall-hot-rank">4</span>
+                      <span class="wall-hot-copy">
+                        <span class="wall-hot-title">求推荐晚上安静的自习地点</span>
+                        <span class="wall-hot-meta">
+                          <span><span data-icon="heart"></span>7</span>
+                          <span><span data-icon="message-circle"></span>12</span>
+                        </span>
+                      </span>
+                    </a>
+                  </div>
+                </section>
+
+                <section class="wall-side-panel">
+                  <h2 class="wall-side-title"><span data-icon="lightbulb"></span>发帖提示</h2>
+                  <ul class="wall-tips">
+                    <li>发帖前先搜一下，避免重复</li>
+                    <li>证件、手机号等信息请打码</li>
+                    <li>友善讨论，不发布广告与攻击内容</li>
+                  </ul>
+                  <a href="#" class="wall-tips-link">发布帖子<span data-icon="arrow-right"></span></a>
+                </section>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <nav class="mobile-nav" aria-label="底部导航">
+      <div class="mobile-nav__grid">
+        <a href="#" class="mobile-nav__item"><span data-icon="house"></span><span>首页</span></a>
+        <a href="#" class="mobile-nav__item is-active"><span data-icon="layout-grid"></span><span>模块</span></a>
+        <a href="#" class="mobile-nav__publish"><span data-icon="plus"></span>发布</a>
+        <a href="#" class="mobile-nav__item"><span data-icon="bell"></span><span>消息</span></a>
+        <a href="#" class="mobile-nav__item"><span data-icon="user"></span><span>我的</span></a>
+      </div>
+    </nav>
+  </div>
+
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/page.js"></script>
+</body>
+</html>

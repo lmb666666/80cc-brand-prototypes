@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>审核队列 · 80CC UI 精修原型</title>
+  <script src="../assets/theme.js"></script>
+  <link rel="stylesheet" href="../assets/tokens.css">
+  <link rel="stylesheet" href="../assets/base.css">
+  <link rel="stylesheet" href="../assets/components.css">
+  <link rel="stylesheet" href="../assets/shell.css">
+  <link rel="stylesheet" href="../assets/cards.css">
+  <link rel="stylesheet" href="../assets/pages.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <header class="admin-header">
+      <div class="admin-header__inner">
+        <button type="button" class="btn btn--ghost btn--icon admin-menu-btn" aria-label="打开管理导航"><span data-icon="menu"></span></button>
+        <a href="#" class="admin-header__brand" aria-label="80CC 管理">
+          <span class="brand" style="--mark-size:28px">
+            <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M14.4 0H33.6A14.4 14.4 0 0 1 48 14.4V44.16A3.84 3.84 0 0 1 44.16 48H14.4A14.4 14.4 0 0 1 0 33.6V14.4A14.4 14.4 0 0 1 14.4 0Z" fill="var(--logo-bg)"/>
+              <path d="M35.52 48L48 35.52V48Z" fill="var(--logo-fold)"/>
+              <text x="24" y="31" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif" font-size="22.1" font-weight="900" letter-spacing="-1.4" fill="var(--logo-fg)">80</text>
+            </svg>
+            <span class="brand__wordmark">80CC</span>
+          </span>
+          <span class="admin-header__brand-label">管理</span>
+        </a>
+        <a href="#" class="admin-header__back">返回前台</a>
+        <button type="button" class="btn btn--ghost btn--icon admin-header__collapse" aria-label="折叠侧栏"><span data-icon="panel-left-close"></span></button>
+        <div class="admin-header__right">
+          <button type="button" class="btn btn--ghost btn--icon" style="position:relative" aria-label="通知">
+            <span data-icon="bell"></span>
+            <span style="position:absolute;top:9px;right:9px;width:6px;height:6px;border-radius:999px;background:var(--highlight);box-shadow:0 0 0 2px var(--background)"></span>
+          </button>
+          <span class="admin-header__user">admin <span class="admin-header__role">（超级管理员）</span></span>
+          <button type="button" class="btn btn--ghost btn--sm"><span data-icon="log-out"></span><span class="admin-logout-label">退出</span></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="admin-body">
+      <aside class="admin-sidebar">
+        <nav class="admin-sidebar__nav" aria-label="管理导航">
+          <p class="admin-nav-group">工作队列</p>
+          <a href="#" class="admin-sideline"><span data-icon="gauge"></span>数据总览</a>
+          <a href="#" class="admin-sideline is-active"><span data-icon="clipboard-list"></span>审核队列</a>
+          <a href="#" class="admin-sideline"><span data-icon="users"></span>用户</a>
+          <p class="admin-nav-group">内容</p>
+          <a href="#" class="admin-sideline"><span data-icon="file-text"></span>内容管理</a>
+          <a href="#" class="admin-sideline"><span data-icon="star"></span>评分对象库</a>
+          <a href="#" class="admin-sideline"><span data-icon="megaphone"></span>公告与置顶</a>
+          <p class="admin-nav-group">系统</p>
+          <a href="#" class="admin-sideline"><span data-icon="plug-zap"></span>外部服务</a>
+          <a href="#" class="admin-sideline"><span data-icon="messages-square"></span>微信机器人</a>
+          <a href="#" class="admin-sideline"><span data-icon="database"></span>图片备份与恢复</a>
+          <a href="#" class="admin-sideline"><span data-icon="file-clock"></span>操作日志</a>
+          <a href="#" class="admin-sideline"><span data-icon="shield-check"></span>管理员</a>
+        </nav>
+      </aside>
+
+      <main class="admin-main">
+        <header class="page-header">
+          <div>
+            <h1 class="page-header__title">审核队列</h1>
+            <p class="page-header__desc">内容审核、举报、申诉与评分申请统一处理</p>
+          </div>
+          <div class="page-header__actions">
+            <button type="button" class="btn btn--outline"><span data-icon="refresh-cw"></span>刷新</button>
+          </div>
+        </header>
+
+        <div class="admin-metrics">
+          <div class="admin-metric">
+            <p class="admin-metric__label">待处理</p>
+            <p class="admin-metric__value">28</p>
+            <p class="admin-metric__hint">全部未处理</p>
+          </div>
+          <div class="admin-metric">
+            <p class="admin-metric__label">等待超过 1 小时</p>
+            <p class="admin-metric__value is-warning">3</p>
+            <p class="admin-metric__hint">建议优先处理</p>
+          </div>
+          <div class="admin-metric">
+            <p class="admin-metric__label">待审核内容</p>
+            <p class="admin-metric__value">12</p>
+            <p class="admin-metric__hint">帖子 / 商品 / 失物</p>
+          </div>
+          <div class="admin-metric">
+            <p class="admin-metric__label">举报 · 申诉 · 申请</p>
+            <p class="admin-metric__value">16</p>
+            <p class="admin-metric__hint">来自用户与其他队列</p>
+          </div>
+        </div>
+
+        <div class="toolbar-panel admin-toolbar">
+          <div class="admin-toolbar__filters">
+            <div class="tabs tabs--scroll" role="tablist" aria-label="队列类型">
+              <button type="button" class="tabs__trigger" role="tab" aria-selected="true">全部<span class="tabs__count">28</span></button>
+              <button type="button" class="tabs__trigger" role="tab" aria-selected="false">内容<span class="tabs__count">12</span></button>
+              <button type="button" class="tabs__trigger" role="tab" aria-selected="false">举报<span class="tabs__count">9</span></button>
+              <button type="button" class="tabs__trigger" role="tab" aria-selected="false">申诉<span class="tabs__count">4</span></button>
+              <button type="button" class="tabs__trigger" role="tab" aria-selected="false">申请<span class="tabs__count">3</span></button>
+            </div>
+          </div>
+          <form class="admin-toolbar__search" role="search">
+            <span class="input-icon-wrap">
+              <span data-icon="search"></span>
+              <input class="input" type="search" placeholder="搜索内容、用户或来源" aria-label="搜索队列">
+            </span>
+            <button type="submit" class="btn btn--outline">搜索</button>
+          </form>
+          <div class="select-wrap admin-toolbar__sort">
+            <select class="select" aria-label="排序方式">
+              <option>优先级优先</option>
+              <option>最早进入</option>
+            </select>
+            <span data-icon="chevron-down"></span>
+          </div>
+        </div>
+
+        <div class="admin-queue-grid">
+          <section class="admin-queue-panel" aria-label="待处理列表">
+            <div class="admin-queue-list-head">
+              <h2>待处理</h2>
+              <div class="admin-queue-list-meta">
+                <span>已加载 5 条 · 按风险排序</span>
+                <button type="button" class="btn btn--ghost btn--xs">批量操作</button>
+              </div>
+            </div>
+
+            <button type="button" class="admin-queue-item is-selected">
+              <div class="admin-queue-item__head">
+                <span class="badge badge--warning">帖子</span>
+                <span class="badge badge--neutral">待审核</span>
+                <span style="margin-left:auto;color:var(--muted-foreground);font-size:11px">12 分钟前</span>
+              </div>
+              <p class="admin-queue-item__title">图书馆四楼今天很空</p>
+              <p class="admin-queue-item__desc">下午三点还有位置，靠窗那一排插座也够用。</p>
+              <div class="admin-queue-item__foot"><span>林晓</span><span>AI 建议：人工复核</span></div>
+            </button>
+
+            <button type="button" class="admin-queue-item">
+              <div class="admin-queue-item__head">
+                <span class="badge badge--info">举报</span>
+                <span class="badge badge--danger">内容举报</span>
+                <span style="margin-left:auto;color:var(--muted-foreground);font-size:11px">28 分钟前</span>
+              </div>
+              <p class="admin-queue-item__title">二手交易帖被举报：疑似广告</p>
+              <p class="admin-queue-item__desc">举报人认为描述中含有外部引流信息，请核实联系方式。</p>
+              <div class="admin-queue-item__foot"><span>举报人：罐头鱼</span><span>目标：商品 #18</span></div>
+            </button>
+
+            <button type="button" class="admin-queue-item">
+              <div class="admin-queue-item__head">
+                <span class="badge badge--highlight">评分申请</span>
+                <span class="badge badge--neutral">待审核</span>
+                <span style="margin-left:auto;color:var(--muted-foreground);font-size:11px">1 小时前</span>
+              </div>
+              <p class="admin-queue-item__title">申请新增评分对象：三食堂麻辣烫</p>
+              <p class="admin-queue-item__desc">分类：食堂餐饮；理由：新开窗口，希望同学可以评价。</p>
+              <div class="admin-queue-item__foot"><span>申请人：都行</span><span>分类：食堂餐饮</span></div>
+            </button>
+
+            <button type="button" class="admin-queue-item">
+              <div class="admin-queue-item__head">
+                <span class="badge badge--warning">帖子</span>
+                <span class="badge badge--warning">规则命中</span>
+                <span style="margin-left:auto;color:var(--muted-foreground);font-size:11px">1 小时前</span>
+              </div>
+              <p class="admin-queue-item__title">求推荐晚上安静的自习地点</p>
+              <p class="admin-queue-item__desc">最近宿舍有点吵，想找个晚上十点后还能安静看书的地方。</p>
+              <div class="admin-queue-item__foot"><span>都行</span><span>AI 建议：通过</span></div>
+            </button>
+
+            <button type="button" class="admin-queue-item">
+              <div class="admin-queue-item__head">
+                <span class="badge badge--info">申诉</span>
+                <span class="badge badge--warning">待复核</span>
+                <span style="margin-left:auto;color:var(--muted-foreground);font-size:11px">2 小时前</span>
+              </div>
+              <p class="admin-queue-item__title">对禁言 1 天处罚的申诉</p>
+              <p class="admin-queue-item__desc">认为评论中的用语并非人身攻击，申请复核处罚。</p>
+              <div class="admin-queue-item__foot"><span>用户：#1024</span><span>原处罚：禁言 1 天</span></div>
+            </button>
+          </section>
+
+          <section class="admin-queue-panel admin-detail" aria-label="审核详情">
+            <div class="admin-detail__head">
+              <div>
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:6px">
+                  <span class="badge badge--warning">帖子</span>
+                  <span class="badge badge--neutral">待审核</span>
+                </div>
+                <h2 class="admin-detail__title">图书馆四楼今天很空</h2>
+                <p class="admin-detail__meta">作者 林晓 · 提交于 12 分钟前 · 内容 #1042</p>
+              </div>
+              <button type="button" class="btn btn--ghost btn--sm"><span data-icon="external-link"></span>查看帖子</button>
+            </div>
+
+            <blockquote class="admin-detail__quote">
+              图书馆四楼今天很空，下午三点还有位置，靠窗那一排插座也够用。准备期末复习的同学可以来这边。
+            </blockquote>
+
+            <div class="admin-detail__section">
+              <h3>审核信息</h3>
+              <dl class="admin-detail__facts">
+                <div class="admin-detail__fact"><dt>作者</dt><dd>林晓（u_bwwdiddyx44）</dd></div>
+                <div class="admin-detail__fact"><dt>内容类型</dt><dd>帖子 · 图文</dd></div>
+                <div class="admin-detail__fact"><dt>AI 建议</dt><dd>人工复核（置信度 0.62）</dd></div>
+                <div class="admin-detail__fact"><dt>风险提示</dt><dd>含“插座”“靠窗”等位置描述，未发现隐私信息。</dd></div>
+              </dl>
+            </div>
+
+            <div class="admin-detail__actions">
+              <button type="button" class="btn btn--brand btn--pill"><span data-icon="check"></span>通过发布</button>
+              <button type="button" class="btn btn--outline"><span data-icon="x"></span>驳回</button>
+              <button type="button" class="btn btn--danger-outline"><span data-icon="eye"></span>隐藏内容</button>
+              <button type="button" class="btn btn--ghost">稍后处理</button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/icons.js"></script>
+  <script src="../assets/page.js"></script>
+</body>
+</html>
