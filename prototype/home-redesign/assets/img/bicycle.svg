@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="校园里的二手自行车">
+  <rect width="800" height="600" fill="#EAE5D8"/>
+  <rect y="440" width="800" height="160" fill="#D9C8AD"/>
+  <circle cx="672" cy="122" r="54" fill="#E7B08A"/>
+  <path d="M70 440h660" stroke="#B99B77" stroke-width="10" stroke-linecap="round"/>
+  <g fill="none" stroke="#1B2A24" stroke-width="16">
+    <circle cx="238" cy="400" r="98"/>
+    <circle cx="562" cy="400" r="98"/>
+  </g>
+  <g fill="none" stroke="#7FA998" stroke-width="5">
+    <circle cx="238" cy="400" r="74"/>
+    <circle cx="562" cy="400" r="74"/>
+  </g>
+  <g fill="none" stroke="#1F5A45" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M238 400 332 262h152l78 138"/>
+    <path d="M332 262 410 400h-172"/>
+    <path d="M484 262 410 400"/>
+    <path d="M562 400 528 242"/>
+  </g>
+  <path d="M510 242h58" stroke="#1B2A24" stroke-width="14" stroke-linecap="round"/>
+  <path d="M312 258h48" stroke="#1B2A24" stroke-width="14" stroke-linecap="round"/>
+  <rect x="506" y="288" width="110" height="66" rx="8" fill="#C96B3B"/>
+  <path d="M524 288v66M554 288v66M586 288v66M524 320h74" stroke="#F5E2D6" stroke-width="5" opacity=".7"/>
+  <circle cx="410" cy="400" r="18" fill="#F8F2E6" stroke="#1B2A24" stroke-width="8"/>
+  <path d="M238 400 296 430M562 400l-88 28" stroke="#1B2A24" stroke-width="8" stroke-linecap="round"/>
+  <g fill="#4E7E69">
+    <path d="M110 442c12-44 34-68 66-74 6 30 2 54-12 74Z"/>
+    <path d="M142 442c8-30 24-48 46-52 4 22 2 38-8 52Z" fill="#7FA998"/>
+  </g>
+</svg>

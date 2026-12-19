@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>80CC · 混合流深化提案（贴吧式）</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/index.css">
+  <link rel="stylesheet" href="assets/feed.css">
+</head>
+<body class="scheme-index">
+  <div class="idx">
+    <header class="idx-top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M14.4 0H33.6A14.4 14.4 0 0 1 48 14.4V44.16A3.84 3.84 0 0 1 44.16 48H14.4A14.4 14.4 0 0 1 0 33.6V14.4A14.4 14.4 0 0 1 14.4 0Z" fill="var(--logo-bg)"/>
+          <path d="M35.52 48L48 35.52V48Z" fill="var(--logo-fold)"/>
+          <text x="24" y="31" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif" font-size="22.1" font-weight="900" letter-spacing="-1.4" fill="var(--logo-fg)">80</text>
+        </svg>
+      </span>
+      <span class="brand-wordmark">80CC</span>
+      <span class="idx-top-note">混合流深化提案 · 2026-12-19</span>
+    </header>
+
+    <nav class="idx-jump" aria-label="页面导航">
+      <span class="idx-jump-label">混合流深化</span>
+      <a href="#feed-e">E 经典贴吧列表</a>
+      <a href="#feed-f">F 吧广场 + 卡片流</a>
+      <a href="#feed-g">G 热帖焦点流</a>
+      <a href="#feed-h">H 双列速览</a>
+      <span class="idx-jump-spacer"></span>
+      <a href="#compare">横向对比</a>
+      <a href="#notes">落地说明</a>
+      <a href="index.html">← 初版 A–D 总览</a>
+    </nav>
+
+    <section class="idx-hero">
+      <p class="idx-eyebrow">MIXED FEED · 贴吧式混合流深化</p>
+      <h1>主方向是混合流，<br>把贴吧的密度与秩序搬进 80CC。</h1>
+      <p class="idx-lede">
+        四套深化方案都坚持同一个前提：<strong>首页就是一张高密度综合帖流</strong>；把四个模块当成贴吧里的「吧」，每条内容开头标明来源模块，<strong>点模块标签即可直达对应模块单页</strong>；标题与回复数优先，图片不抢戏，移动端首屏能扫到更多条目。
+      </p>
+      <div class="idx-principles">
+        <div class="idx-principle">
+          <span class="idx-principle-icon"><span data-icon="messages" data-icon-class="icon"></span></span>
+          <h3>模块当「吧」</h3>
+          <p>每条内容都带来源模块标签，保留模块单页心智，不再是隐藏的二级入口。</p>
+        </div>
+        <div class="idx-principle">
+          <span class="idx-principle-icon"><span data-icon="message-circle" data-icon-class="icon"></span></span>
+          <h3>回复数前置</h3>
+          <p>帖子底部突出回复数，像贴吧一样先看讨论热度，再看点赞。</p>
+        </div>
+        <div class="idx-principle">
+          <span class="idx-principle-icon"><span data-icon="list" data-icon-class="icon"></span></span>
+          <h3>标题与密度优先</h3>
+          <p>不做大封面卡片墙；缩略图服务于标题，移动端一屏看到 4–6 条。</p>
+        </div>
+        <div class="idx-principle">
+          <span class="idx-principle-icon"><span data-icon="external" data-icon-class="icon"></span></span>
+          <h3>单页直达保留</h3>
+          <p>模块标签、筛选条、顶部模块吧或列表面板都能一步进入模块单页。</p>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <section class="idx-scheme" id="feed-e">
+        <div class="idx-scheme-head">
+          <span class="idx-letter e" aria-hidden="true">E</span>
+          <div class="idx-scheme-title">
+            <h2>贴吧经典列表</h2>
+            <p>单栏高密度，最接近百度贴吧「帖子列表」；模块标签 + 标题 + 摘要 + 回复数</p>
+          </div>
+          <a class="idx-open" href="feed-e.html" target="_blank" rel="noopener">
+            打开完整原型<span data-icon="arrow-up-right" data-icon-class="icon"></span>
+          </a>
+        </div>
+        <div class="idx-scheme-body">
+          <div class="idx-copy">
+            <div class="idx-point">
+              <h3>首页结构</h3>
+              <p>单栏高密度列表；顶部是贴吧式文字下划线 Tab（全部 / 帖子 / 市场 / 失物 / 评分）并带单页入口；置顶公告作为列表第一行；每条由<strong>模块吧标签 → 标题 → 两行摘要 → 右侧缩略图 / 三图宫格 / 评分块 → 底部回复数与点赞</strong>组成。</p>
+            </div>
+            <div class="idx-point">
+              <h3>移动端</h3>
+              <p>通栏列表、无卡片间隙，首屏约 4–5 条；点击模块标签一步进入对应单页；筛选条右侧也保留单页入口；桌面端为单一面板列表 + 右栏热议榜 / 评分 / 失物 / 市场。</p>
+            </div>
+            <div class="idx-point">
+              <h3>优点与取舍</h3>
+              <p><strong>优点：</strong>最像贴吧；信息密度最高、扫读最快；模块身份通过每条的吧标签自然保留。</p>
+              <p><strong>取舍：</strong>大图冲击弱；需要统一多类型行模板；跨类型混排需要统一 feed 接口或首屏合并。</p>
+            </div>
+            <div class="idx-tags">
+              <span class="idx-tag">最贴吧</span>
+              <span class="idx-tag">密度最高</span>
+              <span class="idx-tag">首推</span>
+            </div>
+          </div>
+          <div class="idx-previews">
+            <figure class="idx-shot">
+              <div class="idx-frame mobile">
+                <iframe src="feed-e.html" title="方案 E 移动端预览" loading="lazy" scrolling="no"></iframe>
+              </div>
+              <figcaption><span class="dot"></span>移动端 · 390px</figcaption>
+            </figure>
+            <figure class="idx-shot">
+              <div class="idx-frame desktop">
+                <iframe src="feed-e.html" title="方案 E 桌面端预览" loading="lazy" scrolling="no"></iframe>
+              </div>
+              <figcaption><span class="dot"></span>桌面端 · 1440px 布局（1280 视口缩放）</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="idx-scheme" id="feed-f">
+        <div class="idx-scheme-head">
+          <span class="idx-letter f" aria-hidden="true">F</span>
+          <div class="idx-scheme-title">
+            <h2>模块吧广场 + 卡片流</h2>
+            <p>顶部四个模块吧小卡一步进单页，下方贴吧式图文卡片混排</p>
+          </div>
+          <a class="idx-open" href="feed-f.html" target="_blank" rel="noopener">
+            打开完整原型<span data-icon="arrow-up-right" data-icon-class="icon"></span>
+          </a>
+        </div>
+        <div class="idx-scheme-body">
+          <div class="idx-copy">
+            <div class="idx-point">
+              <h3>首页结构</h3>
+              <p>顶部 4 个「模块吧」小卡（图标 + 模块名 + 今日概况，全部一屏可见，点一下直接进对应模块单页）；下方圆角卡片式图文流：标题、摘要、大图 / 三图宫格，商品与失物右图，评分带分数块；桌面加右栏热议/榜单。</p>
+            </div>
+            <div class="idx-point">
+              <h3>移动端</h3>
+              <p>四个模块小卡一行四格全部可见，模块单页入口最显眼；卡片独立圆角 + 筛选胶囊吸顶；筛选旁仍保留「单页」快捷入口。</p>
+            </div>
+            <div class="idx-point">
+              <h3>优点与取舍</h3>
+              <p><strong>优点：</strong>模块直达 + 贴吧式密度 + 图文卡片三者兼顾；最像贴吧 App 的推荐信息流；一眼知道有哪些模块。</p>
+              <p><strong>取舍：</strong>卡片间隙比 E 占地，首屏条数略少；顶部模块吧和筛选的单页入口功能略重叠，可二选一。</p>
+            </div>
+            <div class="idx-tags">
+              <span class="idx-tag">模块最显眼</span>
+              <span class="idx-tag">图文卡片</span>
+              <span class="idx-tag">推荐</span>
+            </div>
+          </div>
+          <div class="idx-previews">
+            <figure class="idx-shot">
+              <div class="idx-frame mobile">
+                <iframe src="feed-f.html" title="方案 F 移动端预览" loading="lazy" scrolling="no"></iframe>
+              </div>
+              <figcaption><span class="dot"></span>移动端 · 390px</figcaption>
+            </figure>
+            <figure class="idx-shot">
+              <div class="idx-frame desktop">
+                <iframe src="feed-f.html" title="方案 F 桌面端预览" loading="lazy" scrolling="no"></iframe>
+              </div>
+              <figcaption><span class="dot"></span>桌面端 · 1440px 布局（1280 视口缩放）</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="idx-scheme" id="feed-g">
+        <div class="idx-scheme-head">
+          <span class="idx-letter g" aria-hidden="true">G</span>
+          <div class="idx-scheme-title">
+            <h2>焦点热帖 + 混合流</h2>
+            <p>顶部一张「今日聚焦」热帖卡，下面是扁平混合列表；像贴吧热帖推荐位的首页</p>
+          </div>
+          <a class="idx-open" href="feed-g.html" target="_blank" rel="noopener">
+            打开完整原型<span data-icon="arrow-up-right" data-icon-class="icon"></span>
+          </a>
+        </div>
+        <div class="idx-scheme-body">
+          <div class="idx-copy">
+            <div class="idx-point">
+              <h3>首页结构</h3>
+              <p>公告下先放一张「今日聚焦」热帖卡（桌面为左文右大图横卡，移动端为紧凑横卡）；下面直接接扁平混合列表（同 E 的帖子行，但放在纸面上无面板）；右栏热议榜 / 评分 / 失物 / 市场。</p>
+            </div>
+            <div class="idx-point">
+              <h3>移动端</h3>
+              <p>焦点卡压到约 110px 高（左图右文），不挤占首屏；下面直接出现 3–4 条列表；适合有一个运营焦点位或热帖推荐位。</p>
+            </div>
+            <div class="idx-point">
+              <h3>优点与取舍</h3>
+              <p><strong>优点：</strong>有明确的头条/热帖焦点，内容运营感最强；焦点卡可复用现有帖子；整体仍是高密度混排。</p>
+              <p><strong>取舍：</strong>焦点位需要运营规则或自动规则（按赞/评论/时间），否则要人工维护；列表区与 E 接近，差异主要在焦点位。</p>
+            </div>
+            <div class="idx-tags">
+              <span class="idx-tag">热帖焦点</span>
+              <span class="idx-tag">运营感</span>
+              <span class="idx-tag">变体</span>
+            </div>
+          </div>
+          <div class="idx-previews">
+            <figure class="idx-shot">
+              <div class="idx-frame mobile">
+                <iframe src="feed-g.html" title="方案 G 移动端预览" loading="lazy" scrolling="no"></iframe>
+              </div>
+              <figcaption><span class="dot"></span>移动端 · 390px</figcaption>
+            </figure>
+            <figure class="idx-shot">
+              <div class="idx-frame desktop">
+                <iframe src="feed-g.html" title="方案 G 桌面端预览" loading="lazy" scrolling="no"></iframe>
+              </div>
+              <figcaption><span class="dot"></span>桌面端 · 1440px 布局（1280 视口缩放）</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="idx-scheme" id="feed-h">
+        <div class="idx-scheme-head">
+          <span class="idx-letter h" aria-hidden="true">H</span>
+          <div class="idx-scheme-title">
+            <h2>双列速览流</h2>
+            <p>双列文字优先的主题卡墙，不放封面；一屏扫最多标题、回复、价格与分数</p>
+          </div>
+          <a class="idx-open" href="feed-h.html" target="_blank" rel="noopener">
+            打开完整原型<span data-icon="arrow-up-right" data-icon-class="icon"></span>
+          </a>
+        </div>
+        <div class="idx-scheme-body">
+          <div class="idx-copy">
+            <div class="idx-point">
+              <h3>首页结构</h3>
+              <p>双列等宽主题卡（移动 2 列；桌面 2 列 + 右栏）；每张卡只有模块吧标签、标题、两行摘要、作者与回复/价格/分数；不放封面图，文字优先。</p>
+            </div>
+            <div class="idx-point">
+              <h3>移动端</h3>
+              <p>首屏约 4–6 张主题卡；比单列列表一屏多看到 2–3 条；点击整卡进详情；筛选条右侧保留单页入口。</p>
+            </div>
+            <div class="idx-point">
+              <h3>优点与取舍</h3>
+              <p><strong>优点：</strong>一屏信息量最大，标题扫读效率高；像贴吧 / 知乎的双列主题墙；弱化图片不均衡带来的排版问题。</p>
+              <p><strong>取舍：</strong>没有封面图，商品和失物的「图感」最弱；文字小的卡片在窄屏容易显挤；仍是混合 feed 接口需求。</p>
+            </div>
+            <div class="idx-tags">
+              <span class="idx-tag">一屏最多</span>
+              <span class="idx-tag">文字优先</span>
+              <span class="idx-tag">变体</span>
+            </div>
+          </div>
+          <div class="idx-previews">
+            <figure class="idx-shot">
+              <div class="idx-frame mobile">
+                <iframe src="feed-h.html" title="方案 H 移动端预览" loading="lazy" scrolling="no"></iframe>
+              </div>
+              <figcaption><span class="dot"></span>移动端 · 390px</figcaption>
+            </figure>
+            <figure class="idx-shot">
+              <div class="idx-frame desktop">
+                <iframe src="feed-h.html" title="方案 H 桌面端预览" loading="lazy" scrolling="no"></iframe>
+              </div>
+              <figcaption><span class="dot"></span>桌面端 · 1440px 布局（1280 视口缩放）</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="idx-section" id="compare">
+        <div class="idx-section-head">
+          <h2>混合流深化方案横向对比</h2>
+          <p>都叫混合流，但密度、图片表现、模块入口和运营位不一样。</p>
+        </div>
+        <div class="idx-table-wrap">
+          <table class="idx-table">
+            <thead>
+              <tr>
+                <th>维度</th>
+                <th>E 经典贴吧列表</th>
+                <th>F 吧广场 + 卡片流</th>
+                <th>G 焦点热帖 + 混合流</th>
+                <th>H 双列速览流</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>贴吧相似度</td>
+                <td class="best">最高：吧标签 + 标题 + 回复数</td>
+                <td>高：吧广场 + 推荐流卡片</td>
+                <td>中高：热帖焦点 + 列表</td>
+                <td>中：主题墙 / 双列帖</td>
+              </tr>
+              <tr>
+                <td>移动首屏条目数</td>
+                <td class="best">4–5 条</td>
+                <td>1–2 条（含模块吧）</td>
+                <td>1 张焦点 + 3–4 条</td>
+                <td class="best">4–6 条</td>
+              </tr>
+              <tr>
+                <td>图片表现</td>
+                <td>右缩略图 + 三图宫格</td>
+                <td class="best">大图封面 + 九宫格 + 右图</td>
+                <td>焦点大图 + 列表小图</td>
+                <td>无封面，仅文字</td>
+              </tr>
+              <tr>
+                <td>模块单页入口</td>
+                <td>条目内「模块吧标签」+ 筛选条右侧</td>
+                <td class="best">顶部四个模块吧小卡一步直达</td>
+                <td>条目内模块标签 + 筛选条</td>
+                <td>条目内模块标签 + 筛选条</td>
+              </tr>
+              <tr>
+                <td>运营焦点位</td>
+                <td>置顶公告行</td>
+                <td>无</td>
+                <td class="best">「今日聚焦」热帖卡</td>
+                <td>无</td>
+              </tr>
+              <tr>
+                <td>主要取舍</td>
+                <td>大图冲击弱、密度最高</td>
+                <td>条目略少、入口略重复</td>
+                <td>焦点位需运营/规则</td>
+                <td>无图感、窄屏文字挤</td>
+              </tr>
+              <tr>
+                <td>更适合</td>
+                <td>想要最纯粹贴吧列表</td>
+                <td class="best">多数场景，模块 + 内容兼顾</td>
+                <td>有运营焦点/热帖需求</td>
+                <td>文字内容多、图片少时</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="idx-section" id="notes">
+        <div class="idx-section-head">
+          <h2>建议、待确认与落地说明</h2>
+          <p>确定 E / F / G / H 之后，再定排序、回复数口径与接口。</p>
+        </div>
+
+        <div class="idx-recommend">
+          <div class="idx-card recommend">
+            <p class="idx-card-eyebrow">我的建议</p>
+            <h2>首选 E 或 F；想兼顾时用「F 的顶部模块吧 + E 的纯列表」</h2>
+            <p>
+              E 最接近百度贴吧，密度最高、最不容易做错；F 在贴吧列表的基础上把四个模块做成一行四个「模块吧」小卡，一眼看到全部模块、一步进单页，同时保留图文卡片。
+            </p>
+            <ul>
+              <li><strong>只想要最纯粹的贴吧流：</strong>选 E。</li>
+              <li><strong>想让模块单页入口最显眼、同时保留图文卡片：</strong>选 F。</li>
+              <li><strong>有热帖 / 运营焦点需求：</strong>在 E 或 F 上面加 G 的「今日聚焦」卡。</li>
+              <li><strong>文字帖占多数、想一屏扫最多标题：</strong>选 H。</li>
+              <li><strong>推荐组合：</strong>F 的顶部模块吧小卡 + E 的纯列表 + 置顶公告行（去掉多余的单页 chip-link）。</li>
+            </ul>
+          </div>
+          <div class="idx-card">
+            <p class="idx-card-eyebrow">需要你拍板</p>
+            <h2>四个产品口径</h2>
+            <ul>
+              <li><strong>排序：</strong>原型只做最新发布倒序。贴吧常见「最新回复 / 最新发布」；是否一期就要「最新回复」排序？</li>
+              <li><strong>回复数：</strong>帖子有回复数；商品、失物、评分当前没有评论区。原型行尾分别显示价格 / 时间 / 分数，是否统一成「回复数」需要产品确认。</li>
+              <li><strong>模块称谓：</strong>原型 UI 仍叫「发帖墙 / 交易市场 / 评分榜 / 失物招领」；「模块吧」只是设计概念，是否要在界面里显式叫「吧」？</li>
+              <li><strong>图片策略：</strong>E 用右缩略图 / 三图宫格；F 用封面大图；H 不放封面。主方向倾向哪一种？</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="idx-notes">
+          <div class="idx-note-card">
+            <h3><span data-icon="list" data-icon-class="icon"></span>混合流接口</h3>
+            <ul>
+              <li>E / F / G / H 都是<strong>跨类型时间混排</strong>：仅 1–9 张图、商品、失物、评分对象来自四个现有接口。</li>
+              <li>建议新增统一聚合接口（如 <code>GET /api/v1/home/feed?type=all|post|product|lost|rating&amp;cursor=…</code>），由后端按发布时间归并并返回统一卡片 DTO；模块单页接口不变。</li>
+              <li>若不改后端，只能合并四个模块首屏，翻页游标不连续，长期不可取。</li>
+              <li>分数按现有榜单统计规则；评分动态可按评分对象更新时间混入，或只展示评分对象快照（原型如此）。</li>
+            </ul>
+          </div>
+          <div class="idx-note-card">
+            <h3><span data-icon="grid" data-icon-class="icon"></span>路由与导航</h3>
+            <ul>
+              <li>与初版一致：新首页占 <code>/</code>，发帖墙单页移到 <code>/wall</code>；桌面侧栏新增「首页」。</li>
+              <li>移动底栏保持「首页 / 模块 / 发布 / 消息 / 我的」；E–H 每条内容的「模块吧标签」、筛选条右侧单页入口、F 顶部模块吧都能一步进单页。</li>
+              <li>四个模块单页、详情页、发布中心、我的页不改。</li>
+            </ul>
+          </div>
+          <div class="idx-note-card">
+            <h3><span data-icon="star" data-icon-class="icon"></span>视觉与组件</h3>
+            <ul>
+              <li>沿用青苔 MOSS tokens、18px 卡片 / 11px 控件；贴吧式布局只改密度与信息层级，不引入新 UI 库。</li>
+              <li>「模块吧标签」用现有四类柔和底色；可按评审收敛为中性色。</li>
+              <li>列表与卡片均支持深浅色；移动端底部留白避开底栏。</li>
+            </ul>
+          </div>
+          <div class="idx-note-card">
+            <h3><span data-icon="info" data-icon-class="icon"></span>原型怎么试</h3>
+            <ul>
+              <li>类型 Tab / 胶囊筛选、加载更多、置顶公告、卡片、模块标签、深色模式均可点。</li>
+              <li>打开完整原型后右上角切换深浅色；建议在 375 / 768 / 1024 / 1440 检查。</li>
+              <li>静态原型、模拟数据、不接后端；封面为离线 SVG 占位插画。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="idx-foot">
+      <span>80CC · 混合流深化提案 E–H · 2026-12-19</span>
+      <span>仅评审用，不参与构建；确定方向后再按 docs/ 契约落地</span>
+    </footer>
+  </div>
+
+  <script src="assets/proto.js"></script>
+</body>
+</html>

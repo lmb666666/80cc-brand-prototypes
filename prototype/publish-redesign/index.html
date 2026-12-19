@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>80CC · 发布中心与二级发布页视觉方案</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../home-redesign/assets/base.css">
+  <link rel="stylesheet" href="../detail-redesign/assets/detail.css">
+  <link rel="stylesheet" href="assets/publish.css">
+</head>
+<body class="dv-body">
+  <main class="dv-page">
+    <header class="dv-top">
+      <a class="dv-brand" href="index.html" aria-label="发布页方案">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M14.4 0H33.6A14.4 14.4 0 0 1 48 14.4V44.16A3.84 3.84 0 0 1 44.16 48H14.4A14.4 14.4 0 0 1 0 33.6V14.4A14.4 14.4 0 0 1 14.4 0Z" fill="var(--logo-bg)"/>
+          <path d="M35.52 48L48 35.52V48Z" fill="var(--logo-fold)"/>
+          <text x="24" y="31" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif" font-size="22.1" font-weight="900" letter-spacing="-1.4" fill="var(--logo-fg)">80</text>
+        </svg>
+        <span class="brand-wordmark">80CC</span>
+      </a>
+      <span class="dv-top-note">发布中心与发布页视觉提案 · 2026-12-19</span>
+      <nav class="dv-nav" aria-label="方案页面">
+        <a href="index.html" class="is-active">发布页方案</a>
+        <a href="../account-settings-redesign/index.html">账号与设置</a>
+        <a href="../comment-redesign/index.html">评论区原型</a>
+        <a href="selector.html" class="dv-nav-pick">方案选择器</a>
+      </nav>
+      <div class="dv-top-actions">
+        <button type="button" class="dv-theme-btn" data-theme-toggle aria-label="切换主题"></button>
+      </div>
+    </header>
+
+    <section class="dv-hero">
+      <p class="dv-eyebrow">PUBLISH REDESIGN · 发布中心与发布页视觉重构</p>
+      <h1>发布中心与发布页 · 4 套方案</h1>
+      <p>
+        发布中心与 4 个二级发布页成套设计：发布中心、发帖、出售/求购、失物招领、申请评分对象。
+        字段、校验与提交后审核的流程保持现有产品不变，桌面端与移动端可分开选择。
+      </p>
+      <div class="dv-controls">
+        <div class="dv-platform" role="group" aria-label="预览平台">
+          <button type="button" data-platform-opt="desktop" class="is-active" aria-pressed="true">桌面 1180</button>
+          <button type="button" data-platform-opt="mobile" aria-pressed="false">手机 390</button>
+        </div>
+        <div class="dv-seg pr-page-tabs" id="pr-page-tabs" role="group" aria-label="预览页面"></div>
+        <span class="dv-controls-hint" id="pr-platform-hint">桌面端 · 1180px 画框 · 发布中心</span>
+      </div>
+      <div class="dv-schemes" id="pr-schemes" role="group" aria-label="方案选择"></div>
+    </section>
+
+    <section class="dv-stage" aria-label="当前方案预览">
+      <div class="dv-frame" id="pr-frame" data-platform="desktop"></div>
+    </section>
+
+    <footer class="dv-foot">
+      <span>80CC · 发布中心与二级发布页视觉方案</span>
+      <span>仅评审用，不参与构建；模拟数据</span>
+    </footer>
+  </main>
+
+  <script src="assets/publish.js"></script>
+  <script src="assets/shell.js"></script>
+  <script src="assets/page.js"></script>
+</body>
+</html>

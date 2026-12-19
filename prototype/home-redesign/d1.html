@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>头部设计 D1 · Reddit 社区头 · 80CC</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/schemes.css">
+  <link rel="stylesheet" href="assets/designs.css">
+</head>
+<body data-scheme="a">
+  <header id="proto-d-header" class="d-header"></header>
+  <header id="proto-m-header" class="m-header"></header>
+
+  <div class="shell">
+    <aside id="proto-d-sidebar" class="d-sidebar"></aside>
+
+    <main class="page">
+      <div class="page-inner">
+        <section class="d1-community" aria-label="校园广场">
+          <div class="d1-banner" aria-hidden="true">
+            <svg class="d1-pattern" viewBox="0 0 800 120" preserveAspectRatio="xMidYMid slice">
+              <g fill="none" stroke="#FFFCF5" stroke-width="2" opacity=".16">
+                <path d="M80 28h78a16 16 0 0 1 16 16v38a8 8 0 0 1-8 8H96a16 16 0 0 1-16-16V28Z"/>
+                <path d="M174 90V74l16 16Z" fill="#FFFCF5" stroke="none"/>
+                <circle cx="322" cy="34" r="24"/>
+                <circle cx="426" cy="92" r="11"/>
+                <path d="M548 22h112a18 18 0 0 1 18 18v38a10 10 0 0 1-10 10H566a18 18 0 0 1-18-18V22Z"/>
+                <path d="M678 88V70l18 18Z" fill="#FFFCF5" stroke="none"/>
+                <path d="M232 84c50-26 100-26 150 0M462 26c42-18 86-18 128 0" stroke-linecap="round"/>
+              </g>
+              <g fill="#FFFCF5" opacity=".22">
+                <circle cx="56" cy="86" r="4"/><circle cx="374" cy="24" r="5"/><circle cx="512" cy="70" r="4"/><circle cx="766" cy="36" r="5"/>
+              </g>
+            </svg>
+          </div>
+          <div class="d1-body">
+            <div class="d1-id-row">
+              <span class="d1-avatar"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14.4 0H33.6A14.4 14.4 0 0 1 48 14.4V44.16A3.84 3.84 0 0 1 44.16 48H14.4A14.4 14.4 0 0 1 0 33.6V14.4A14.4 14.4 0 0 1 14.4 0Z" fill="var(--logo-bg)"/><path d="M35.52 48L48 35.52V48Z" fill="var(--logo-fold)"/><text x="24" y="31" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif" font-size="22.1" font-weight="900" letter-spacing="-1.4" fill="var(--logo-fg)">80</text></svg></span>
+              <div class="d1-id-main">
+                <div class="d1-name-row">
+                  <h1>校园广场</h1>
+                  <span class="d1-pill">今日动态</span>
+                </div>
+                <p class="d1-meta">80CC · 12 月 19 日 周六 · 今日 3 帖 · 4 交易 · 4 失物 · 7 评分</p>
+              </div>
+              <a class="d1-action" href="#" data-toast="打开发布中心（原型未展开）">+ 发布</a>
+            </div>
+            <a class="d1-notice" href="#" data-toast="查看公告（原型未展开）">
+              <span class="d1-notice-icon" data-icon="megaphone" data-icon-class="icon"></span>
+              <span class="d1-notice-tag">置顶公告</span>
+              <span class="d1-notice-title">期末周图书馆开放时间调整</span>
+              <span class="d1-notice-text">本周末起主馆延长至 23:00，东区自习室照常 24 小时开放。</span>
+              <span class="d1-notice-arrow" data-icon="chevron-right" data-icon-class="icon"></span>
+            </a>
+          </div>
+        </section>
+
+        <div class="d-tabbar d-tabbar--inkpills">
+        <div class="d-tabs" id="a-chips" role="tablist" aria-label="内容类型"></div>
+        <a class="d-single" id="a-single-link" href="#" data-toast="打开模块目录（保留现有单页）">
+          <span class="single-label">模块单页</span>
+          <span data-icon="arrow-up-right" data-icon-class="icon"></span>
+        </a>
+      </div>
+
+        <div class="a-layout">
+          <section class="a-main" aria-label="全站混合时间流">
+            <div class="a-feed" id="a-feed"></div>
+            <div class="feed-foot" id="a-foot">
+              <button class="more-btn" type="button" id="a-more" hidden>加载更多</button>
+            </div>
+          </section>
+          <aside class="a-rail" id="a-rail" aria-label="模块速览"></aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <nav id="proto-m-nav" class="m-nav"></nav>
+
+  <script src="assets/proto.js"></script>
+  
+  <script src="assets/scheme-a.js"></script>
+  
+</body>
+</html>

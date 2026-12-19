@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="雨天遗落的黑色雨伞">
+  <rect width="800" height="600" fill="#DDE5E6"/>
+  <path d="M0 470c110-26 210 18 330 2s250-40 470 4v124H0Z" fill="#C7D5D3"/>
+  <ellipse cx="404" cy="500" rx="210" ry="28" fill="#AFC5C4"/>
+  <g>
+    <path d="M404 104c-136 0-230 104-238 236h476c-8-132-102-236-238-236Z" fill="#1F5A45"/>
+    <path d="M404 104c-58 0-108 96-116 236h116Z" fill="#2E7058"/>
+    <path d="M404 104c58 0 108 96 116 236H404Z" fill="#C96B3B"/>
+    <path d="M404 104v236" stroke="#8E4522" stroke-width="8"/>
+    <path d="M404 104v-34" stroke="#1B2A24" stroke-width="12" stroke-linecap="round"/>
+    <path d="M404 340v128c0 40 -58 40 -58 0" fill="none" stroke="#8E4522" stroke-width="15" stroke-linecap="round"/>
+    <path d="M166 340c38 16 74 16 110 0M286 340c38 16 74 16 110 0M510 340c38 16 74 16 110 0" fill="none" stroke="#F8F2E6" stroke-width="7" opacity=".55"/>
+  </g>
+  <g stroke="#7FA998" stroke-width="9" stroke-linecap="round">
+    <path d="M142 100 120 140M660 80l-16 44M706 190l-22 38M92 236l-16 40M180 300l-10 38"/>
+  </g>
+  <circle cx="668" cy="130" r="22" fill="#E7B08A" opacity=".7"/>
+</svg>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>头部设计 D3 · Bilibili 焦点轮播头 · 80CC</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/schemes.css">
+  <link rel="stylesheet" href="assets/designs.css">
+</head>
+<body data-scheme="a">
+  <header id="proto-d-header" class="d-header"></header>
+  <header id="proto-m-header" class="m-header"></header>
+
+  <div class="shell">
+    <aside id="proto-d-sidebar" class="d-sidebar"></aside>
+
+    <main class="page">
+      <div class="page-inner">
+        <section class="d3-top" aria-label="校园焦点">
+          <div class="d3-carousel" id="d3-carousel">
+            <div class="d3-slides" id="d3-slides"></div>
+            <div class="d3-dots" id="d3-dots"></div>
+          </div>
+          <nav class="d3-channels" id="d3-channels" aria-label="模块单页入口"></nav>
+        </section>
+
+        <div class="d-tabbar">
+        <div class="d-tabs" id="a-chips" role="tablist" aria-label="内容类型"></div>
+        <a class="d-single" id="a-single-link" href="#" data-toast="打开模块目录（保留现有单页）">
+          <span class="single-label">模块单页</span>
+          <span data-icon="arrow-up-right" data-icon-class="icon"></span>
+        </a>
+      </div>
+
+        <div class="a-layout">
+          <section class="a-main" aria-label="全站混合时间流">
+            <div class="a-feed" id="a-feed"></div>
+            <div class="feed-foot" id="a-foot">
+              <button class="more-btn" type="button" id="a-more" hidden>加载更多</button>
+            </div>
+          </section>
+          <aside class="a-rail" id="a-rail" aria-label="模块速览"></aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <nav id="proto-m-nav" class="m-nav"></nav>
+
+  <script src="assets/proto.js"></script>
+  
+  <script src="assets/scheme-a.js"></script>
+  <script>
+    (function () {
+      const P = window.Proto;
+      const slides = [
+        {
+          tag: '公告',
+          title: '期末周图书馆开放时间调整',
+          sub: '本周末起主馆延长至 23:00，东区自习室照常 24 小时开放。',
+          img: 'library.svg',
+          toast: '查看公告（原型未展开）',
+        },
+        {
+          tag: '评分焦点',
+          title: '一食堂 8.4 分',
+          sub: '番茄牛腩面稳定发挥，窗口阿姨手不抖。',
+          img: 'noodles.svg',
+          toast: '打开评分对象：一食堂',
+        },
+      ];
+      const slidesEl = document.getElementById('d3-slides');
+      const dotsEl = document.getElementById('d3-dots');
+      slidesEl.innerHTML = slides
+        .map(
+          (s, i) => `<a class="d3-slide${i === 0 ? ' active' : ''}" href="#" data-toast="${s.toast}" data-slide="${i}">
+            <img src="assets/img/${s.img}" alt="">
+            <span class="d3-slide-copy">
+              <span class="d3-slide-tag">${s.tag}</span>
+              <span class="d3-slide-title">${s.title}</span>
+              <span class="d3-slide-sub">${s.sub}</span>
+            </span>
+          </a>`,
+        )
+        .join('');
+      dotsEl.innerHTML = slides
+        .map(
+          (_, i) => `<button class="d3-dot${i === 0 ? ' active' : ''}" type="button" data-dot="${i}" aria-label="切换到第 ${i + 1} 张"></button>`,
+        )
+        .join('');
+      dotsEl.addEventListener('click', (event) => {
+        const btn = event.target.closest('[data-dot]');
+        if (!btn) return;
+        event.preventDefault();
+        event.stopPropagation();
+        const idx = Number(btn.getAttribute('data-dot'));
+        slidesEl.querySelectorAll('.d3-slide').forEach((el, i) => el.classList.toggle('active', i === idx));
+        dotsEl.querySelectorAll('.d3-dot').forEach((el, i) => el.classList.toggle('active', i === idx));
+      });
+      const mods = [
+        ['post', '帖'],
+        ['product', '件'],
+        ['lost', '条'],
+        ['rating', '个'],
+      ];
+      document.getElementById('d3-channels').innerHTML = mods
+        .map(([type, unit]) => {
+          const m = P.TYPE[type];
+          return `<a class="d3-channel" href="#" data-toast="${m.toast}">
+            <span class="d3-channel-icon ${m.tone}">${P.icon(m.icon)}</span>
+            <span class="d3-channel-text">
+              <span class="d3-channel-name">${m.label}</span>
+              <span class="d3-channel-meta">${P.DATA.count(type)} ${unit}</span>
+            </span>
+          </a>`;
+        })
+        .join('');
+    })();
+  </script>
+</body>
+</html>

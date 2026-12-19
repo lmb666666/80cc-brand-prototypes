@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>80CC · 卡片方案选择器</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../home-redesign/assets/base.css">
+  <link rel="stylesheet" href="assets/cards.css">
+  <link rel="stylesheet" href="assets/review.css">
+  <link rel="stylesheet" href="assets/selected.css">
+  <link rel="stylesheet" href="assets/relayout.css">
+  <link rel="stylesheet" href="assets/picker.css">
+</head>
+<body class="rp-body pk-body" data-page="picker" data-preview-width="desktop">
+  <div class="pk-page">
+    <header class="pk-top">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M14.4 0H33.6A14.4 14.4 0 0 1 48 14.4V44.16A3.84 3.84 0 0 1 44.16 48H14.4A14.4 14.4 0 0 1 0 33.6V14.4A14.4 14.4 0 0 1 14.4 0Z" fill="var(--logo-bg)"/>
+        <path d="M35.52 48L48 35.52V48Z" fill="var(--logo-fold)"/>
+        <text x="24" y="31" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif" font-size="22.1" font-weight="900" letter-spacing="-1.4" fill="var(--logo-fg)">80</text>
+      </svg>
+      <span class="brand-wordmark">80CC</span>
+      <span class="pk-top-note">卡片方案选择器 · 桌面端 / 移动端分开选择</span>
+      <div class="pk-top-actions">
+        <a class="pk-top-jump" href="#pk-summary-section">方案选型 <span id="pk-count">0/12</span></a>
+        <button class="rp-theme" type="button" data-theme-toggle aria-label="切换主题"></button>
+      </div>
+    </header>
+
+    <section class="pk-intro">
+      <p class="rp-eyebrow">CARD SCHEME PICKER</p>
+      <h1>卡片方案选择器</h1>
+      <p>
+        左边选<strong>情形与平台</strong>——每个情形都分<strong>桌面端</strong>和<strong>移动端</strong>两个独立选择，可以给不同平台选不同方案。
+        中间从<strong>全部历史方案</strong>里点选预览，右边确认外观后点「选用此方案」；选完后在页面底部<strong>复制方案选型</strong>发回即可。
+        已否定或被替换的版本也都保留在列表里，来源与状态标在名字下方。
+      </p>
+      <p>
+        共 6 个情形 × 2 个平台 = 12 项选择：帖子卡片、商品卡片（专页 / 首页）、失物招领卡片（专页 / 首页）、评分卡片。
+        预览自动按所选平台切换尺寸：桌面端为 620 单列 / 双列网格，移动端固定 390px（专页双列单卡约 179px）。
+        商品专页与失物招领专页每个平台都可单独切换 <strong>单列 / 双列</strong> 卡片排列，选型结果会一并记录。
+      </p>
+    </section>
+
+    <div class="pk-layout">
+      <aside class="pk-slots" id="pk-slots" aria-label="情形列表"></aside>
+      <div class="pk-candidates" id="pk-candidates" aria-label="方案列表"></div>
+      <section class="pk-preview-panel" aria-label="方案预览">
+        <div class="pk-preview-head" id="pk-preview-head"></div>
+        <div class="pk-preview-bar">
+          <div class="pk-context-note" id="pk-context-note"></div>
+          <div class="pk-layout-ctl" id="pk-layout-ctl"></div>
+        </div>
+        <div class="pk-stage" id="pk-stage"><div class="pk-frame" id="pk-frame"></div></div>
+        <div class="pk-preview-actions" id="pk-preview-actions"></div>
+      </section>
+    </div>
+
+    <section class="pk-summary" id="pk-summary-section">
+      <div class="pk-summary-head">
+        <div>
+          <h2>方案选型</h2>
+          <p>随选择实时更新；复制后直接发给我即可。</p>
+        </div>
+        <div class="pk-summary-actions">
+          <button class="pk-btn-ghost" type="button" data-clear-all>清空选择</button>
+          <button class="pk-btn-primary" type="button" data-copy-summary>复制选型</button>
+        </div>
+      </div>
+      <pre id="pk-summary-text"></pre>
+      <p class="pk-summary-note" id="pk-summary-note"></p>
+    </section>
+
+    <footer class="rp-foot">
+      <span>80CC · 卡片方案选择器</span>
+      <span>仅评审用，不参与构建；模拟数据</span>
+    </footer>
+  </div>
+
+  <script src="assets/cards.js"></script>
+  <script src="assets/picker.js"></script>
+</body>
+</html>

@@ -1,0 +1,650 @@
+/* ============================================================
+   80CC · 商品 / 失物卡片重做方向
+   A 图文笔记卡 / B 封面精修卡 / C 紧凑清单卡
+   统一头部复用 selected.css 的 .cc-head
+   ============================================================ */
+
+/* ---------- 顶栏分组 ---------- */
+
+.rl-divider {
+  flex: none;
+  width: 1px;
+  height: 20px;
+  margin: 0 2px;
+  background: var(--border);
+}
+
+.sel-context.is-dir {
+  background: transparent;
+  color: var(--muted);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.sel-context.is-dir:hover {
+  background: var(--brand-soft);
+  color: var(--brand);
+  box-shadow: none;
+}
+
+.sel-context.is-dir.on {
+  background: var(--fg);
+  color: var(--bg);
+  box-shadow: none;
+}
+
+/* ---------- 三种方向共同 ---------- */
+
+.va,
+.vb,
+.vc {
+  container-type: inline-size;
+}
+
+.va-title,
+.vb-title,
+.vc-title {
+  overflow-wrap: anywhere;
+}
+
+.va-media,
+.vb-cover,
+.vc-thumb {
+  background: var(--secondary);
+  color: var(--muted);
+}
+
+/* ============================================================
+   A · 图文笔记卡（P1 同构纵排）
+   头部 → 标题 → 价格 / 信息 → 媒体
+   ============================================================ */
+
+.va {
+  padding: 12px 12px 13px;
+}
+
+.va-title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 14.5px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.va-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-top: 7px;
+}
+
+.va-price {
+  color: var(--fg);
+  font-size: 18px;
+  line-height: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.va-price small {
+  margin-right: 1px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.va-neg {
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.va-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 7px;
+}
+
+.va-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 17px;
+}
+
+.va-row .cc-ico {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+
+.va-row span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.va-handling {
+  color: var(--fg-2);
+}
+
+.va-media {
+  margin-top: 9px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.va-media > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+@container (min-width: 300px) {
+  .va {
+    padding: 14px 16px 15px;
+  }
+
+  .va-title {
+    font-size: 16.5px;
+    line-height: 23px;
+    letter-spacing: -0.02em;
+  }
+
+  .va-price-row {
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .va-price {
+    font-size: 21px;
+    line-height: 25px;
+  }
+
+  .va-price small {
+    font-size: 12px;
+  }
+
+  .va-neg {
+    font-size: 11px;
+  }
+
+  .va-info {
+    gap: 5px;
+    margin-top: 8px;
+  }
+
+  .va-row {
+    gap: 5px;
+    font-size: 12.5px;
+    line-height: 18px;
+  }
+
+  .va-row .cc-ico {
+    width: 13px;
+    height: 13px;
+  }
+
+  .va-media {
+    margin-top: 11px;
+    border-radius: 11px;
+  }
+}
+
+/* ============================================================
+   B · 封面精修卡
+   专页：头部 → 封面 → 标题 → 价格 / 地点时间
+   首页：头部 → 左文右图（文字块垂直居中，紧凑不空）
+   ============================================================ */
+
+.vb {
+  padding: 12px;
+}
+
+.vb-cover {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 11px;
+}
+
+.vb-cover > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vb-cover.vb-empty {
+  background: color-mix(in srgb, var(--info-soft) 62%, var(--card));
+}
+
+.vb-lost.is-lost .vb-cover.vb-empty {
+  background: color-mix(in srgb, var(--warning-soft) 68%, var(--card));
+}
+
+.vb-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--card) 64%, transparent);
+  color: var(--muted);
+}
+
+.vb-title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 14.5px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.vb-cover + .vb-title {
+  margin-top: 9px;
+}
+
+.vb-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.vb-price {
+  color: var(--fg);
+  font-size: 18px;
+  line-height: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.vb-price small {
+  margin-right: 1px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.vb-neg {
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.vb-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.vb-rowline {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 17px;
+}
+
+.vb-rowline .cc-ico {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+
+.vb-rowline span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vb-handling {
+  color: var(--fg-2);
+}
+
+@container (min-width: 300px) {
+  .vb:not(.vb-home) .vb-title {
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 21px;
+  }
+
+  .vb:not(.vb-home) .vb-price-row {
+    margin-top: 7px;
+  }
+
+  .vb:not(.vb-home) .vb-price {
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  .vb:not(.vb-home) .vb-price small {
+    font-size: 12px;
+  }
+
+  .vb:not(.vb-home) .vb-neg {
+    font-size: 11px;
+  }
+
+  .vb:not(.vb-home) .vb-info {
+    gap: 5px;
+    margin-top: 9px;
+  }
+
+  .vb:not(.vb-home) .vb-rowline {
+    gap: 5px;
+    font-size: 12.5px;
+    line-height: 18px;
+  }
+
+  .vb:not(.vb-home) .vb-rowline .cc-ico {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+/* B · 首页横向版 */
+.vb-home {
+  padding: 12px 14px;
+}
+
+.vb-home-body {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.vb-home-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.vb-home .vb-title {
+  margin-top: 0;
+  font-size: 15.5px;
+  line-height: 21px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.vb-home.vb-lost .vb-title {
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.vb-home .vb-price-row {
+  margin-top: 6px;
+}
+
+.vb-home .vb-price {
+  font-size: 20px;
+  line-height: 24px;
+}
+
+.vb-home .vb-info {
+  margin-top: 6px;
+}
+
+.vb-home .vb-cover {
+  flex: none;
+  width: 104px;
+  height: 104px;
+  aspect-ratio: auto;
+}
+
+.vb-home.vb-lost .vb-cover {
+  width: 88px;
+  height: 88px;
+}
+
+/* ============================================================
+   C · 紧凑清单卡
+   价格 / 信息优先，小方图右置
+   ============================================================ */
+
+.vc {
+  padding: 12px;
+}
+
+.vc-body {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vc-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.vc-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.vc-price {
+  color: var(--fg);
+  font-size: 18px;
+  line-height: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.vc-price small {
+  margin-right: 1px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.vc-neg {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.vc-title {
+  display: -webkit-box;
+  margin-top: 4px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+}
+
+.vc-lost .vc-title {
+  margin-top: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+}
+
+.vc-lost-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 8px;
+  margin-top: 5px;
+}
+
+.vc-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 17px;
+}
+
+.vc-meta-item .cc-ico {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+
+.vc-meta-item > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vc-handling {
+  color: var(--fg-2);
+}
+
+.vc-thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.vc-thumb > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vc-thumb .cc-ico {
+  width: 22px;
+  height: 22px;
+}
+
+@container (min-width: 300px) {
+  .vc {
+    padding: 13px 14px;
+  }
+
+  .vc-body {
+    gap: 12px;
+  }
+
+  .vc-price {
+    font-size: 21px;
+    line-height: 25px;
+  }
+
+  .vc-price small {
+    font-size: 12px;
+  }
+
+  .vc-neg {
+    font-size: 11px;
+  }
+
+  .vc-title {
+    margin-top: 5px;
+    font-size: 15px;
+    line-height: 21px;
+  }
+
+  .vc-lost .vc-title {
+    margin-top: 0;
+    font-size: 15.5px;
+    line-height: 21px;
+  }
+
+  .vc-lost-meta {
+    gap: 4px 10px;
+    margin-top: 6px;
+  }
+
+  .vc-meta-item {
+    gap: 5px;
+    font-size: 12.5px;
+    line-height: 18px;
+  }
+
+  .vc-meta-item .cc-ico {
+    width: 13px;
+    height: 13px;
+  }
+
+  .vc-thumb {
+    width: 76px;
+    height: 76px;
+    border-radius: 11px;
+  }
+
+  .vc-thumb .cc-ico {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+@container (min-width: 480px) {
+  .vc-thumb {
+    width: 92px;
+    height: 92px;
+  }
+
+  .vc-price {
+    font-size: 22px;
+    line-height: 26px;
+  }
+
+  .vc-title {
+    font-size: 15.5px;
+    line-height: 21px;
+  }
+
+  .vc-lost .vc-title {
+    font-size: 16.5px;
+    line-height: 23px;
+  }
+}
+
+/* ---------- 场景小调整 ---------- */
+
+.rl-note {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.7;
+}
+
+.rl-note strong {
+  color: var(--fg-2);
+  font-weight: 600;
+}
+
+.rl-mock-tabs {
+  pointer-events: none;
+}

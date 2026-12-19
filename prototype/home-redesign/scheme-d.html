@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>方案 D · 实时磁贴门户 · 80CC 首页重构</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/schemes.css">
+</head>
+<body data-scheme="d">
+  <header id="proto-d-header" class="d-header"></header>
+  <header id="proto-m-header" class="m-header"></header>
+
+  <div class="shell">
+    <aside id="proto-d-sidebar" class="d-sidebar"></aside>
+
+    <main class="page">
+      <div class="page-inner">
+        <div class="home-head">
+          <div>
+            <p class="home-eyebrow">12 月 19 日 · 周六</p>
+            <h1 class="home-title">校园广场</h1>
+            <p class="home-sub">先看各模块速览，再看全站最新</p>
+          </div>
+          <div class="home-head-actions">
+            <button class="icon-btn" type="button" aria-label="刷新" data-toast="已刷新（原型）">
+              <span data-icon="refresh" data-icon-class="icon"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="announce">
+          <span data-icon="megaphone" data-icon-class="icon"></span>
+          <div class="announce-body">
+            <p class="announce-title">期末周图书馆开放时间调整</p>
+            <p class="announce-text">本周末起主馆延长至 23:00，东区自习室照常 24 小时开放。</p>
+          </div>
+        </div>
+
+        <section class="d-tiles" id="d-tiles" aria-label="模块速览"></section>
+
+        <section class="d-latest" aria-label="全站最新">
+          <div class="d-latest-head">
+            <div>
+              <h2 class="d-latest-title">全站最新</h2>
+              <p class="d-latest-sub" id="d-latest-sub"></p>
+            </div>
+            <div class="chips d-chips" id="d-chips" role="tablist" aria-label="内容类型"></div>
+          </div>
+          <div class="d-list-wrap">
+            <div class="d-list" id="d-list"></div>
+          </div>
+          <div class="feed-foot" id="d-foot">
+            <button class="more-btn" type="button" id="d-more" hidden>加载更多</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <nav id="proto-m-nav" class="m-nav"></nav>
+
+  <script src="assets/proto.js"></script>
+  <script>
+    (function () {
+      const P = window.Proto;
+      const items = P.DATA.items;
+      const posts = items.filter((item) => item.type === 'post');
+      const products = items.filter((item) => item.type === 'product');
+      const losts = items.filter((item) => item.type === 'lost');
+      const ratings = P.DATA.ratingObjects();
+
+      const todayPosts = posts.filter((item) => item.mins < 1440).length;
+      const topRating = ratings[0];
+      const lostCount = losts.filter((item) => item.kind === 'lost').length;
+      const foundCount = losts.filter((item) => item.kind === 'found').length;
+
+      const filters = [
+        ['all', '全部'],
+        ['post', '帖子'],
+        ['product', '市场'],
+        ['lost', '失物'],
+        ['rating', '评分'],
+      ];
+
+      let active = 'all';
+      let visible = 10;
+
+      const tilesEl = document.getElementById('d-tiles');
+      const listEl = document.getElementById('d-list');
+      const chipsEl = document.getElementById('d-chips');
+      const subEl = document.getElementById('d-latest-sub');
+      const moreBtn = document.getElementById('d-more');
+
+      function previewRows(rows) {
+        return `<div class="d-tile-preview">${rows.join('')}</div>`;
+      }
+
+      function postPreview(item) {
+        return `<a class="d-preview-row" href="#" data-toast="${P.itemToast(item)}">
+          <span class="d-preview-main">
+            <span class="d-preview-title">${item.title}</span>
+            <span class="d-preview-meta">${item.author} · ${item.time} · ${item.likes} 赞</span>
+          </span>
+        </a>`;
+      }
+
+      function productPreview(item) {
+        return `<a class="d-preview-row" href="#" data-toast="${P.itemToast(item)}">
+          <span class="d-preview-thumb"><img src="assets/img/${item.image}" alt="" loading="lazy"></span>
+          <span class="d-preview-main">
+            <span class="d-preview-title">${item.title}</span>
+            <span class="d-preview-meta">${item.kind === 'sell' ? '出售' : '求购'} · ${item.author}</span>
+          </span>
+          <span class="d-preview-value">${P.formatPrice(item)}</span>
+        </a>`;
+      }
+
+      function lostPreview(item) {
+        return `<a class="d-preview-row" href="#" data-toast="${P.itemToast(item)}">
+          <span class="d-preview-thumb"><img src="assets/img/${item.image}" alt="" loading="lazy"></span>
+          <span class="d-preview-main">
+            <span class="d-preview-title">${item.item}</span>
+            <span class="d-preview-meta">${item.kind === 'lost' ? '寻物' : '招领'} · ${item.location}</span>
+          </span>
+        </a>`;
+      }
+
+      function ratingPreview(item) {
+        return `<a class="d-preview-row" href="#" data-toast="${P.itemToast(item)}">
+          <span class="rank-no ${item.rank === 1 ? 'top' : item.rank <= 3 ? 'podium' : ''}">${item.rank}</span>
+          <span class="d-preview-main">
+            <span class="d-preview-title">${item.name}</span>
+            <span class="d-preview-meta">${item.category} · ${item.count} 人评分</span>
+          </span>
+          <span class="d-preview-value score">${item.score.toFixed(1)}</span>
+        </a>`;
+      }
+
+      function tileHead(tone, icon, title, toast) {
+        return `<div class="d-tile-head">
+          <span class="d-tile-icon ${tone}">${P.icon(icon)}</span>
+          <span class="d-tile-title">${title}</span>
+          <a class="d-tile-link" href="#" data-toast="${toast}">查看全部${P.icon('arrow-up-right')}</a>
+        </div>`;
+      }
+
+      tilesEl.innerHTML = [
+        `<article class="d-tile post" role="link" tabindex="0" data-toast="进入发帖墙单页（保留现有）">
+          ${tileHead('t-post', 'messages', '发帖墙', '进入发帖墙单页（保留现有）')}
+          <div class="d-tile-metric"><b>${todayPosts}</b><span>条今日新帖</span></div>
+          <div class="d-tile-mobile-latest">最新：${posts[0].title} · ${posts[0].time}</div>
+          ${previewRows(posts.slice(0, 2).map(postPreview))}
+        </article>`,
+        `<article class="d-tile market" role="link" tabindex="0" data-toast="进入交易市场单页（保留现有）">
+          ${tileHead('t-product', 'store', '交易市场', '进入交易市场单页（保留现有）')}
+          <div class="d-tile-metric"><b>${products.length}</b><span>条交易信息</span></div>
+          <div class="d-tile-mobile-latest">最新：${products[0].title} ${P.formatPrice(products[0])}</div>
+          ${previewRows(products.slice(0, 2).map(productPreview))}
+        </article>`,
+        `<article class="d-tile lost" role="link" tabindex="0" data-toast="进入失物招领单页（保留现有）">
+          ${tileHead('t-lost', 'package', '失物招领', '进入失物招领单页（保留现有）')}
+          <div class="d-tile-metric"><b>${losts.length}</b><span>条失物信息</span></div>
+          <div class="d-tile-mobile-latest">寻物 ${lostCount} · 招领 ${foundCount} · ${losts[0].item}</div>
+          ${previewRows(losts.slice(0, 2).map(lostPreview))}
+        </article>`,
+        `<article class="d-tile rating" role="link" tabindex="0" data-toast="进入评分榜单页（保留现有）">
+          ${tileHead('t-rating', 'star', '评分榜', '进入评分榜单页（保留现有）')}
+          <div class="d-tile-metric"><b>${topRating.score.toFixed(1)}</b><span>最高评分</span></div>
+          <div class="d-tile-mobile-latest">榜首：${topRating.name} · ${topRating.count} 人评分</div>
+          ${previewRows(ratings.slice(0, 3).map(ratingPreview))}
+        </article>`,
+      ].join('');
+
+      function row(item) {
+        let thumb = '';
+        let eyebrow = '';
+        let side = '';
+
+        if (item.type === 'post') {
+          if (item.images && item.images.length) {
+            thumb = `<span class="d-row-thumb"><img src="assets/img/${item.images[0]}" alt="" loading="lazy"></span>`;
+          } else {
+            thumb = `<span class="d-row-thumb t-post">${P.icon('messages')}</span>`;
+          }
+          eyebrow = `发帖墙 · ${item.author} · ${item.time}`;
+          side = `<span class="d-row-side">${P.icon('heart')}<span>${item.likes}</span></span>`;
+        } else if (item.type === 'product') {
+          thumb = `<span class="d-row-thumb"><img src="assets/img/${item.image}" alt="" loading="lazy"></span>`;
+          eyebrow = `交易市场 · ${item.kind === 'sell' ? '出售' : '求购'} · ${item.author} · ${item.time}`;
+          side = `<span class="d-row-side price">${P.formatPrice(item)}${item.negotiable ? '<small>可议</small>' : ''}</span>`;
+        } else if (item.type === 'lost') {
+          thumb = `<span class="d-row-thumb"><img src="assets/img/${item.image}" alt="" loading="lazy"></span>`;
+          eyebrow = `失物招领 · ${item.kind === 'lost' ? '寻物' : '招领'} · ${item.location}`;
+          side = `<span class="d-row-side">${P.icon('clock')}<span>${item.time}</span></span>`;
+        } else {
+          thumb = `<span class="d-row-thumb t-rating">${P.icon('star')}</span>`;
+          eyebrow = `评分榜 · ${item.category} · ${item.count} 人评分`;
+          side = `<span class="d-row-side score">${item.score.toFixed(1)}<small>/10</small></span>`;
+        }
+
+        return `<a class="d-row" href="#" data-toast="${P.itemToast(item)}">
+          ${thumb}
+          <span class="d-row-body">
+            <span class="d-row-eyebrow">${eyebrow}</span>
+            <span class="d-row-title">${P.itemTitle(item)}</span>
+          </span>
+          ${side}
+        </a>`;
+      }
+
+      function renderChips() {
+        chipsEl.innerHTML = filters
+          .map(
+            ([key, label]) => `<button
+              class="chip${active === key ? ' active' : ''}"
+              type="button"
+              role="tab"
+              aria-selected="${active === key}"
+              data-filter="${key}"
+            >${label}<span class="chip-count">${P.DATA.count(key)}</span></button>`,
+          )
+          .join('');
+      }
+
+      function render() {
+        renderChips();
+        const all = P.DATA.byType(active);
+        const shown = all.slice(0, visible);
+        listEl.innerHTML = shown.map(row).join('');
+        subEl.textContent = `共 ${all.length} 条`;
+        const remaining = all.length - shown.length;
+        moreBtn.hidden = remaining <= 0;
+        moreBtn.textContent = remaining > 0 ? `加载更多（剩余 ${remaining} 条）` : '加载更多';
+      }
+
+      chipsEl.addEventListener('click', (event) => {
+        const btn = event.target.closest('[data-filter]');
+        if (!btn) return;
+        const next = btn.getAttribute('data-filter');
+        if (next === active) return;
+        active = next;
+        visible = 10;
+        render();
+      });
+
+      moreBtn.addEventListener('click', () => {
+        visible += 8;
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

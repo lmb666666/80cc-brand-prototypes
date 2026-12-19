@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="摊开的笔记和笔">
+  <rect width="800" height="600" fill="#EEE6D7"/>
+  <rect y="458" width="800" height="142" fill="#D2AC82"/>
+  <g>
+    <path d="M138 158h236c18 0 26 10 26 28v274c0 16-10 26-26 26H138Z" fill="#FBF5E8"/>
+    <path d="M662 158H426c-18 0-26 10-26 28v274c0 16 10 26 26 26h236Z" fill="#F5EDDC"/>
+    <path d="M400 176v320" stroke="#D8C7AE" stroke-width="10"/>
+    <g stroke="#B8A98F" stroke-width="8" stroke-linecap="round">
+      <path d="M180 232h164M180 276h164M180 320h124M180 364h146"/>
+      <path d="M458 232h164M458 276h136M458 320h154M458 364h108"/>
+    </g>
+    <g fill="none" stroke="#C96B3B" stroke-width="7" stroke-linecap="round">
+      <path d="M518 400c28-14 64-8 88 12"/>
+      <path d="M486 422c34-20 84-18 120 4"/>
+    </g>
+    <rect x="180" y="392" width="108" height="44" rx="8" fill="#D8E6DD"/>
+    <path d="M200 414h68" stroke="#1F5A45" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <g>
+    <path d="M560 96 676 250" stroke="#1F5A45" stroke-width="22" stroke-linecap="round"/>
+    <path d="M676 250 706 292l-46-8Z" fill="#C96B3B"/>
+    <path d="M557 99 548 66l30 24Z" fill="#F8F2E6"/>
+  </g>
+  <circle cx="112" cy="120" r="26" fill="#E7B08A"/>
+</svg>

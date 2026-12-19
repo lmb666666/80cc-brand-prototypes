@@ -1,0 +1,162 @@
+/* 80CC · 头部设计 10 套总览 */
+
+.g-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding: 8px 0 36px;
+}
+
+@media (min-width: 1000px) {
+  .g-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.g-card {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--card);
+}
+
+.g-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.g-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.g-no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 6px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.g-ref {
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--muted);
+}
+
+.g-card h2 {
+  margin-top: 8px;
+  font-size: 19px;
+  line-height: 25px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--fg);
+}
+
+.g-card p {
+  margin-top: 5px;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.g-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 9px;
+}
+
+.g-tags span {
+  display: inline-flex;
+  align-items: center;
+  height: 21px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--secondary);
+  color: var(--fg-2);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.g-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  height: 32px;
+  margin-top: auto;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--brand-fg);
+  font-size: 11.5px;
+  font-weight: 600;
+  transition: background var(--fast) var(--ease);
+}
+
+.g-open:hover {
+  background: var(--brand-hover);
+}
+
+.g-open .icon {
+  width: 12px;
+  height: 12px;
+}
+
+.g-preview {
+  display: none;
+  margin: 0;
+  flex: none;
+}
+
+@media (min-width: 860px) {
+  .g-preview {
+    display: block;
+  }
+}
+
+.g-frame {
+  width: 176px;
+  height: 342px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 22px;
+  background: var(--card);
+}
+
+.g-frame iframe {
+  display: block;
+  width: 390px;
+  height: 760px;
+  border: 0;
+  transform: scale(0.45);
+  transform-origin: top left;
+}
+
+.g-note {
+  margin-top: 4px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--brand-soft);
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--fg-2);
+}
+
+.g-note strong {
+  color: var(--fg);
+}

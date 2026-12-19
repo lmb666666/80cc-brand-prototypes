@@ -1,0 +1,561 @@
+/* ============================================================
+   80CC · 内容打开页方案选择器
+   ============================================================ */
+
+.pk-page {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 0 24px 72px;
+}
+
+.pk-top {
+  margin: 0 -24px;
+  padding: 11px 24px;
+}
+
+.pk-top .dv-nav-pick.is-current {
+  background: var(--brand);
+  color: var(--brand-fg);
+}
+
+.pk-intro {
+  max-width: 960px;
+  padding: 22px 0 16px;
+}
+
+.pk-intro h1 {
+  margin-top: 7px;
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.18;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.pk-intro > p {
+  max-width: 780px;
+  margin-top: 8px;
+  color: var(--fg-2);
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+
+.pk-intro-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 13px;
+}
+
+.pk-intro-chips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 27px;
+  padding: 3px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.pk-intro-chips b {
+  color: var(--fg);
+  font-weight: 700;
+}
+
+.pk-layout {
+  display: grid;
+  grid-template-columns: 228px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+/* ---------- 左侧槽位 ---------- */
+
+.pk-slots-card {
+  position: sticky;
+  top: 66px;
+  padding: 11px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--card);
+}
+
+.pk-slots-title {
+  padding: 2px 6px 7px;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.pk-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pk-slot-group {
+  padding: 7px 6px 3px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.pk-slot-group:first-child {
+  padding-top: 1px;
+}
+
+.pk-slot {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 7px 7px;
+  border-radius: 11px;
+  text-align: left;
+  transition: background var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+
+.pk-slot:hover {
+  background: var(--secondary);
+}
+
+.pk-slot.is-active {
+  background: var(--brand-soft);
+}
+
+.pk-slot-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.pk-slot-name {
+  color: var(--fg);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.pk-slot.is-active .pk-slot-name {
+  color: var(--brand);
+}
+
+.pk-slot-picked {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pk-slot-tag {
+  flex: none;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: var(--secondary);
+  color: var(--muted);
+  font-size: 9.5px;
+  line-height: 18px;
+  font-weight: 600;
+}
+
+.pk-slot.is-active .pk-slot-tag {
+  background: var(--card);
+  color: var(--brand);
+}
+
+.pk-reset {
+  width: 100%;
+  height: 31px;
+  margin-top: 9px;
+  border-radius: 10px;
+  background: var(--secondary);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  transition: color var(--fast) var(--ease), background var(--fast) var(--ease);
+}
+
+.pk-reset:hover {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+/* ---------- 右侧选项 ---------- */
+
+.pk-main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.pk-options-card,
+.pk-preview-card,
+.pk-export-card {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--card);
+}
+
+.pk-options-card {
+  padding: 14px;
+}
+
+.pk-options-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 11px;
+}
+
+.pk-options-head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.pk-options-head p {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.pk-platform-tag {
+  flex: none;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 22px;
+  white-space: nowrap;
+}
+
+.pk-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pk-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--bg);
+  text-align: left;
+  transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease), box-shadow var(--fast) var(--ease);
+}
+
+.pk-option:hover {
+  border-color: var(--brand);
+}
+
+.pk-option.is-active {
+  border-color: var(--brand);
+  background: color-mix(in srgb, var(--brand-soft) 46%, var(--card));
+  box-shadow: 0 0 0 1px var(--brand);
+}
+
+.pk-option-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.pk-option-code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 21px;
+  height: 21px;
+  border-radius: 6px;
+  background: var(--secondary);
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 800;
+}
+
+.pk-option.is-active .pk-option-code {
+  background: var(--brand);
+  color: var(--brand-fg);
+}
+
+.pk-option-name {
+  flex: 1;
+  color: var(--fg);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.pk-option-picked {
+  flex: none;
+  color: var(--brand);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.pk-option-ref {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.pk-option-desc {
+  color: var(--fg-2);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.pk-option-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.pk-option-points span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pk-option-points span::before {
+  content: '';
+  width: 3px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--brand);
+  opacity: 0.6;
+}
+
+/* ---------- 预览 ---------- */
+
+.pk-preview-card {
+  padding: 14px;
+}
+
+.pk-preview-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.pk-preview-head h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.pk-preview-head span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.pk-stage-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 12px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--secondary) 44%, var(--bg));
+  overflow-x: auto;
+}
+
+.pk-frame {
+  flex: none;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--bg);
+  overflow: hidden;
+  transition: width 180ms var(--ease);
+}
+
+.pk-frame[data-platform="desktop"] {
+  width: 1180px;
+  max-width: none;
+}
+
+.pk-frame[data-platform="mobile"] {
+  width: 390px;
+  border: 6px solid color-mix(in srgb, var(--fg) 14%, var(--border));
+  border-radius: 28px;
+}
+
+/* ---------- 选型输出 ---------- */
+
+.pk-export-card {
+  margin-top: 14px;
+  padding: 15px 16px;
+}
+
+.pk-export-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.pk-export-head h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.pk-export-head p {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.pk-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  height: 33px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--brand-fg);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pk-copy-btn:hover {
+  background: var(--brand-hover);
+}
+
+.pk-export-card textarea {
+  display: block;
+  width: 100%;
+  min-height: 176px;
+  padding: 11px 12px;
+  resize: vertical;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--fg-2);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 1.7;
+  outline: none;
+}
+
+.pk-foot {
+  margin-top: 18px;
+}
+
+@media (max-width: 980px) {
+  .pk-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .pk-slots-card {
+    position: static;
+  }
+
+  .pk-slots {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px;
+  }
+
+  .pk-slot-group {
+    grid-column: 1 / -1;
+  }
+
+  .pk-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .pk-page {
+    padding: 0 14px 56px;
+  }
+
+  .pk-top {
+    margin: 0 -14px;
+    padding: 10px 14px;
+  }
+
+  .pk-slots {
+    grid-template-columns: 1fr;
+  }
+
+  .pk-stage-wrap {
+    padding: 8px;
+  }
+}
+
+.pk-option-group {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 2px 2px 0;
+}
+
+.pk-option-group span {
+  color: var(--brand);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.pk-option-group em {
+  color: var(--muted);
+  font-size: 10.5px;
+  font-style: normal;
+}
+
+.pk-option-group.is-old {
+  margin-top: 4px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--border);
+}
+
+.pk-option-group.is-old span {
+  color: var(--muted);
+}
+
+.pk-option.is-old {
+  background: color-mix(in srgb, var(--secondary) 24%, var(--bg));
+}
+
+.pk-option-old {
+  flex: none;
+  height: 17px;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: var(--secondary);
+  color: var(--muted);
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 17px;
+}

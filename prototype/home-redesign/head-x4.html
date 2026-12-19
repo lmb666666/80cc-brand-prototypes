@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>头部方案 X4 · 折角便签 · 80CC 首页重构</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/schemes.css">
+  <link rel="stylesheet" href="assets/heads2.css">
+</head>
+<body data-scheme="a">
+  <header id="proto-d-header" class="d-header"></header>
+  <header id="proto-m-header" class="m-header"></header>
+
+  <div class="shell">
+    <aside id="proto-d-sidebar" class="d-sidebar"></aside>
+
+    <main class="page">
+      <div class="page-inner">
+        <div class="a-layout">
+          <section class="a-main" aria-label="全站混合时间流">
+            <section class="x4-sheet" aria-label="校园广场概览">
+              <div class="x4-top">
+                <div class="x4-main">
+                  <div class="x4-eyebrow">
+                    <span class="x4-date">
+                      <span data-icon="calendar" data-icon-class="icon"></span>
+                      <span>12 月 19 日 · 周六</span>
+                    </span>
+                    <span class="x4-dot" aria-hidden="true"></span>
+                    <span class="x4-today">今日动态</span>
+                  </div>
+                  <h1 class="x4-title">校园广场</h1>
+                  <p class="x4-sub">帖子、闲置、失物与评分，按最新动态混排</p>
+                </div>
+                <div class="x4-stamp" aria-hidden="true">
+                  <b>12.19</b>
+                  <span>今日校园</span>
+                </div>
+              </div>
+              <a class="x4-notice" href="#" data-toast="查看公告（原型未展开）">
+                <span class="x4-notice-tag">公告</span>
+                <span class="x4-notice-title">期末周图书馆开放时间调整</span>
+                <span class="x4-notice-text">本周末起主馆延长至 23:00，东区自习室照常 24 小时开放。</span>
+                <span class="x4-notice-arrow" data-icon="chevron-right" data-icon-class="icon"></span>
+              </a>
+            </section>
+
+            <div class="filterbar a-filterbar">
+              <div class="chips" id="a-chips" role="tablist" aria-label="内容类型"></div>
+              <a class="chip-link" id="a-single-link" href="#" data-toast="打开模块目录（保留现有单页）">
+                <span class="single-label">模块单页</span>
+                <span data-icon="arrow-up-right" data-icon-class="icon"></span>
+              </a>
+            </div>
+
+            <div class="a-feed" id="a-feed"></div>
+            <div class="feed-foot" id="a-foot">
+              <button class="more-btn" type="button" id="a-more" hidden>加载更多</button>
+            </div>
+          </section>
+
+          <aside class="a-rail" id="a-rail" aria-label="模块速览"></aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <nav id="proto-m-nav" class="m-nav"></nav>
+
+  <script src="assets/proto.js"></script>
+  <script src="assets/scheme-a.js"></script>
+</body>
+</html>

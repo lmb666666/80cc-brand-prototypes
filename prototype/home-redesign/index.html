@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>80CC · 首页重构提案评审</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/index.css">
+</head>
+<body class="scheme-index">
+  <div class="idx">
+    <header class="idx-top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M14.4 0H33.6A14.4 14.4 0 0 1 48 14.4V44.16A3.84 3.84 0 0 1 44.16 48H14.4A14.4 14.4 0 0 1 0 33.6V14.4A14.4 14.4 0 0 1 14.4 0Z" fill="var(--logo-bg)"/>
+          <path d="M35.52 48L48 35.52V48Z" fill="var(--logo-fold)"/>
+          <text x="24" y="31" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif" font-size="22.1" font-weight="900" letter-spacing="-1.4" fill="var(--logo-fg)">80</text>
+        </svg>
+      </span>
+      <span class="brand-wordmark">80CC</span>
+      <span class="idx-top-note">首页重构提案 · 2026-12-19</span>
+    </header>
+
+    <nav class="idx-jump" aria-label="页面导航">
+      <span class="idx-jump-label">方案</span>
+      <a href="#scheme-a">A 全站混合流</a>
+      <a href="#scheme-b">B 分区看板</a>
+      <a href="#scheme-c">C 发现瀑布流</a>
+      <a href="#scheme-d">D 实时磁贴</a>
+      <span class="idx-jump-spacer"></span>
+      <a href="feed.html">混合流深化 E–H →</a>
+      <a href="#compare">横向对比</a>
+      <a href="#notes">落地说明</a>
+    </nav>
+
+    <section class="idx-hero">
+      <p class="idx-eyebrow">HOMEPAGE REDESIGN · 双端首页重构</p>
+      <h1>首页不再只是发帖墙，<br>一眼看到全校动态。</h1>
+      <p class="idx-lede">
+        现在首页只展示帖子；移动端想看市场、失物或评分，要先点「模块」再点对应按钮。以下四套方案都把
+        <strong>帖子、交易市场、失物招领、评分榜</strong>
+        放到首页综合展示，同时<strong>保留四个模块的单页</strong>；移动端从首页到单页压缩为一步。视觉继续沿用青苔 MOSS，不新增组件库、不改模块单页。
+      </p>
+      <div class="idx-principles">
+        <div class="idx-principle">
+          <span class="idx-principle-icon"><span data-icon="grid" data-icon-class="icon"></span></span>
+          <h3>全站综合</h3>
+          <p>首页同时覆盖帖子、商品、失物和评分，不用先选模块。</p>
+        </div>
+        <div class="idx-principle">
+          <span class="idx-principle-icon"><span data-icon="external" data-icon-class="icon"></span></span>
+          <h3>单页保留</h3>
+          <p>发帖墙 / 交易市场 / 评分榜 / 失物招领单页原样保留，从首页直达。</p>
+        </div>
+        <div class="idx-principle">
+          <span class="idx-principle-icon"><span data-icon="arrow-up-right" data-icon-class="icon"></span></span>
+          <h3>移动少一步</h3>
+          <p>首页卡片、磁贴或筛选旁直接进入对应单页，不再经过「模块」。</p>
+        </div>
+        <div class="idx-principle">
+          <span class="idx-principle-icon"><span data-icon="star" data-icon-class="icon"></span></span>
+          <h3>品牌不变</h3>
+          <p>青苔视觉、18px 卡片、11px 控件、深色模式与 Lucide 图标全部沿用。</p>
+        </div>
+      </div>
+
+      <div class="idx-callout">
+        <strong>主方向已确定为「混合流」</strong>
+        <span>参考百度贴吧，另做了 E–H 四套高密度混合流深化方案。</span>
+        <a href="feed.html">查看混合流深化提案<span data-icon="arrow-right" data-icon-class="icon"></span></a>
+      </div>
+    </section>
+
+    <main>
+      <section class="idx-scheme" id="scheme-a">
+        <div class="idx-scheme-head">
+          <span class="idx-letter a" aria-hidden="true">A</span>
+          <div class="idx-scheme-title">
+            <h2>全站混合流</h2>
+            <p>像刷校园动态一样，一眼看完所有类型的最新内容</p>
+          </div>
+          <a class="idx-open" href="scheme-a.html" target="_blank" rel="noopener">
+            打开完整原型<span data-icon="arrow-up-right" data-icon-class="icon"></span>
+          </a>
+        </div>
+        <div class="idx-scheme-body">
+          <div class="idx-copy">
+            <div class="idx-point">
+              <h3>首页结构</h3>
+              <p>顶部为编辑式 masthead：日期 + 标题 + 四模块速览条（直达单页）+ 公告条；下方为吸顶类型筛选与单列混合时间流。卡片顶部用<strong>头像 + 作者昵称 + 时间</strong>展示作者，右侧用模块徽标标明来源（评分卡展示锐评作者）；桌面右侧固定「评分榜 Top 5 / 最新失物 / 新上商品」速览栏。</p>
+            </div>
+            <div class="idx-point">
+              <h3>移动端</h3>
+              <p>筛选变成吸顶胶囊；每张卡片带内容类型标识；筛选条右侧直接把当前类型的<strong>单页入口</strong>放在手边（如筛选「失物」时显示「失物招领」）。</p>
+            </div>
+            <div class="idx-point">
+              <h3>优点与取舍</h3>
+              <p><strong>优点：</strong>新鲜感最强，最像全站动态；所有类型无需切页；卡片高度统一、扫读节奏快。</p>
+              <p><strong>取舍：</strong>内容混排，需要靠类型图标与标题快速识别；跨类型时间混排需要统一 feed 接口或客户端合并首屏；内容少时会显得稀。</p>
+            </div>
+            <div class="idx-tags">
+              <span class="idx-tag">适合内容更新频繁</span>
+              <span class="idx-tag">强调新鲜度</span>
+              <span class="idx-tag">需聚合 feed</span>
+              <a class="idx-tag link" href="designs.html">10 套头部设计 D1–D10 →</a>
+            </div>
+          </div>
+          <div class="idx-previews">
+            <figure class="idx-shot">
+              <div class="idx-frame mobile">
+                <iframe src="scheme-a.html" title="方案 A 移动端预览" loading="lazy" scrolling="no"></iframe>
+              </div>
+              <figcaption><span class="dot"></span>移动端 · 390px</figcaption>
+            </figure>
+            <figure class="idx-shot">
+              <div class="idx-frame desktop">
+                <iframe src="scheme-a.html" title="方案 A 桌面端预览" loading="lazy" scrolling="no"></iframe>
+              </div>
+              <figcaption><span class="dot"></span>桌面端 · 1440px 布局（1280 视口缩放）</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="idx-scheme" id="scheme-b">
+        <div class="idx-scheme-head">
+          <span class="idx-letter b" aria-hidden="true">B</span>
+          <div class="idx-scheme-title">
+            <h2>今日校园分区看板</h2>
+            <p>四格速览 + 四个模块分区，结构清晰，一步进单页</p>
+          </div>
+          <a class="idx-open" href="scheme-b.html" target="_blank" rel="noopener">
+            打开完整原型<span data-icon="arrow-up-right" data-icon-class="icon"></span>
+          </a>
+        </div>
+        <div class="idx-scheme-body">
+          <div class="idx-copy">
+            <div class="idx-point">
+              <h3>首页结构</h3>
+              <p>顶部 4 个模块速览磁贴（今日新帖 / 交易信息 / 失物信息 / 最高评分），点磁贴即进对应单页；下方按模块分区：发帖墙最新帖子 + 交易市场商品网格，右栏评分榜 Top 5 + 失物招领最新，每个面板右上角都有「进入 xx」。</p>
+            </div>
+            <div class="idx-point">
+              <h3>移动端</h3>
+              <p>2×2 速览磁贴 + 单列分区面板；点磁贴或面板标题<strong>一步进入对应单页</strong>，比现在的「首页 → 模块 → 按钮」少两步。模块单页完全不变。</p>
+            </div>
+            <div class="idx-point">
+              <h3>优点与取舍</h3>
+              <p><strong>优点：</strong>每个模块都有清晰位置；内容少时也不空；直接复用现有四个模块的首屏接口，落地最快；单页心智保留最好。</p>
+              <p><strong>取舍：</strong>首页纵向较长，需要确定模块顺序与每块条数；时间混排感较弱，想先看“最新全站”需要往下找。</p>
+            </div>
+            <div class="idx-tags">
+              <span class="idx-tag">推荐稳妥落地</span>
+              <span class="idx-tag">复用现有接口</span>
+              <span class="idx-tag">模块清晰</span>
+            </div>
+          </div>
+          <div class="idx-previews">
+            <figure class="idx-shot">
+              <div class="idx-frame mobile">
+                <iframe src="scheme-b.html" title="方案 B 移动端预览" loading="lazy" scrolling="no"></iframe>
+              </div>
+              <figcaption><span class="dot"></span>移动端 · 390px</figcaption>
+            </figure>
+            <figure class="idx-shot">
+              <div class="idx-frame desktop">
+                <iframe src="scheme-b.html" title="方案 B 桌面端预览" loading="lazy" scrolling="no"></iframe>
+              </div>
+              <figcaption><span class="dot"></span>桌面端 · 1440px 布局（1280 视口缩放）</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="idx-scheme" id="scheme-c">
+        <div class="idx-scheme-head">
+          <span class="idx-letter c" aria-hidden="true">C</span>
+          <div class="idx-scheme-title">
+            <h2>发现瀑布流</h2>
+            <p>双列视觉卡片，像逛校园生活社区一样发现内容</p>
+          </div>
+          <a class="idx-open" href="scheme-c.html" target="_blank" rel="noopener">
+            打开完整原型<span data-icon="arrow-up-right" data-icon-class="icon"></span>
+          </a>
+        </div>
+        <div class="idx-scheme-body">
+          <div class="idx-copy">
+            <div class="idx-point">
+              <h3>首页结构</h3>
+              <p>移动端双列、平板 / 桌面三列瀑布流，图片封面为主；帖子、商品、失物用封面卡，无图帖子用文字卡，评分对象用大号分数卡（分数、人数、评分条、锐评）。顶部类型筛选 + 单页入口。</p>
+            </div>
+            <div class="idx-point">
+              <h3>移动端</h3>
+              <p>首屏即可看到 6–8 张卡片，混排效果最直观；筛选胶囊吸顶；每张卡片直接进详情，筛选条右侧直达对应单页。</p>
+            </div>
+            <div class="idx-point">
+              <h3>优点与取舍</h3>
+              <p><strong>优点：</strong>视觉吸引力最强，浏览轻松；商品与失物封面直接展示，适合图片内容；移动端最像成熟内容社区。</p>
+              <p><strong>取舍：</strong>信息密度低于 A / B / D，需要更多滑动；要统一图片比例与无图占位规范；评分卡需单独设计；跨类型混排同样需要 feed 聚合或首屏合并。</p>
+            </div>
+            <div class="idx-tags">
+              <span class="idx-tag">视觉优先</span>
+              <span class="idx-tag">适合图片丰富</span>
+              <span class="idx-tag">需封面规范</span>
+            </div>
+          </div>
+          <div class="idx-previews">
+            <figure class="idx-shot">
+              <div class="idx-frame mobile">
+                <iframe src="scheme-c.html" title="方案 C 移动端预览" loading="lazy" scrolling="no"></iframe>
+              </div>
+              <figcaption><span class="dot"></span>移动端 · 390px</figcaption>
+            </figure>
+            <figure class="idx-shot">
+              <div class="idx-frame desktop">
+                <iframe src="scheme-c.html" title="方案 C 桌面端预览" loading="lazy" scrolling="no"></iframe>
+              </div>
+              <figcaption><span class="dot"></span>桌面端 · 1440px 布局（1280 视口缩放）</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="idx-scheme" id="scheme-d">
+        <div class="idx-scheme-head">
+          <span class="idx-letter d" aria-hidden="true">D</span>
+          <div class="idx-scheme-title">
+            <h2>实时磁贴门户</h2>
+            <p>四块磁贴掌握各模块概况，一条紧凑列表看全站最新</p>
+          </div>
+          <a class="idx-open" href="scheme-d.html" target="_blank" rel="noopener">
+            打开完整原型<span data-icon="arrow-up-right" data-icon-class="icon"></span>
+          </a>
+        </div>
+        <div class="idx-scheme-body">
+          <div class="idx-copy">
+            <div class="idx-point">
+              <h3>首页结构</h3>
+              <p>桌面 7 / 5 不对称磁贴展示四个模块的最新内容与数量，下面 2 列「全站最新」紧凑行；移动端 2×2 磁贴 + 单列紧凑行 + 类型筛选。</p>
+            </div>
+            <div class="idx-point">
+              <h3>移动端</h3>
+              <p>首屏 2×2 磁贴直接看到四个模块的最新概况；点磁贴或「查看全部」<strong>一步进单页</strong>；下方紧凑行一屏能扫 4–5 条，比大卡片更省滑动。</p>
+            </div>
+            <div class="idx-point">
+              <h3>优点与取舍</h3>
+              <p><strong>优点：</strong>首屏信息量最大；模块直达 + 全站最新兼得；紧凑列表视觉噪音低；复用现有模块首屏接口，无需跨模块聚合接口。</p>
+              <p><strong>取舍：</strong>首页结构最「满」，要控制磁贴高度；摘要 / 统计字段需要从现有数据拼装；视觉冲击不如 C 图片化。</p>
+            </div>
+            <div class="idx-tags">
+              <span class="idx-tag">首屏信息最全</span>
+              <span class="idx-tag">一步进单页</span>
+              <span class="idx-tag">复用现有接口</span>
+            </div>
+          </div>
+          <div class="idx-previews">
+            <figure class="idx-shot">
+              <div class="idx-frame mobile">
+                <iframe src="scheme-d.html" title="方案 D 移动端预览" loading="lazy" scrolling="no"></iframe>
+              </div>
+              <figcaption><span class="dot"></span>移动端 · 390px</figcaption>
+            </figure>
+            <figure class="idx-shot">
+              <div class="idx-frame desktop">
+                <iframe src="scheme-d.html" title="方案 D 桌面端预览" loading="lazy" scrolling="no"></iframe>
+              </div>
+              <figcaption><span class="dot"></span>桌面端 · 1440px 布局（1280 视口缩放）</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="idx-section" id="compare">
+        <div class="idx-section-head">
+          <h2>四套方案横向对比</h2>
+          <p>结构、移动端路径、内容量适配与实现成本的差异。</p>
+        </div>
+        <div class="idx-table-wrap">
+          <table class="idx-table">
+            <thead>
+              <tr>
+                <th>维度</th>
+                <th>A 全站混合流</th>
+                <th>B 分区看板</th>
+                <th>C 发现瀑布流</th>
+                <th>D 实时磁贴门户</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>首屏信息量</td>
+                <td>高（最新内容流）</td>
+                <td class="best">高（四格 + 分区）</td>
+                <td>中（视觉卡片）</td>
+                <td class="best">最高（四格 + 紧凑最新）</td>
+              </tr>
+              <tr>
+                <td>浏览节奏</td>
+                <td>按时间刷</td>
+                <td>按模块逛</td>
+                <td>视觉漫游</td>
+                <td>先概览再扫最新</td>
+              </tr>
+              <tr>
+                <td>移动端到模块单页</td>
+                <td>筛选条右侧直达当前类型单页</td>
+                <td class="best">点磁贴 / 面板标题一步直达</td>
+                <td>筛选条右侧直达（或模块目录）</td>
+                <td class="best">点磁贴 / 查看全部一步直达</td>
+              </tr>
+              <tr>
+                <td>保留模块单页</td>
+                <td>保留，卡片 / 筛选旁进入</td>
+                <td>保留，磁贴 / 面板进入</td>
+                <td>保留，卡片 / 筛选旁进入</td>
+                <td>保留，磁贴 / 查看全部进入</td>
+              </tr>
+              <tr>
+                <td>内容量少时</td>
+                <td>流会显稀</td>
+                <td class="best">分区不空，观感稳定</td>
+                <td>偏空</td>
+                <td class="best">磁贴摘要不空</td>
+              </tr>
+              <tr>
+                <td>后端改动</td>
+                <td>需统一 feed 接口或首屏合并</td>
+                <td class="best">直接并行复用现有模块接口</td>
+                <td>需统一 feed 接口或首屏合并</td>
+                <td class="best">直接并行复用现有模块接口</td>
+              </tr>
+              <tr>
+                <td>视觉气质</td>
+                <td>动态、社区感</td>
+                <td>秩序、门户感</td>
+                <td>生活方式、发现感</td>
+                <td>效率、工作台感</td>
+              </tr>
+              <tr>
+                <td>最适合的阶段</td>
+                <td>内容量起来、强调新鲜度时</td>
+                <td class="best">当前最稳的默认首页</td>
+                <td>图片内容占比高时</td>
+                <td class="best">想一屏掌控全站时</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="idx-section" id="notes">
+        <div class="idx-section-head">
+          <h2>建议、待确认与落地说明</h2>
+          <p>先选方向，再决定命名、路由与首屏条数。</p>
+        </div>
+
+        <div class="idx-recommend">
+          <div class="idx-card recommend">
+            <p class="idx-card-eyebrow">我的建议</p>
+            <h2>先选 B 或 D，再用 A / C 做后续演进</h2>
+            <p>
+              单校产品早期内容量不会很大，最怕首页显得空、模块被藏起来。B 用四格速览 + 分区保证每个模块都有位置，且直接复用现有接口；D 在此基础上用紧凑的「全站最新」补足新鲜感，首屏效率最高。
+            </p>
+            <ul>
+              <li><strong>想最稳落地、模块清晰：</strong>选 B。</li>
+              <li><strong>想首屏看到最多信息、保留全站最新：</strong>选 D。</li>
+              <li><strong>内容量起来、想强化“学校正在发生什么”：</strong>切到 A；或把 B 的「最新帖子」换成混合流。</li>
+              <li><strong>图片内容占比高、品牌更偏生活方式：</strong>选 C。</li>
+              <li><strong>可选混合：</strong>B 的 2×2 磁贴 + D 的紧凑全站最新列表。</li>
+            </ul>
+          </div>
+          <div class="idx-card">
+            <p class="idx-card-eyebrow">需要你拍板</p>
+            <h2>四个小决定</h2>
+            <ul>
+              <li><strong>页面名称：</strong>首页标题用「校园广场」还是「首页」；底部「模块」是否改叫「频道 / 分类」。</li>
+              <li><strong>路由：</strong>原型按“新首页占 `/`、发帖墙单页移到 `/wall`”设计，侧栏新增「首页」；也可新首页另开路径、保留发帖墙在 `/`。</li>
+              <li><strong>首屏内容：</strong>公告是否固定出现在首页顶部；B / D 每个模块显示多少条（原型：帖子 3、市场 4、失物 3、评分 5）。</li>
+              <li><strong>移动底栏：</strong>原型保留「首页 / 模块 / 发布 / 消息 / 我的」；首页已能直达单页，是否还保留「模块」Tab。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="idx-notes">
+          <div class="idx-note-card">
+            <h3><span data-icon="grid" data-icon-class="icon"></span>路由与导航</h3>
+            <ul>
+              <li>新首页成为全站入口；桌面侧栏加入「首页」，四个模块单页入口保持不变。</li>
+              <li>移动底栏保留「首页 / 模块 / 发布 / 消息 / 我的」；模块目录继续承担单页索引与校园服务。</li>
+              <li>首页中每张卡片进对应详情；每个区块 / 磁贴 / 筛选旁都直达对应模块单页。</li>
+              <li>模块单页、详情页、发布中心、我的页均不需要改版。</li>
+            </ul>
+          </div>
+          <div class="idx-note-card">
+            <h3><span data-icon="file" data-icon-class="icon"></span>接口与数据</h3>
+            <ul>
+              <li><strong>B / D：</strong>直接并行调用现有模块首屏接口（帖子流、商品列表、失物列表、评分榜单），后端零改动或仅加轻量汇总字段。</li>
+              <li><strong>A / C：</strong>跨模块时间混排需要统一 feed 接口；否则客户端只能合并各模块首屏，游标分页会不连续。</li>
+              <li>公告、置顶、审核状态等现有规则不变；原型中的卡片只是已发布内容的展示层。</li>
+            </ul>
+          </div>
+          <div class="idx-note-card">
+            <h3><span data-icon="star" data-icon-class="icon"></span>视觉与组件</h3>
+            <ul>
+              <li>沿用青苔 MOSS tokens、18px 卡片 / 11px 控件 / 6px 徽章、系统字体与 Lucide 图标。</li>
+              <li>模块色只用于小面积类型图标与徽标（青绿 / 柿橙 / 蓝 / 琥珀），评审时可收敛为中性色。</li>
+              <li>不引入新 UI 库、渐变、玻璃拟态；深浅色均按现有 tokens 适配。</li>
+            </ul>
+          </div>
+          <div class="idx-note-card">
+            <h3><span data-icon="info" data-icon-class="icon"></span>原型怎么试</h3>
+            <ul>
+              <li>内嵌预览可点击切换类型筛选、加载更多、卡片与磁贴；完整交互请打开各方案页面。</li>
+              <li>打开完整原型后，右上角可切换深浅色；建议在 375 / 768 / 1024 / 1440 宽度检查。</li>
+              <li>静态原型、模拟数据、不接后端；所有操作不会落库，刷新恢复。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="idx-foot">
+      <span>80CC · 首页重构评审原型 · 2026-12-19</span>
+      <span>仅评审用，不参与构建；确定方向后再按 docs/ 契约落地</span>
+    </footer>
+  </div>
+
+  <script src="assets/proto.js"></script>
+</body>
+</html>

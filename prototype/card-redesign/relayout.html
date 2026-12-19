@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>80CC · 商品与失物卡片 · 三套重做方向</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../home-redesign/assets/base.css">
+  <link rel="stylesheet" href="assets/cards.css">
+  <link rel="stylesheet" href="assets/review.css">
+  <link rel="stylesheet" href="assets/selected.css">
+  <link rel="stylesheet" href="assets/relayout.css">
+</head>
+<body class="rp-body" data-page="relayout" data-preview-width="desktop">
+  <div class="rp-page">
+    <header class="rp-top">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M14.4 0H33.6A14.4 14.4 0 0 1 48 14.4V44.16A3.84 3.84 0 0 1 44.16 48H14.4A14.4 14.4 0 0 1 0 33.6V14.4A14.4 14.4 0 0 1 14.4 0Z" fill="var(--logo-bg)"/>
+        <path d="M35.52 48L48 35.52V48Z" fill="var(--logo-fold)"/>
+        <text x="24" y="31" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif" font-size="22.1" font-weight="900" letter-spacing="-1.4" fill="var(--logo-fg)">80</text>
+      </svg>
+      <span class="brand-wordmark">80CC</span>
+      <span class="rp-note">商品与失物卡片重做 · 2026-12-19</span>
+    </header>
+
+    <nav class="rp-jump" aria-label="场景、方案与预览控制">
+      <div class="sel-contexts" role="tablist" aria-label="预览场景">
+        <span class="rp-jump-label">场景</span>
+        <button class="sel-context" type="button" role="tab" data-scene-tab="product-page" aria-selected="true">交易市场专页</button>
+        <button class="sel-context" type="button" role="tab" data-scene-tab="product-home" aria-selected="false">首页 · 商品</button>
+        <button class="sel-context" type="button" role="tab" data-scene-tab="lost-page" aria-selected="false">失物招领专页</button>
+        <button class="sel-context" type="button" role="tab" data-scene-tab="lost-home" aria-selected="false">首页 · 失物</button>
+      </div>
+      <span class="rl-divider" aria-hidden="true"></span>
+      <div class="sel-contexts" role="tablist" aria-label="重做方案">
+        <span class="rp-jump-label">方案</span>
+        <button class="sel-context is-dir" type="button" role="tab" data-direction-tab="A" aria-selected="true">A 图文笔记</button>
+        <button class="sel-context is-dir" type="button" role="tab" data-direction-tab="B" aria-selected="false">B 封面精修</button>
+        <button class="sel-context is-dir" type="button" role="tab" data-direction-tab="C" aria-selected="false">C 紧凑清单</button>
+      </div>
+      <div class="rp-actions">
+        <div class="rp-seg" role="group" aria-label="预览宽度">
+          <button type="button" data-width-opt="desktop">桌面</button>
+          <button type="button" data-width-opt="mobile">手机 390</button>
+        </div>
+        <button class="rp-theme" type="button" data-theme-toggle aria-label="切换主题"></button>
+      </div>
+    </nav>
+
+    <section class="sel-hero">
+      <p class="rp-eyebrow">RELAYOUT · PRODUCT + LOST CARDS</p>
+      <h1>商品与失物卡片 · 三套重做方向</h1>
+      <p>
+        上一版把作者和类型挪到顶部后，商品与失物卡片的身体排布没有跟上，显得空、散、头重脚轻。
+        这次保留<strong>统一头部</strong>（左：作者头像 · 昵称 · 时间；右：出售/求购 或 寻物/招领），重新设计三套主体结构：
+        切「场景」看专页与首页实际排版，切「方案」对比三套结构。
+      </p>
+      <p class="rl-note" id="rl-desc"></p>
+      <p class="sel-hint">
+        <strong>共同调整：</strong>三套方案都不再在图片上压类型徽标；首页混合流里商品与失物只用内容类型徽标（出售/求购、寻物/招领），不再叠加模块徽标（发帖墙 / 评分榜保留），减少顶部挤压。
+      </p>
+    </section>
+
+    <main class="sel-stage">
+      <div class="sel-frame" id="rl-frame"></div>
+    </main>
+
+    <footer class="rp-foot">
+      <span>80CC · 商品与失物卡片重做方向</span>
+      <span>仅评审用，不参与构建；模拟数据</span>
+    </footer>
+  </div>
+
+  <script src="assets/relayout.js"></script>
+</body>
+</html>

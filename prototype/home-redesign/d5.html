@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>头部设计 D5 · Spotify 问候与快捷卡 · 80CC</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/schemes.css">
+  <link rel="stylesheet" href="assets/designs.css">
+</head>
+<body data-scheme="a">
+  <header id="proto-d-header" class="d-header"></header>
+  <header id="proto-m-header" class="m-header"></header>
+
+  <div class="shell">
+    <aside id="proto-d-sidebar" class="d-sidebar"></aside>
+
+    <main class="page">
+      <div class="page-inner">
+        <header class="d5-head" aria-label="校园广场">
+          <div class="d5-top">
+            <div>
+              <p class="d5-greeting">下午好，林小满</p>
+              <p class="d5-date">12 月 19 日 · 周六 · 今日校园</p>
+            </div>
+            <a class="d5-notice" href="#" data-toast="查看公告（原型未展开）">
+              <span class="d5-notice-tag">公告</span>
+              <span class="d5-notice-title">期末周图书馆开放时间调整</span>
+              <span class="d5-notice-arrow" data-icon="chevron-right" data-icon-class="icon"></span>
+            </a>
+          </div>
+          <nav class="d5-grid" id="d5-mods" aria-label="模块单页入口"></nav>
+        </header>
+
+        <div class="d-tabbar d-tabbar--pills">
+        <div class="d-tabs" id="a-chips" role="tablist" aria-label="内容类型"></div>
+        <a class="d-single" id="a-single-link" href="#" data-toast="打开模块目录（保留现有单页）">
+          <span class="single-label">模块单页</span>
+          <span data-icon="arrow-up-right" data-icon-class="icon"></span>
+        </a>
+      </div>
+
+        <div class="a-layout">
+          <section class="a-main" aria-label="全站混合时间流">
+            <div class="a-feed" id="a-feed"></div>
+            <div class="feed-foot" id="a-foot">
+              <button class="more-btn" type="button" id="a-more" hidden>加载更多</button>
+            </div>
+          </section>
+          <aside class="a-rail" id="a-rail" aria-label="模块速览"></aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <nav id="proto-m-nav" class="m-nav"></nav>
+
+  <script src="assets/proto.js"></script>
+  
+  <script src="assets/scheme-a.js"></script>
+  <script>
+    (function () {
+      const P = window.Proto;
+      const postsToday = P.DATA.items.filter((item) => item.type === 'post' && item.mins < 1440).length;
+      const topRating = P.DATA.ratingObjects()[0];
+      const modules = [
+        { type: 'post', meta: `今日 ${postsToday} 帖` },
+        { type: 'product', meta: `${P.DATA.count('product')} 件交易` },
+        { type: 'lost', meta: `${P.DATA.count('lost')} 条失物` },
+        { type: 'rating', meta: `最高 ${topRating.score.toFixed(1)}` },
+      ];
+      document.getElementById('d5-mods').innerHTML = modules
+        .map(({ type, meta }) => {
+          const m = P.TYPE[type];
+          return `<a class="d5-card" href="#" data-toast="${m.toast}">
+            <span class="d5-card-icon ${m.tone}">${P.icon(m.icon)}</span>
+            <span class="d5-card-text">
+              <span class="d5-card-name">${m.label}</span>
+              <span class="d5-card-count">${meta}</span>
+            </span>
+            ${P.icon('chevron-right', 'icon d5-card-arrow')}
+          </a>`;
+        })
+        .join('');
+    })();
+  </script>
+</body>
+</html>

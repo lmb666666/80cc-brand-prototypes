@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>头部设计 D6 · Notion 文档头 · 80CC</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/schemes.css">
+  <link rel="stylesheet" href="assets/designs.css">
+</head>
+<body data-scheme="a">
+  <header id="proto-d-header" class="d-header"></header>
+  <header id="proto-m-header" class="m-header"></header>
+
+  <div class="shell">
+    <aside id="proto-d-sidebar" class="d-sidebar"></aside>
+
+    <main class="page">
+      <div class="page-inner">
+        <header class="d6-doc" aria-label="校园广场">
+          <div class="d6-crumb">
+            <span>80CC</span>
+            <span class="slash" aria-hidden="true">/</span>
+            <span>校园广场</span>
+          </div>
+          <div class="d6-title-row">
+            <span class="d6-icon" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14.4 0H33.6A14.4 14.4 0 0 1 48 14.4V44.16A3.84 3.84 0 0 1 44.16 48H14.4A14.4 14.4 0 0 1 0 33.6V14.4A14.4 14.4 0 0 1 14.4 0Z" fill="var(--logo-bg)"/><path d="M35.52 48L48 35.52V48Z" fill="var(--logo-fold)"/><text x="24" y="31" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif" font-size="22.1" font-weight="900" letter-spacing="-1.4" fill="var(--logo-fg)">80</text></svg></span>
+            <h1 class="d6-title">校园广场</h1>
+          </div>
+          <p class="d6-desc">帖子、闲置、失物与评分，按最新动态混排。</p>
+          <div class="d6-props">
+            <span class="d6-prop"><span class="d6-prop-key">日期</span><span>12 月 19 日 · 周六</span></span>
+            <a class="d6-prop" href="#" data-toast="查看公告（原型未展开）">
+              <span class="d6-prop-key">公告</span>
+              <span class="d6-prop-val">期末周图书馆开放时间调整</span>
+            </a>
+            <span class="d6-prop"><span class="d6-prop-key">今日</span><span>3 帖 · 4 交易 · 4 失物 · 7 评分</span></span>
+          </div>
+        </header>
+
+        <div class="d-tabbar">
+        <div class="d-tabs" id="a-chips" role="tablist" aria-label="内容类型"></div>
+        <a class="d-single" id="a-single-link" href="#" data-toast="打开模块目录（保留现有单页）">
+          <span class="single-label">模块单页</span>
+          <span data-icon="arrow-up-right" data-icon-class="icon"></span>
+        </a>
+      </div>
+
+        <div class="a-layout">
+          <section class="a-main" aria-label="全站混合时间流">
+            <div class="a-feed" id="a-feed"></div>
+            <div class="feed-foot" id="a-foot">
+              <button class="more-btn" type="button" id="a-more" hidden>加载更多</button>
+            </div>
+          </section>
+          <aside class="a-rail" id="a-rail" aria-label="模块速览"></aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <nav id="proto-m-nav" class="m-nav"></nav>
+
+  <script src="assets/proto.js"></script>
+  
+  <script src="assets/scheme-a.js"></script>
+  
+</body>
+</html>

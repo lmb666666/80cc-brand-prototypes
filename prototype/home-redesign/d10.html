@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>头部设计 D10 · BBS 经典论坛头 · 80CC</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/schemes.css">
+  <link rel="stylesheet" href="assets/designs.css">
+</head>
+<body data-scheme="a">
+  <header id="proto-d-header" class="d-header"></header>
+  <header id="proto-m-header" class="m-header"></header>
+
+  <div class="shell">
+    <aside id="proto-d-sidebar" class="d-sidebar"></aside>
+
+    <main class="page">
+      <div class="page-inner">
+        <header class="d10-head" aria-label="校园广场">
+          <div class="d10-top">
+            <span class="d10-logo" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14.4 0H33.6A14.4 14.4 0 0 1 48 14.4V44.16A3.84 3.84 0 0 1 44.16 48H14.4A14.4 14.4 0 0 1 0 33.6V14.4A14.4 14.4 0 0 1 14.4 0Z" fill="var(--logo-bg)"/><path d="M35.52 48L48 35.52V48Z" fill="var(--logo-fold)"/><text x="24" y="31" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif" font-size="22.1" font-weight="900" letter-spacing="-1.4" fill="var(--logo-fg)">80</text></svg></span>
+            <h1 class="d10-title">校园广场</h1>
+            <span class="d10-tag">今日校园</span>
+            <div class="d10-stats">
+              <span>今日 <b>3</b> 帖</span><span class="sep" aria-hidden="true">|</span>
+              <span>交易 <b>4</b></span><span class="sep" aria-hidden="true">|</span>
+              <span>失物 <b>4</b></span><span class="sep" aria-hidden="true">|</span>
+              <span>评分 <b>7</b></span>
+            </div>
+            <span class="d10-date">12 月 19 日 · 周六</span>
+          </div>
+          <a class="d10-noticebar" href="#" data-toast="查看公告（原型未展开）">
+            <span class="d10-noticebar-icon" data-icon="megaphone" data-icon-class="icon"></span>
+            <span class="d10-noticebar-tag">公告</span>
+            <span class="d10-noticebar-title">期末周图书馆开放时间调整：本周末起主馆延长至 23:00，东区自习室照常 24 小时开放。</span>
+            <span class="d10-noticebar-arrow" data-icon="chevron-right" data-icon-class="icon"></span>
+          </a>
+          <div class="d10-toolbar">
+            <div class="d10-tabs" id="a-chips" role="tablist" aria-label="内容类型"></div>
+            <a class="d10-single" id="a-single-link" href="#" data-toast="打开模块目录（保留现有单页）"><span class="single-label">模块单页</span></a>
+          </div>
+        </header>
+
+        
+
+        <div class="a-layout">
+          <section class="a-main" aria-label="全站混合时间流">
+            <div class="a-feed" id="a-feed"></div>
+            <div class="feed-foot" id="a-foot">
+              <button class="more-btn" type="button" id="a-more" hidden>加载更多</button>
+            </div>
+          </section>
+          <aside class="a-rail" id="a-rail" aria-label="模块速览"></aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <nav id="proto-m-nav" class="m-nav"></nav>
+
+  <script src="assets/proto.js"></script>
+  
+  <script src="assets/scheme-a.js"></script>
+  
+</body>
+</html>

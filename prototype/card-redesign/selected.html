@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>80CC · 选型确认预览 · 信息卡片方案</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../home-redesign/assets/base.css">
+  <link rel="stylesheet" href="assets/cards.css">
+  <link rel="stylesheet" href="assets/review.css">
+  <link rel="stylesheet" href="assets/selected.css">
+</head>
+<body class="rp-body" data-page="selected" data-preview-width="desktop">
+  <div class="rp-page">
+    <header class="rp-top">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M14.4 0H33.6A14.4 14.4 0 0 1 48 14.4V44.16A3.84 3.84 0 0 1 44.16 48H14.4A14.4 14.4 0 0 1 0 33.6V14.4A14.4 14.4 0 0 1 14.4 0Z" fill="var(--logo-bg)"/>
+        <path d="M35.52 48L48 35.52V48Z" fill="var(--logo-fold)"/>
+        <text x="24" y="31" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif" font-size="22.1" font-weight="900" letter-spacing="-1.4" fill="var(--logo-fg)">80</text>
+      </svg>
+      <span class="brand-wordmark">80CC</span>
+      <span class="rp-note">选型确认预览 · 2026-12-19</span>
+    </header>
+
+    <nav class="rp-jump sel-bar" aria-label="页面上下文与预览控制">
+      <div class="sel-contexts" role="tablist" aria-label="预览页面">
+        <button class="sel-context" type="button" role="tab" data-context-tab="home" aria-selected="true">首页</button>
+        <button class="sel-context" type="button" role="tab" data-context-tab="wall" aria-selected="false">发帖墙</button>
+        <button class="sel-context" type="button" role="tab" data-context-tab="market" aria-selected="false">交易市场</button>
+        <button class="sel-context" type="button" role="tab" data-context-tab="lost" aria-selected="false">失物招领</button>
+        <button class="sel-context" type="button" role="tab" data-context-tab="ratings" aria-selected="false">评分榜</button>
+      </div>
+      <div class="rp-actions">
+        <div class="rp-seg" role="group" aria-label="预览宽度">
+          <button type="button" data-width-opt="desktop">桌面</button>
+          <button type="button" data-width-opt="mobile">手机 390</button>
+        </div>
+        <button class="rp-theme" type="button" data-theme-toggle aria-label="切换主题"></button>
+      </div>
+    </nav>
+
+    <section class="sel-hero">
+      <p class="rp-eyebrow">SELECTED DESIGN · CONTEXT PREVIEW</p>
+      <h1>按选型落地的卡片预览</h1>
+      <p>
+        按已选方案放进真实页面结构：首页综合信息流、发帖墙、交易市场专页、失物招领专页与评分榜。
+        可切换页面、桌面 / 手机预览宽度与深浅色；卡片点击会提示目标详情，筛选与频道切换可直接试。
+      </p>
+      <div class="sel-summary">
+        <span><b>帖子</b> 标准图文卡</span>
+        <span><b>商品</b> 专页 封面标签卡 · 首页 横向清单卡</span>
+        <span><b>失物</b> 专页 封面标签卡 · 首页 档案卡</span>
+        <span><b>评分</b> 刻度条卡 · 变色刻度 · 单行滚动锐评</span>
+      </div>
+      <p class="sel-hint">
+        <strong>评分卡规则：</strong>刻度条与分数随分数段变色（低于 6 红色 · 6–7.9 柿橙 · 8 及以上青苔绿）；
+        锐评在刻度下方单行横向滚动、评分人与时间同行展示；内容未超出时静止，悬停暂停。
+      </p>
+    </section>
+
+    <main class="sel-stage">
+      <div class="sel-frame" id="sel-frame"></div>
+    </main>
+
+    <footer class="rp-foot">
+      <span>80CC · 选型确认预览</span>
+      <span>仅评审用，不参与构建；模拟数据</span>
+    </footer>
+  </div>
+
+  <script src="assets/selected.js"></script>
+</body>
+</html>

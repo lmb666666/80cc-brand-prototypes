@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>头部设计 D2 · 小红书频道头 · 80CC</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/schemes.css">
+  <link rel="stylesheet" href="assets/designs.css">
+</head>
+<body data-scheme="a">
+  <header id="proto-d-header" class="d-header"></header>
+  <header id="proto-m-header" class="m-header"></header>
+
+  <div class="shell">
+    <aside id="proto-d-sidebar" class="d-sidebar"></aside>
+
+    <main class="page">
+      <div class="page-inner">
+        <header class="d2-head" aria-label="校园广场">
+          <div class="d2-top">
+            <h1 class="d2-title">校园广场</h1>
+            <span class="d2-date">12 月 19 日 · 周六</span>
+          </div>
+          <a class="d2-hot" href="#" data-toast="查看公告（原型未展开）">
+            <span class="d2-hot-icon" data-icon="flame" data-icon-class="icon"></span>
+            <span class="d2-hot-label">今日热议</span>
+            <span class="d2-hot-text">期末周图书馆开放时间调整：本周末起主馆延长至 23:00</span>
+            <span class="d2-hot-arrow" data-icon="chevron-right" data-icon-class="icon"></span>
+          </a>
+        </header>
+
+        <div class="d-tabbar d-tabbar--large">
+        <div class="d-tabs" id="a-chips" role="tablist" aria-label="内容类型"></div>
+        <a class="d-single" id="a-single-link" href="#" data-toast="打开模块目录（保留现有单页）">
+          <span class="single-label">模块单页</span>
+          <span data-icon="arrow-up-right" data-icon-class="icon"></span>
+        </a>
+      </div>
+
+        <div class="a-layout">
+          <section class="a-main" aria-label="全站混合时间流">
+            <div class="a-feed" id="a-feed"></div>
+            <div class="feed-foot" id="a-foot">
+              <button class="more-btn" type="button" id="a-more" hidden>加载更多</button>
+            </div>
+          </section>
+          <aside class="a-rail" id="a-rail" aria-label="模块速览"></aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <nav id="proto-m-nav" class="m-nav"></nav>
+
+  <script src="assets/proto.js"></script>
+  <script>window.SCHEME_A_LABELS = { post: '发帖墙', product: '交易市场', lost: '失物招领', rating: '评分榜' };</script>
+  <script src="assets/scheme-a.js"></script>
+  
+</body>
+</html>

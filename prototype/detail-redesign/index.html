@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>80CC · 内容打开页视觉方案提案</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../home-redesign/assets/base.css">
+  <link rel="stylesheet" href="assets/detail.css">
+</head>
+<body class="dv-body">
+  <main class="dv-page">
+    <header class="dv-top">
+      <a class="dv-brand" href="index.html" aria-label="内容打开页方案总览">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M14.4 0H33.6A14.4 14.4 0 0 1 48 14.4V44.16A3.84 3.84 0 0 1 44.16 48H14.4A14.4 14.4 0 0 1 0 33.6V14.4A14.4 14.4 0 0 1 14.4 0Z" fill="var(--logo-bg)"/>
+          <path d="M35.52 48L48 35.52V48Z" fill="var(--logo-fold)"/>
+          <text x="24" y="31" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif" font-size="22.1" font-weight="900" letter-spacing="-1.4" fill="var(--logo-fg)">80</text>
+        </svg>
+        <span class="brand-wordmark">80CC</span>
+      </a>
+      <span class="dv-top-note">内容打开页视觉提案 · 2026-12-19</span>
+      <nav class="dv-nav" aria-label="方案页面">
+        <a href="posts.html">帖子</a>
+        <a href="products.html">商品</a>
+        <a href="lost.html">失物招领</a>
+        <a href="ratings.html">评分对象</a>
+        <a href="selector.html" class="dv-nav-pick">方案选择器</a>
+      </nav>
+      <div class="dv-top-actions">
+        <button type="button" class="dv-theme-btn" data-theme-toggle aria-label="切换主题"></button>
+      </div>
+    </header>
+
+    <section class="dv-index-hero">
+      <p class="dv-eyebrow">CONTENT DETAIL REDESIGN · 内容打开页视觉重构</p>
+      <h1>四类内容打开页，<br>每类 8 套方案。</h1>
+      <p>
+        沿用青苔 MOSS 视觉，对<strong>帖子详情、商品详情、失物招领详情、评分对象详情</strong>重新设计。第一轮 A–D 反馈不好看后，
+        第二轮 E–H 参考小红书、知乎、Threads、Airbnb、Apple Store、得物、大众点评、豆瓣、Letterboxd 等成熟产品重做了 16 套。
+        商品与失物招领的联系方式<strong>改为直接展示</strong>，不再需要点击按钮才查看。
+      </p>
+      <div class="dv-index-cta">
+        <a class="dv-btn-pick" href="selector.html">打开方案选择器 →</a>
+        <span class="dv-index-note">桌面 / 移动分开选，自动生成可复制的选型文本</span>
+      </div>
+    </section>
+
+    <section class="dv-index-principles" aria-label="设计原则">
+      <div class="dv-principle">
+        <strong>不改业务能力</strong>
+        <p>点赞、两级评论、我的评分、举报与侧栏推荐全部保留；商品 / 失物联系方式改为直接展示，不再点按钮才显示。</p>
+      </div>
+      <div class="dv-principle">
+        <strong>一类一个主问题</strong>
+        <p>帖子解决「读得进去」，商品解决「快速判断值不值」，失物解决「地点处置一眼看清」，评分解决「分数与锐评好读」。</p>
+      </div>
+      <div class="dv-principle">
+        <strong>桌面与移动分开选</strong>
+        <p>每套方案都做双端适配，但选择器里桌面端 / 移动端是两个独立槽位，可以混搭。</p>
+      </div>
+      <div class="dv-principle">
+        <strong>沿用现有设计语言</strong>
+        <p>暖纸底、深青苔绿、柿橙点缀，18px 卡片、11px 控件、6px 徽章与 Lucide 图标不变。</p>
+      </div>
+    </section>
+
+    <section class="dv-index-section">
+      <div class="dv-index-section-head">
+        <h2>四类打开页 · 第二轮新增 16 套</h2>
+        <p>下方展示新方案 E–H；进入单类页面或选择器可同时对照第一轮初版 A–D。</p>
+      </div>
+      <div class="dv-type-grid" id="dv-type-grid"></div>
+    </section>
+
+    <footer class="dv-foot">
+      <span>80CC · 内容打开页视觉提案</span>
+      <span>仅评审用，不参与构建；模拟数据，点击可预览交互</span>
+    </footer>
+  </main>
+
+  <script src="assets/detail.js"></script>
+  <script src="assets/shell.js"></script>
+  <script src="assets/index.js"></script>
+</body>
+</html>

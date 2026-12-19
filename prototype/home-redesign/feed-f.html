@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>方案 F · 模块吧广场 + 卡片流 · 80CC 首页重构</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/schemes.css">
+  <link rel="stylesheet" href="assets/feed.css">
+</head>
+<body data-scheme="f">
+  <header id="proto-d-header" class="d-header"></header>
+  <header id="proto-m-header" class="m-header"></header>
+
+  <div class="shell">
+    <aside id="proto-d-sidebar" class="d-sidebar"></aside>
+
+    <main class="page">
+      <div class="page-inner">
+        <div class="f-layout">
+          <section class="f-main" aria-label="模块吧广场与全站图文流">
+            <div class="home-head">
+              <div>
+                <p class="home-eyebrow">12 月 19 日 · 周六</p>
+                <h1 class="home-title">校园广场</h1>
+                <p class="home-sub">四个模块吧速览，全站最新图文混排</p>
+              </div>
+              <div class="home-head-actions">
+                <button class="icon-btn" type="button" aria-label="刷新" data-toast="已刷新（原型）">
+                  <span data-icon="refresh" data-icon-class="icon"></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="announce f-announce">
+              <span data-icon="megaphone" data-icon-class="icon"></span>
+              <div class="announce-body">
+                <p class="announce-title">期末周图书馆开放时间调整</p>
+                <p class="announce-text">本周末起主馆延长至 23:00，东区自习室照常 24 小时开放。</p>
+              </div>
+            </div>
+
+            <section class="f-bars" id="f-bars" aria-label="模块吧"></section>
+
+            <div class="filterbar">
+              <div class="chips" id="f-chips" role="tablist" aria-label="内容类型"></div>
+              <a class="chip-link" id="f-single-link" href="#" data-toast="打开模块目录（保留现有单页）">
+                <span class="single-label">模块单页</span>
+                <span data-icon="arrow-up-right" data-icon-class="icon"></span>
+              </a>
+            </div>
+
+            <div class="feed-section-head">
+              <h2 class="feed-section-title">全站最新</h2>
+              <span class="feed-section-sub" id="f-count">共 20 条</span>
+            </div>
+
+            <div class="f-feed" id="f-feed"></div>
+
+            <div class="feed-foot" id="f-foot">
+              <button class="more-btn" type="button" id="f-more" hidden>加载更多</button>
+            </div>
+          </section>
+
+          <aside class="f-rail" id="f-rail" aria-label="校园热榜"></aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <nav id="proto-m-nav" class="m-nav"></nav>
+
+  <script src="assets/proto.js"></script>
+  <script src="assets/feed.js"></script>
+  <script>
+    (function () {
+      const P = window.Proto;
+      const F = window.Feed;
+      const items = P.DATA.items;
+      const posts = items.filter((item) => item.type === 'post');
+      const products = items.filter((item) => item.type === 'product');
+      const losts = items.filter((item) => item.type === 'lost');
+      const ratings = P.DATA.ratingObjects();
+
+      const filters = [
+        ['all', '全部'],
+        ['post', '帖子'],
+        ['product', '市场'],
+        ['lost', '失物'],
+        ['rating', '评分'],
+      ];
+      const singleLinks = {
+        all: ['模块单页', '打开模块目录（保留现有单页）'],
+        post: ['发帖墙', '进入发帖墙单页（保留现有）'],
+        product: ['交易市场', '进入交易市场单页（保留现有）'],
+        lost: ['失物招领', '进入失物招领单页（保留现有）'],
+        rating: ['评分榜', '进入评分榜单页（保留现有）'],
+      };
+
+      let active = 'all';
+      let visible = 8;
+
+      const barsEl = document.getElementById('f-bars');
+      const chipsEl = document.getElementById('f-chips');
+      const feedEl = document.getElementById('f-feed');
+      const moreBtn = document.getElementById('f-more');
+      const countEl = document.getElementById('f-count');
+      const singleLink = document.getElementById('f-single-link');
+
+      const barMeta = [
+        { type: 'post', sub: `今日 ${posts.filter((item) => item.mins < 1440).length} 帖` },
+        { type: 'product', sub: `${products.length} 条交易` },
+        { type: 'lost', sub: `${losts.length} 条失物` },
+        { type: 'rating', sub: `最高 ${ratings[0].score.toFixed(1)}` },
+      ];
+
+      barsEl.innerHTML = barMeta
+        .map(({ type, sub }) => {
+          const meta = P.TYPE[type];
+          return `<a class="f-bar" href="#" data-toast="${meta.toast}">
+            <span class="f-bar-icon ${meta.tone}">${P.icon(meta.icon)}</span>
+            <span class="f-bar-text">
+              <span class="f-bar-name">${meta.label}</span>
+              <span class="f-bar-sub">${sub}</span>
+            </span>
+            ${P.icon('arrow-up-right', 'icon f-bar-arrow')}
+          </a>`;
+        })
+        .join('');
+
+      function author(name) {
+        return `<span class="meta-author">${P.avatar('xs')}<span>${name}</span></span>`;
+      }
+
+      function card(item) {
+        let head = F.barTag(item.type);
+        let title = P.itemTitle(item);
+        let excerpt = '';
+        let media = '';
+        let right = '';
+        let footLeft = '';
+        let footRight = '';
+
+        if (item.type === 'post') {
+          head += `<span class="f-card-time">${item.time}</span>`;
+          excerpt = item.excerpt;
+          const images = item.images || [];
+          if (images.length === 1) {
+            media = `<div class="f-media"><div class="f-media-one"><img src="assets/img/${images[0]}" alt="" loading="lazy"></div></div>`;
+          } else if (images.length > 1) {
+            const shown = images.slice(0, 3);
+            const extra = images.length - 3;
+            media = `<div class="f-media"><div class="f-grid">${shown
+              .map(
+                (img, index) => `<span class="cell"><img src="assets/img/${img}" alt="" loading="lazy">${
+                  index === 2 && extra > 0 ? `<span class="more">+${extra}</span>` : ''
+                }</span>`,
+              )
+              .join('')}</div></div>`;
+          }
+          footLeft = author(item.author);
+          footRight = `<span class="meta-reply">${P.icon('message-circle')}<span>${item.comments} 回复</span></span><span class="meta-stat">${P.icon('heart')}<span>${item.likes}</span></span>`;
+        } else if (item.type === 'product') {
+          head += `${P.productBadge(item)}<span class="f-card-time">${item.time}</span>`;
+          excerpt = item.desc;
+          right = F.thumb(item.image);
+          footLeft = author(item.author);
+          footRight = `<span class="meta-price">${P.formatPrice(item)}${item.negotiable ? '<small>可议</small>' : ''}</span>`;
+        } else if (item.type === 'lost') {
+          head += `${P.lostBadge(item)}<span class="f-card-time">${item.time}</span>`;
+          excerpt = `${item.location} · ${item.desc}`;
+          right = F.thumb(item.image);
+          footLeft = author(item.author);
+          footRight = `<span class="meta-stat">${P.icon('clock')}<span>${item.eventTime}</span></span>`;
+        } else {
+          head += `<span class="badge cat">${item.category}</span><span class="f-card-time">${item.time}</span>`;
+          title = item.name;
+          excerpt = `“${item.excerpt}”`;
+          footLeft = `<span class="meta-muted">锐评 · ${item.reviewer}</span>`;
+          footRight = `<span class="meta-muted">${item.count} 人评分</span><span class="meta-score">${item.score.toFixed(1)}<small>/10</small></span>`;
+        }
+
+        return `<article class="f-card" role="link" tabindex="0" data-toast="${P.itemToast(item)}">
+          <div class="f-card-head">${head}</div>
+          <div class="f-card-row">
+            <div class="f-card-text">
+              <h2 class="f-card-title">${title}</h2>
+              ${excerpt ? `<p class="f-card-excerpt">${excerpt}</p>` : ''}
+              ${media}
+            </div>
+            ${right}
+          </div>
+          <div class="feed-foot">
+            ${footLeft}
+            ${footRight ? `<span class="meta-right">${footRight}</span>` : ''}
+          </div>
+        </article>`;
+      }
+
+      function renderChips() {
+        chipsEl.innerHTML = filters
+          .map(
+            ([key, label]) => `<button
+              class="chip${active === key ? ' active' : ''}"
+              type="button"
+              role="tab"
+              aria-selected="${active === key}"
+              data-filter="${key}"
+            >${label}<span class="chip-count">${P.DATA.count(key)}</span></button>`,
+          )
+          .join('');
+      }
+
+      function render() {
+        renderChips();
+        const all = P.DATA.byType(active);
+        const shown = all.slice(0, visible);
+        feedEl.innerHTML = shown.map(card).join('');
+        countEl.textContent = `共 ${all.length} 条`;
+        const remaining = all.length - shown.length;
+        moreBtn.hidden = remaining <= 0;
+        moreBtn.textContent = remaining > 0 ? `加载更多（剩余 ${remaining} 条）` : '加载更多';
+
+        const [label, tip] = singleLinks[active];
+        singleLink.querySelector('.single-label').textContent = label;
+        singleLink.setAttribute('data-toast', tip);
+      }
+
+      chipsEl.addEventListener('click', (event) => {
+        const btn = event.target.closest('[data-filter]');
+        if (!btn) return;
+        const next = btn.getAttribute('data-filter');
+        if (next === active) return;
+        active = next;
+        visible = 8;
+        render();
+      });
+
+      moreBtn.addEventListener('click', () => {
+        visible += 8;
+        render();
+      });
+
+      document.getElementById('f-rail').innerHTML = F.railHTML();
+      render();
+    })();
+  </script>
+</body>
+</html>

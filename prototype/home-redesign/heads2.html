@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>80CC · A 方案头部设计 · 第二轮</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/index.css">
+  <link rel="stylesheet" href="assets/heads2.css">
+</head>
+<body class="scheme-index">
+  <div class="idx">
+    <header class="idx-top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M14.4 0H33.6A14.4 14.4 0 0 1 48 14.4V44.16A3.84 3.84 0 0 1 44.16 48H14.4A14.4 14.4 0 0 1 0 33.6V14.4A14.4 14.4 0 0 1 14.4 0Z" fill="var(--logo-bg)"/>
+          <path d="M35.52 48L48 35.52V48Z" fill="var(--logo-fold)"/>
+          <text x="24" y="31" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif" font-size="22.1" font-weight="900" letter-spacing="-1.4" fill="var(--logo-fg)">80</text>
+        </svg>
+      </span>
+      <span class="brand-wordmark">80CC</span>
+      <span class="idx-top-note">A 方案头部 · 第二轮 · 2026-12-19</span>
+    </header>
+
+    <nav class="idx-jump" aria-label="页面导航">
+      <span class="idx-jump-label">第二轮</span>
+      <a href="#head-x1">X1 晨报插画封面</a>
+      <a href="#head-x2">X2 大字报头</a>
+      <a href="#head-x3">X3 青苔海报</a>
+      <a href="#head-x4">X4 折角便签</a>
+      <span class="idx-jump-spacer"></span>
+      <a href="#compare">横向对比</a>
+      <a href="scheme-a.html">A 完整页</a>
+      <a href="heads.html">第一轮 V1–V5</a>
+      <a href="index.html">← 初版总览</a>
+    </nav>
+
+    <section class="idx-hero">
+      <p class="idx-eyebrow">A SCHEME · HEADER ROUND 2</p>
+      <h1>换一种思路：<br>用封面、大字与纸感来做头部。</h1>
+      <p class="idx-lede">
+        第一轮把头部分成了「标题 + 数据条 + 公告」，看起来仍像面板。这一轮<strong>不再堆模块数据块</strong>：改用原创校园插画、超大字号、青苔色块海报与真实折角便签四种做法，让顶部先像一个有气质的首页封面。内容流、作者信息、筛选与右栏完全保持不变。
+      </p>
+    </section>
+
+    <main>
+      <section class="idx-scheme" id="head-x1">
+        <div class="idx-scheme-head">
+          <span class="idx-letter x1" aria-hidden="true"><span>X1</span></span>
+          <div class="idx-scheme-title">
+            <h2>晨报插画封面</h2>
+            <p>浅苔色封面卡 + 原创校园晨光插画（太阳 / 纸飞机 / 书本 / 山丘 / 植物）</p>
+          </div>
+          <a class="idx-open" href="head-x1.html" target="_blank" rel="noopener">
+            打开完整原型<span data-icon="arrow-up-right" data-icon-class="icon"></span>
+          </a>
+        </div>
+        <div class="idx-scheme-body">
+          <div class="idx-copy">
+            <div class="idx-point">
+              <h3>结构</h3>
+              <p>顶部是一张 20px 圆角的浅苔封面卡：左侧日期行、大标题与说明，右侧嵌一张原创校园晨光插画；公告仍是一条独立细条，下面是筛选条。</p>
+            </div>
+            <div class="idx-point">
+              <h3>气质与取舍</h3>
+              <p><strong>气质：</strong>最温暖、有生活气，像校园刊物封面；插画与信息流里的 SVG 插图属于同一套视觉语言。</p>
+              <p><strong>取舍：</strong>窄屏时插画占右侧约 38%，留给标题的空间略紧；需要保证插画离线资源与裁切位置。</p>
+            </div>
+            <div class="idx-tags">
+              <span class="idx-tag">原创插画</span>
+              <span class="idx-tag">生活气</span>
+              <span class="idx-tag">校园刊物感</span>
+            </div>
+          </div>
+          <div class="idx-previews">
+            <figure class="idx-shot">
+              <div class="idx-frame mobile">
+                <iframe src="head-x1.html" title="X1 晨报插画封面 移动端预览" loading="lazy" scrolling="no"></iframe>
+              </div>
+              <figcaption><span class="dot"></span>移动端 · 390px</figcaption>
+            </figure>
+            <figure class="idx-shot">
+              <div class="idx-frame desktop">
+                <iframe src="head-x1.html" title="X1 晨报插画封面 桌面端预览" loading="lazy" scrolling="no"></iframe>
+              </div>
+              <figcaption><span class="dot"></span>桌面端 · 1440px 布局</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="idx-scheme" id="head-x2">
+        <div class="idx-scheme-head">
+          <span class="idx-letter x2" aria-hidden="true"><span>X2</span></span>
+          <div class="idx-scheme-title">
+            <h2>大字报头</h2>
+            <p>68px 超大标题 + 橙色句点 + 细分割线；模块用一行文字链接；最像杂志封面</p>
+          </div>
+          <a class="idx-open" href="head-x2.html" target="_blank" rel="noopener">
+            打开完整原型<span data-icon="arrow-up-right" data-icon-class="icon"></span>
+          </a>
+        </div>
+        <div class="idx-scheme-body">
+          <div class="idx-copy">
+            <div class="idx-point">
+              <h3>结构</h3>
+              <p>纯排版报头：日期行左右分置；超大「校园广场」标题带一个橙色方点；一条细线；说明与四个模块文字链接同一行；公告压成一行细字（橙色标签 + 标题 + 摘要 + 箭头）。没有任何卡片和底色。</p>
+            </div>
+            <div class="idx-point">
+              <h3>气质与取舍</h3>
+              <p><strong>气质：</strong>最有设计感与自信，像杂志 / 周刊首页；不占高度，内容露出也快；品牌与信息效率平衡最好。</p>
+              <p><strong>取舍：</strong>对字号与留白敏感，小屏标题 44px 需要控制不换行；视觉记忆点来自排版而非图形。</p>
+            </div>
+            <div class="idx-tags">
+              <span class="idx-tag">最有设计感</span>
+              <span class="idx-tag">杂志封面</span>
+              <span class="idx-tag">纯排版</span>
+            </div>
+          </div>
+          <div class="idx-previews">
+            <figure class="idx-shot">
+              <div class="idx-frame mobile">
+                <iframe src="head-x2.html" title="X2 大字报头 移动端预览" loading="lazy" scrolling="no"></iframe>
+              </div>
+              <figcaption><span class="dot"></span>移动端 · 390px</figcaption>
+            </figure>
+            <figure class="idx-shot">
+              <div class="idx-frame desktop">
+                <iframe src="head-x2.html" title="X2 大字报头 桌面端预览" loading="lazy" scrolling="no"></iframe>
+              </div>
+              <figcaption><span class="dot"></span>桌面端 · 1440px 布局</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="idx-scheme" id="head-x3">
+        <div class="idx-scheme-head">
+          <span class="idx-letter x3" aria-hidden="true"><span>X3</span></span>
+          <div class="idx-scheme-title">
+            <h2>青苔海报</h2>
+            <p>深青苔绿文字区 + 右侧浅苔插画面板的双拼海报；米白标题与橙色数量</p>
+          </div>
+          <a class="idx-open" href="head-x3.html" target="_blank" rel="noopener">
+            打开完整原型<span data-icon="arrow-up-right" data-icon-class="icon"></span>
+          </a>
+        </div>
+        <div class="idx-scheme-body">
+          <div class="idx-copy">
+            <div class="idx-point">
+              <h3>结构</h3>
+              <p>双拼封面：左侧深青苔绿区域放日期、米白大标题、说明与一行带橙色数量的模块文字链接；右侧浅苔画板放校园插画。移动端上下堆叠：绿色文字区 + 底部窄画带。</p>
+            </div>
+            <div class="idx-point">
+              <h3>气质与取舍</h3>
+              <p><strong>气质：</strong>品牌存在感最强，像一张社团招新 / 校园刊物海报；青苔绿 + 柿橙 + 米白完整呼应品牌。</p>
+              <p><strong>取舍：</strong>大块深绿与「深绿只作强调」的克制规范有冲突；深色模式需固定深苔绿而不是 token 亮绿；视觉最重。</p>
+            </div>
+            <div class="idx-tags">
+              <span class="idx-tag">品牌海报</span>
+              <span class="idx-tag">撞色双拼</span>
+              <span class="idx-tag">视觉最重</span>
+            </div>
+          </div>
+          <div class="idx-previews">
+            <figure class="idx-shot">
+              <div class="idx-frame mobile">
+                <iframe src="head-x3.html" title="X3 青苔海报 移动端预览" loading="lazy" scrolling="no"></iframe>
+              </div>
+              <figcaption><span class="dot"></span>移动端 · 390px</figcaption>
+            </figure>
+            <figure class="idx-shot">
+              <div class="idx-frame desktop">
+                <iframe src="head-x3.html" title="X3 青苔海报 桌面端预览" loading="lazy" scrolling="no"></iframe>
+              </div>
+              <figcaption><span class="dot"></span>桌面端 · 1440px 布局</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="idx-scheme" id="head-x4">
+        <div class="idx-scheme-head">
+          <span class="idx-letter x4" aria-hidden="true"><span>X4</span></span>
+          <div class="idx-scheme-title">
+            <h2>折角便签</h2>
+            <p>浅苔纸卡 + 真实折角（露底 + 暖橙折面）+ 虚线公告 + 桌面日期印章</p>
+          </div>
+          <a class="idx-open" href="head-x4.html" target="_blank" rel="noopener">
+            打开完整原型<span data-icon="arrow-up-right" data-icon-class="icon"></span>
+          </a>
+        </div>
+        <div class="idx-scheme-body">
+          <div class="idx-copy">
+            <div class="idx-point">
+              <h3>结构</h3>
+              <p>一张浅苔纸便签卡：左侧日期、标题、说明；右下角是真实纸折角（切去角 + 暖橙折面）；公告用虚线分隔放在同一张便签里；宽屏右上角有一枚微旋转的「12.19 今日校园」日期印章。</p>
+            </div>
+            <div class="idx-point">
+              <h3>气质与取舍</h3>
+              <p><strong>气质：</strong>最贴折角便签 Logo 与「手帐 / 纸品」品牌语言，温暖但不厚重，有细节可看。</p>
+              <p><strong>取舍：</strong>折角三角与印章在 HiDPI 下需按 CSS 像素调；小屏隐藏印章避免拥挤；公告在卡片内，不能单独拖成独立公告条。</p>
+            </div>
+            <div class="idx-tags">
+              <span class="idx-tag">最贴品牌</span>
+              <span class="idx-tag">纸品细节</span>
+              <span class="idx-tag">手帐感</span>
+            </div>
+          </div>
+          <div class="idx-previews">
+            <figure class="idx-shot">
+              <div class="idx-frame mobile">
+                <iframe src="head-x4.html" title="X4 折角便签 移动端预览" loading="lazy" scrolling="no"></iframe>
+              </div>
+              <figcaption><span class="dot"></span>移动端 · 390px</figcaption>
+            </figure>
+            <figure class="idx-shot">
+              <div class="idx-frame desktop">
+                <iframe src="head-x4.html" title="X4 折角便签 桌面端预览" loading="lazy" scrolling="no"></iframe>
+              </div>
+              <figcaption><span class="dot"></span>桌面端 · 1440px 布局</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="idx-section" id="compare">
+        <div class="idx-section-head">
+          <h2>第二轮 4 个头部横向对比</h2>
+          <p>四种完全不同做法：插画封面 / 大字排版 / 双拼海报 / 折角便签。</p>
+        </div>
+        <div class="idx-table-wrap">
+          <table class="idx-table">
+            <thead>
+              <tr>
+                <th>维度</th>
+                <th>X1 晨报插画封面</th>
+                <th>X2 大字报头</th>
+                <th>X3 青苔海报</th>
+                <th>X4 折角便签</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>核心手法</td>
+                <td>浅苔底 + 原创插画</td>
+                <td>超大标题 + 细线 + 橙色句点</td>
+                <td>深绿文字区 + 插画面板双拼</td>
+                <td>折角纸卡 + 虚线公告 + 日期印章</td>
+              </tr>
+              <tr>
+                <td>整体气质</td>
+                <td>温暖、生活气、校园刊物</td>
+                <td class="best">现代、设计感、杂志封面</td>
+                <td>海报感、品牌撞色</td>
+                <td class="best">手帐纸品、最贴折角便签</td>
+              </tr>
+              <tr>
+                <td>移动头部高度</td>
+                <td>中</td>
+                <td class="best">较矮且有力</td>
+                <td>最高</td>
+                <td>中</td>
+              </tr>
+              <tr>
+                <td>品牌识别度</td>
+                <td>中高</td>
+                <td>高（排版）</td>
+                <td class="best">最强</td>
+                <td class="best">高（纸品语言）</td>
+              </tr>
+              <tr>
+                <td>首屏内容露出</td>
+                <td>中</td>
+                <td>较快</td>
+                <td>稍慢</td>
+                <td>中</td>
+              </tr>
+              <tr>
+                <td>资源 / 实现成本</td>
+                <td>需维护 1 张插画 SVG</td>
+                <td class="best">纯 CSS，最低</td>
+                <td>需插画 + 深色模式特判</td>
+                <td>折角与印章 CSS 细节</td>
+              </tr>
+              <tr>
+                <td>最适合</td>
+                <td>想更有生活气与视觉丰富度</td>
+                <td class="best">想现代、克制、有设计感</td>
+                <td>想强化青苔品牌色块</td>
+                <td>想贴折角便签 Logo 叙事</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="idx-section" id="notes">
+        <div class="idx-section-head">
+          <h2>建议与落地说明</h2>
+          <p>这轮头部不再堆模块数据块，只保留一眼能懂的标题与气质。</p>
+        </div>
+        <div class="idx-recommend">
+          <div class="idx-card recommend">
+            <p class="idx-card-eyebrow">我的建议</p>
+            <h2>优先看 X2 大字报头 或 X4 折角便签</h2>
+            <p>
+              如果上一轮的问题是「像面板、不够像消费级首页」，X2 用大字与留白直接解决气质问题，且几乎不占高度；X4 用折角纸品语言与品牌 Logo 对上，更有 80CC 自己的样子。X1 偏温暖生活气，X3 品牌冲击最强但最重。
+            </p>
+            <ul>
+              <li><strong>要现代、克制、有设计感且不占空间：</strong>X2。</li>
+              <li><strong>要贴合折角便签品牌、有细节和温度：</strong>X4。</li>
+              <li><strong>想首页更有校园生活气、视觉更丰富：</strong>X1。</li>
+              <li><strong>要把青苔绿作为绝对品牌主视觉：</strong>X3。</li>
+              <li><strong>可选混搭：</strong>X4 的纸卡 + X2 的大标题比例；或 X1 的插画换成 X3 的绿色底。</li>
+            </ul>
+          </div>
+          <div class="idx-card">
+            <p class="idx-card-eyebrow">共同前提</p>
+            <h2>与上一轮一致</h2>
+            <ul>
+              <li>只替换顶部区域：筛选条、单列混合卡片、作者头像与昵称、模块徽标、右栏速览、加载更多全部不变。</li>
+              <li>X2 / X3 的模块文字链接可一步进入对应模块单页；X1 / X4 通过筛选条右侧「模块单页」或底栏 / 侧栏进入。</li>
+              <li>全部支持深浅色、375 / 390 / 768 / 1024 / 1440；静态原型、模拟数据、不接后端。</li>
+              <li>插画为离线 SVG，位于 <code>assets/img/hero-campus.svg</code>。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="idx-foot">
+      <span>80CC · A 方案头部第二轮 X1–X4 · 2026-12-19</span>
+      <span>仅评审用，不参与构建；确定方向后再按 docs/ 契约落地</span>
+    </footer>
+  </div>
+
+  <script src="assets/proto.js"></script>
+</body>
+</html>

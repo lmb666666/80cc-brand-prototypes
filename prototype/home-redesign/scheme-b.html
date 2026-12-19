@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>方案 B · 今日校园分区看板 · 80CC 首页重构</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/schemes.css">
+</head>
+<body data-scheme="b">
+  <header id="proto-d-header" class="d-header"></header>
+  <header id="proto-m-header" class="m-header"></header>
+
+  <div class="shell">
+    <aside id="proto-d-sidebar" class="d-sidebar"></aside>
+
+    <main class="page">
+      <div class="page-inner">
+        <div class="home-head">
+          <div>
+            <p class="home-eyebrow">12 月 19 日 · 周六</p>
+            <h1 class="home-title">校园广场</h1>
+            <p class="home-sub">按模块查看今天的校园动态</p>
+          </div>
+          <div class="home-head-actions">
+            <button class="icon-btn" type="button" aria-label="刷新" data-toast="已刷新（原型）">
+              <span data-icon="refresh" data-icon-class="icon"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="announce">
+          <span data-icon="megaphone" data-icon-class="icon"></span>
+          <div class="announce-body">
+            <p class="announce-title">期末周图书馆开放时间调整</p>
+            <p class="announce-text">本周末起主馆延长至 23:00，东区自习室照常 24 小时开放。</p>
+          </div>
+        </div>
+
+        <section class="b-tiles" id="b-tiles" aria-label="模块速览"></section>
+
+        <div class="b-grid">
+          <div class="b-col" id="b-col-main"></div>
+          <div class="b-col" id="b-col-side"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <nav id="proto-m-nav" class="m-nav"></nav>
+
+  <script src="assets/proto.js"></script>
+  <script>
+    (function () {
+      const P = window.Proto;
+      const items = P.DATA.items;
+      const posts = items.filter((item) => item.type === 'post');
+      const products = items.filter((item) => item.type === 'product');
+      const losts = items.filter((item) => item.type === 'lost');
+      const ratings = P.DATA.ratingObjects();
+
+      const todayPosts = posts.filter((item) => item.mins < 1440).length;
+      const lostCount = losts.filter((item) => item.kind === 'lost').length;
+      const foundCount = losts.filter((item) => item.kind === 'found').length;
+      const topRating = ratings[0];
+
+      const tilesEl = document.getElementById('b-tiles');
+      const mainEl = document.getElementById('b-col-main');
+      const sideEl = document.getElementById('b-col-side');
+
+      function tile({ key, tone, icon, title, metric, unit, sub, toast }) {
+        return `<a class="b-tile ${key}" href="#" data-toast="${toast}">
+          <span class="b-tile-top">
+            <span class="b-tile-icon ${tone}">${P.icon(icon)}</span>
+            <span class="b-tile-name">${title}</span>
+            ${P.icon('arrow-up-right', 'icon b-tile-arrow')}
+          </span>
+          <span class="b-tile-metric"><b>${metric}</b><span>${unit}</span></span>
+          <span class="b-tile-sub">${sub}</span>
+        </a>`;
+      }
+
+      tilesEl.innerHTML = [
+        tile({
+          key: 'post', tone: 't-post', icon: 'messages', title: '发帖墙',
+          metric: todayPosts, unit: '条今日新帖',
+          sub: `最新：${posts[0].title} · ${posts[0].time}`,
+          toast: '进入发帖墙单页（保留现有）',
+        }),
+        tile({
+          key: 'market', tone: 't-product', icon: 'store', title: '交易市场',
+          metric: products.length, unit: '条交易信息',
+          sub: `最新：${products[0].title} ${P.formatPrice(products[0])}`,
+          toast: '进入交易市场单页（保留现有）',
+        }),
+        tile({
+          key: 'lost', tone: 't-lost', icon: 'package', title: '失物招领',
+          metric: losts.length, unit: '条失物信息',
+          sub: `寻物 ${lostCount} · 招领 ${foundCount}`,
+          toast: '进入失物招领单页（保留现有）',
+        }),
+        tile({
+          key: 'rating', tone: 't-rating', icon: 'star', title: '评分榜',
+          metric: topRating.score.toFixed(1), unit: '最高评分',
+          sub: `榜首：${topRating.name} · ${topRating.count} 人评分`,
+          toast: '进入评分榜单页（保留现有）',
+        }),
+      ].join('');
+
+      function panel({ tone, icon, title, tag, moreLabel, moreToast, body }) {
+        return `<section class="panel b-panel">
+          <div class="panel-head">
+            <h2 class="panel-title">
+              <span class="panel-icon ${tone}">${P.icon(icon)}</span>
+              ${title}
+              <span class="b-panel-tag">${tag}</span>
+            </h2>
+            <a class="panel-more" href="#" data-toast="${moreToast}">${moreLabel}${P.icon('chevron-right')}</a>
+          </div>
+          ${body}
+        </section>`;
+      }
+
+      const postRows = posts
+        .slice(0, 3)
+        .map(
+          (item) => `<a class="b-post-row" href="#" data-toast="${P.itemToast(item)}">
+            <div class="b-post-main">
+              <h3 class="b-post-title">${item.title}</h3>
+              <p class="b-post-excerpt">${item.excerpt}</p>
+              <p class="b-post-meta">
+                <span>${item.author}</span><span class="sep">·</span>
+                <span>${item.time}</span><span class="sep">·</span>
+                <span class="stat">${P.icon('heart')}${item.likes}</span>
+                <span class="stat">${P.icon('message-circle')}${item.comments}</span>
+              </p>
+            </div>
+            ${
+              item.images && item.images.length
+                ? `<div class="b-post-thumb"><img src="assets/img/${item.images[0]}" alt="" loading="lazy"></div>`
+                : ''
+            }
+          </a>`,
+        )
+        .join('');
+
+      const productCards = products
+        .map(
+          (item) => `<a class="b-product" href="#" data-toast="${P.itemToast(item)}">
+            <div class="b-product-img">
+              <img src="assets/img/${item.image}" alt="" loading="lazy">
+              ${P.productBadge(item)}
+            </div>
+            <div class="b-product-body">
+              <div class="b-product-price">${P.formatPrice(item)}${item.negotiable ? '<small>可议</small>' : ''}</div>
+              <div class="b-product-title">${item.title}</div>
+              <div class="b-product-meta">${item.author} · ${item.time}</div>
+            </div>
+          </a>`,
+        )
+        .join('');
+
+      const lostRows = losts
+        .slice(0, 3)
+        .map(
+          (item) => `<a class="b-lost-row" href="#" data-toast="${P.itemToast(item)}">
+            <span class="b-lost-thumb"><img src="assets/img/${item.image}" alt="" loading="lazy"></span>
+            <span class="b-lost-main">
+              <span class="b-lost-title">${P.lostBadge(item)}<span class="name">${item.item}</span></span>
+              <span class="b-lost-meta">${P.icon('map-pin')}<span>${item.location}</span><span>·</span><span>${item.eventTime}</span></span>
+            </span>
+          </a>`,
+        )
+        .join('');
+
+      const ratingRows = ratings
+        .slice(0, 5)
+        .map(
+          (item) => `<a class="b-rate-row" href="#" data-toast="${P.itemToast(item)}">
+            <span class="rank-no ${item.rank === 1 ? 'top' : item.rank <= 3 ? 'podium' : ''}">${item.rank}</span>
+            <span class="b-rate-main">
+              <span class="b-rate-name">${item.name}</span>
+              <span class="b-rate-sub">${item.category} · ${item.count} 人评分</span>
+            </span>
+            <span class="b-rate-score">${item.score.toFixed(1)}</span>
+          </a>`,
+        )
+        .join('');
+
+      mainEl.innerHTML = [
+        panel({
+          tone: 't-post', icon: 'messages', title: '发帖墙', tag: '最新帖子',
+          moreLabel: '进入发帖墙', moreToast: '进入发帖墙单页（保留现有）',
+          body: `<div class="list">${postRows}</div>`,
+        }),
+        panel({
+          tone: 't-product', icon: 'store', title: '交易市场', tag: '最新闲置',
+          moreLabel: '进入交易市场', moreToast: '进入交易市场单页（保留现有）',
+          body: `<div class="b-product-grid">${productCards}</div>`,
+        }),
+      ].join('');
+
+      sideEl.innerHTML = [
+        panel({
+          tone: 't-rating', icon: 'star', title: '评分榜', tag: '总榜 Top 5',
+          moreLabel: '完整榜单', moreToast: '进入评分榜单页（保留现有）',
+          body: `<div class="list">${ratingRows}</div>`,
+        }),
+        panel({
+          tone: 't-lost', icon: 'package', title: '失物招领', tag: '最新信息',
+          moreLabel: '进入失物招领', moreToast: '进入失物招领单页（保留现有）',
+          body: `<div class="list">${lostRows}</div>`,
+        }),
+      ].join('');
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>方案 H · 双列速览流 · 80CC 首页重构</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/schemes.css">
+  <link rel="stylesheet" href="assets/feed.css">
+</head>
+<body data-scheme="h">
+  <header id="proto-d-header" class="d-header"></header>
+  <header id="proto-m-header" class="m-header"></header>
+
+  <div class="shell">
+    <aside id="proto-d-sidebar" class="d-sidebar"></aside>
+
+    <main class="page">
+      <div class="page-inner">
+        <div class="h-layout">
+          <section class="h-main" aria-label="双列速览全站主题">
+            <div class="home-head">
+              <div>
+                <p class="home-eyebrow">12 月 19 日 · 周六</p>
+                <h1 class="home-title">校园广场</h1>
+                <p class="home-sub">双列速览，一屏看全站主题</p>
+              </div>
+              <div class="home-head-actions">
+                <button class="icon-btn" type="button" aria-label="刷新" data-toast="已刷新（原型）">
+                  <span data-icon="refresh" data-icon-class="icon"></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="announce">
+              <span data-icon="megaphone" data-icon-class="icon"></span>
+              <div class="announce-body">
+                <p class="announce-title">期末周图书馆开放时间调整</p>
+                <p class="announce-text">本周末起主馆延长至 23:00，东区自习室照常 24 小时开放。</p>
+              </div>
+            </div>
+
+            <div class="filterbar">
+              <div class="chips" id="h-chips" role="tablist" aria-label="内容类型"></div>
+              <a class="chip-link" id="h-single-link" href="#" data-toast="打开模块目录（保留现有单页）">
+                <span class="single-label">模块单页</span>
+                <span data-icon="arrow-up-right" data-icon-class="icon"></span>
+              </a>
+            </div>
+
+            <div class="feed-section-head">
+              <h2 class="feed-section-title">全站最新</h2>
+              <span class="feed-section-sub" id="h-count">共 20 条</span>
+            </div>
+
+            <div class="h-grid" id="h-grid"></div>
+
+            <div class="feed-foot" id="h-foot">
+              <button class="more-btn" type="button" id="h-more" hidden>加载更多</button>
+            </div>
+          </section>
+
+          <aside class="h-rail" id="h-rail" aria-label="校园热榜"></aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <nav id="proto-m-nav" class="m-nav"></nav>
+
+  <script src="assets/proto.js"></script>
+  <script src="assets/feed.js"></script>
+  <script>
+    (function () {
+      const P = window.Proto;
+      const F = window.Feed;
+      const filters = [
+        ['all', '全部'],
+        ['post', '帖子'],
+        ['product', '市场'],
+        ['lost', '失物'],
+        ['rating', '评分'],
+      ];
+      const singleLinks = {
+        all: ['模块单页', '打开模块目录（保留现有单页）'],
+        post: ['发帖墙', '进入发帖墙单页（保留现有）'],
+        product: ['交易市场', '进入交易市场单页（保留现有）'],
+        lost: ['失物招领', '进入失物招领单页（保留现有）'],
+        rating: ['评分榜', '进入评分榜单页（保留现有）'],
+      };
+
+      let active = 'all';
+      let visible = 12;
+
+      const chipsEl = document.getElementById('h-chips');
+      const gridEl = document.getElementById('h-grid');
+      const moreBtn = document.getElementById('h-more');
+      const countEl = document.getElementById('h-count');
+      const singleLink = document.getElementById('h-single-link');
+
+      function author(name) {
+        return `<span class="meta-author">${P.avatar('xs')}<span>${name}</span></span>`;
+      }
+
+      function card(item) {
+        let headRight = '';
+        let title = P.itemTitle(item);
+        let excerpt = '';
+        let footLeft = '';
+        let footRight = '';
+
+        if (item.type === 'post') {
+          headRight = `<span class="h-time">${item.time}</span>`;
+          excerpt = item.excerpt;
+          footLeft = author(item.author);
+          footRight = `<span class="meta-reply">${P.icon('message-circle')}<span>${item.comments}</span></span><span class="meta-stat">${P.icon('heart')}<span>${item.likes}</span></span>`;
+        } else if (item.type === 'product') {
+          headRight = `${P.productBadge(item)}<span class="h-time">${item.time}</span>`;
+          excerpt = item.desc;
+          footLeft = author(item.author);
+          footRight = `<span class="meta-price">${P.formatPrice(item)}${item.negotiable ? '<small>可议</small>' : ''}</span>`;
+        } else if (item.type === 'lost') {
+          headRight = `${P.lostBadge(item)}`;
+          excerpt = `${item.location} · ${item.desc}`;
+          footLeft = author(item.author);
+          footRight = `<span class="meta-stat">${P.icon('clock')}<span>${item.eventTime}</span></span>`;
+        } else {
+          headRight = `<span class="badge cat">${item.category}</span>`;
+          title = item.name;
+          excerpt = `“${item.excerpt}”`;
+          footLeft = `<span class="meta-muted">锐评 · ${item.reviewer}</span>`;
+          footRight = `<span class="meta-muted">${item.count} 人</span><span class="h-score">${item.score.toFixed(1)}<small>/10</small></span>`;
+        }
+
+        return `<article class="h-card" role="link" tabindex="0" data-toast="${P.itemToast(item)}">
+          <div class="h-head">
+            ${F.barTag(item.type)}
+            <span class="h-head-right">${headRight}</span>
+          </div>
+          <h2 class="h-title">${title}</h2>
+          <p class="h-excerpt">${excerpt}</p>
+          <div class="h-foot">
+            ${footLeft}
+            <span class="meta-right">${footRight}</span>
+          </div>
+        </article>`;
+      }
+
+      function renderChips() {
+        chipsEl.innerHTML = filters
+          .map(
+            ([key, label]) => `<button
+              class="chip${active === key ? ' active' : ''}"
+              type="button"
+              role="tab"
+              aria-selected="${active === key}"
+              data-filter="${key}"
+            >${label}<span class="chip-count">${P.DATA.count(key)}</span></button>`,
+          )
+          .join('');
+      }
+
+      function render() {
+        renderChips();
+        const all = P.DATA.byType(active);
+        const shown = all.slice(0, visible);
+        gridEl.innerHTML = shown.map(card).join('');
+        countEl.textContent = `共 ${all.length} 条`;
+        const remaining = all.length - shown.length;
+        moreBtn.hidden = remaining <= 0;
+        moreBtn.textContent = remaining > 0 ? `加载更多（剩余 ${remaining} 条）` : '加载更多';
+
+        const [label, tip] = singleLinks[active];
+        singleLink.querySelector('.single-label').textContent = label;
+        singleLink.setAttribute('data-toast', tip);
+      }
+
+      chipsEl.addEventListener('click', (event) => {
+        const btn = event.target.closest('[data-filter]');
+        if (!btn) return;
+        const next = btn.getAttribute('data-filter');
+        if (next === active) return;
+        active = next;
+        visible = 12;
+        render();
+      });
+
+      moreBtn.addEventListener('click', () => {
+        visible += 8;
+        render();
+      });
+
+      document.getElementById('h-rail').innerHTML = F.railHTML();
+      render();
+    })();
+  </script>
+</body>
+</html>

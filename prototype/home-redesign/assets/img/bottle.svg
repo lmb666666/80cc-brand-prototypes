@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="体育馆看台遗落的白色水杯">
+  <rect width="800" height="600" fill="#E3E9E2"/>
+  <rect y="446" width="800" height="154" fill="#C9A57F"/>
+  <ellipse cx="400" cy="486" rx="170" ry="28" fill="#8E4522" opacity=".16"/>
+  <g>
+    <rect x="306" y="200" width="188" height="264" rx="42" fill="#FBF5E8"/>
+    <rect x="306" y="200" width="188" height="84" rx="42" fill="#1F5A45"/>
+    <rect x="340" y="140" width="120" height="72" rx="18" fill="#1F5A45"/>
+    <rect x="370" y="118" width="60" height="34" rx="14" fill="#C96B3B"/>
+    <path d="M340 260v176" stroke="#E5DAC7" stroke-width="10" opacity=".8"/>
+    <circle cx="428" cy="344" r="42" fill="#D8E6DD"/>
+    <path d="m428 316 8 18 20 3-14 14 3 20-17-9-17 9 3-20-14-14 20-3Z" fill="#1F5A45"/>
+    <path d="M494 316c40 10 42 74 0 86" fill="none" stroke="#1F5A45" stroke-width="14" stroke-linecap="round"/>
+  </g>
+  <g fill="#7FA998">
+    <circle cx="160" cy="170" r="10"/>
+    <circle cx="642" cy="222" r="14"/>
+    <circle cx="688" cy="136" r="8"/>
+    <circle cx="132" cy="368" r="12"/>
+  </g>
+  <path d="M118 462h160" stroke="#8E4522" stroke-width="8" stroke-linecap="round" opacity=".3"/>
+</svg>

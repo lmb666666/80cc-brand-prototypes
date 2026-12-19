@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>80CC · A 方案头部 5 个变体</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/index.css">
+  <link rel="stylesheet" href="assets/heads.css">
+</head>
+<body class="scheme-index">
+  <div class="idx">
+    <header class="idx-top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M14.4 0H33.6A14.4 14.4 0 0 1 48 14.4V44.16A3.84 3.84 0 0 1 44.16 48H14.4A14.4 14.4 0 0 1 0 33.6V14.4A14.4 14.4 0 0 1 14.4 0Z" fill="var(--logo-bg)"/>
+          <path d="M35.52 48L48 35.52V48Z" fill="var(--logo-fold)"/>
+          <text x="24" y="31" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif" font-size="22.1" font-weight="900" letter-spacing="-1.4" fill="var(--logo-fg)">80</text>
+        </svg>
+      </span>
+      <span class="brand-wordmark">80CC</span>
+      <span class="idx-top-note">A 方案 · 头部设计变体 · 2026-12-19</span>
+    </header>
+
+    <nav class="idx-jump" aria-label="页面导航">
+      <span class="idx-jump-label">头部变体</span>
+      <a href="#head-v1">V1 编辑报头</a>
+      <a href="#head-v2">V2 日历报头</a>
+      <a href="#head-v3">V3 青苔横幅</a>
+      <a href="#head-v4">V4 便签索引</a>
+      <a href="#head-v5">V5 极简紧凑</a>
+      <span class="idx-jump-spacer"></span>
+      <a href="#compare">横向对比</a>
+      <a href="scheme-a.html">A 完整页</a>
+      <a href="index.html">← 初版总览</a>
+    </nav>
+
+    <section class="idx-hero">
+      <p class="idx-eyebrow">A SCHEME · HEADER EXPLORATION</p>
+      <h1>A 方案的头部，<br>5 种气质你选一个。</h1>
+      <p class="idx-lede">
+        内容流完全不变：单列混合卡片、<strong>头像 + 作者昵称 + 模块徽标</strong>、右栏速览，以及筛选与加载更多都保持一致；只替换顶部 head 区域的构图与气质。五套都保留<strong>四个模块一步直达单页</strong>和公告条，双端响应式与深浅色同步。
+      </p>
+    </section>
+
+    <main>
+      <section class="idx-scheme" id="head-v1">
+        <div class="idx-scheme-head">
+          <span class="idx-letter v1" aria-hidden="true"><span>V1</span></span>
+          <div class="idx-scheme-title">
+            <h2>编辑报头</h2>
+            <p>日期行 + 大标题 + 四格模块速览条 + 独立公告条，克制、耐看</p>
+          </div>
+          <a class="idx-open" href="head-v1.html" target="_blank" rel="noopener">
+            打开完整原型<span data-icon="arrow-up-right" data-icon-class="icon"></span>
+          </a>
+        </div>
+        <div class="idx-scheme-body">
+          <div class="idx-copy">
+            <div class="idx-point">
+              <h3>结构</h3>
+              <p>日期与「今日动态」小标签作眉题，大标题落在暖纸底上；桌面右侧接一条四格模块速览（发帖墙 / 交易市场 / 失物招领 / 评分榜，各带数量），移动端落在标题下方；公告独立成一条浅绿细条。</p>
+            </div>
+            <div class="idx-point">
+              <h3>气质与取舍</h3>
+              <p><strong>气质：</strong>编辑感、克制、最接近内容社区首页；标题与内容关系最直接。</p>
+              <p><strong>取舍：</strong>没有大色块或图形记忆点，靠排版与留白取胜；模块速览条仍占一条横向空间。</p>
+            </div>
+            <div class="idx-tags">
+              <span class="idx-tag">最稳</span>
+              <span class="idx-tag">编辑感</span>
+              <span class="idx-tag">不抢内容</span>
+            </div>
+          </div>
+          <div class="idx-previews">
+            <figure class="idx-shot">
+              <div class="idx-frame mobile">
+                <iframe src="head-v1.html" title="V1 编辑报头 移动端预览" loading="lazy" scrolling="no"></iframe>
+              </div>
+              <figcaption><span class="dot"></span>移动端 · 390px</figcaption>
+            </figure>
+            <figure class="idx-shot">
+              <div class="idx-frame desktop">
+                <iframe src="head-v1.html" title="V1 编辑报头 桌面端预览" loading="lazy" scrolling="no"></iframe>
+              </div>
+              <figcaption><span class="dot"></span>桌面端 · 1440px 布局</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="idx-scheme" id="head-v2">
+        <div class="idx-scheme-head">
+          <span class="idx-letter v2" aria-hidden="true"><span>V2</span></span>
+          <div class="idx-scheme-title">
+            <h2>日历报头</h2>
+            <p>左侧撕历日期牌 + 标题；桌面右侧 2×2 模块文字链接；有校园日报感</p>
+          </div>
+          <a class="idx-open" href="head-v2.html" target="_blank" rel="noopener">
+            打开完整原型<span data-icon="arrow-up-right" data-icon-class="icon"></span>
+          </a>
+        </div>
+        <div class="idx-scheme-body">
+          <div class="idx-copy">
+            <div class="idx-point">
+              <h3>结构</h3>
+              <p>左侧是「12 月 / 19 / 周六」撕历小牌（品牌绿顶条 + 大数字），右侧是标题与说明；模块入口不用色块条，改成轻量的 2×2 文字链接（图标 + 名称 + 数量），窄屏也是 2×2；下方公告条与筛选条。</p>
+            </div>
+            <div class="idx-point">
+              <h3>气质与取舍</h3>
+              <p><strong>气质：</strong>有「今天校园」的日记感与日期记忆点，比 V1 更有情绪但不喧哗。</p>
+              <p><strong>取舍：</strong>日期牌固定占宽；换日期样式需跟着数据走；整体高度与 V1 接近。</p>
+            </div>
+            <div class="idx-tags">
+              <span class="idx-tag">日期记忆点</span>
+              <span class="idx-tag">校园日报感</span>
+              <span class="idx-tag">轻量</span>
+            </div>
+          </div>
+          <div class="idx-previews">
+            <figure class="idx-shot">
+              <div class="idx-frame mobile">
+                <iframe src="head-v2.html" title="V2 日历报头 移动端预览" loading="lazy" scrolling="no"></iframe>
+              </div>
+              <figcaption><span class="dot"></span>移动端 · 390px</figcaption>
+            </figure>
+            <figure class="idx-shot">
+              <div class="idx-frame desktop">
+                <iframe src="head-v2.html" title="V2 日历报头 桌面端预览" loading="lazy" scrolling="no"></iframe>
+              </div>
+              <figcaption><span class="dot"></span>桌面端 · 1440px 布局</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="idx-scheme" id="head-v3">
+        <div class="idx-scheme-head">
+          <span class="idx-letter v3" aria-hidden="true"><span>V3</span></span>
+          <div class="idx-scheme-title">
+            <h2>青苔横幅</h2>
+            <p>整块深青苔绿横幅 + 米白文字 + 折角便签水印，品牌感最强</p>
+          </div>
+          <a class="idx-open" href="head-v3.html" target="_blank" rel="noopener">
+            打开完整原型<span data-icon="arrow-up-right" data-icon-class="icon"></span>
+          </a>
+        </div>
+        <div class="idx-scheme-body">
+          <div class="idx-copy">
+            <div class="idx-point">
+              <h3>结构</h3>
+              <p>标题、日期、说明落在深青苔绿横幅内（米白文字，橙色小点），右侧/下方放四个半透明模块磁贴，背后有很浅的折角便签水印；公告条与筛选条在横幅外保持浅色。</p>
+            </div>
+            <div class="idx-point">
+              <h3>气质与取舍</h3>
+              <p><strong>气质：</strong>最像一个正式品牌门户的 banner，登录后第一眼就有 80CC 的青苔识别度。</p>
+              <p><strong>取舍：</strong>大块深绿突破了「深绿只用于主操作/选中」的克制规范；深色模式需换成深苔绿；头部高度最高。</p>
+            </div>
+            <div class="idx-tags">
+              <span class="idx-tag">品牌最强</span>
+              <span class="idx-tag">门户感</span>
+              <span class="idx-tag">头部偏高</span>
+            </div>
+          </div>
+          <div class="idx-previews">
+            <figure class="idx-shot">
+              <div class="idx-frame mobile">
+                <iframe src="head-v3.html" title="V3 青苔横幅 移动端预览" loading="lazy" scrolling="no"></iframe>
+              </div>
+              <figcaption><span class="dot"></span>移动端 · 390px</figcaption>
+            </figure>
+            <figure class="idx-shot">
+              <div class="idx-frame desktop">
+                <iframe src="head-v3.html" title="V3 青苔横幅 桌面端预览" loading="lazy" scrolling="no"></iframe>
+              </div>
+              <figcaption><span class="dot"></span>桌面端 · 1440px 布局</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="idx-scheme" id="head-v4">
+        <div class="idx-scheme-head">
+          <span class="idx-letter v4" aria-hidden="true"><span>V4</span></span>
+          <div class="idx-scheme-title">
+            <h2>便签索引</h2>
+            <p>浅苔纸卡片 + 左侧青绿装订线；右侧四行「模块 ····· 数量」索引，最贴折角便签品牌</p>
+          </div>
+          <a class="idx-open" href="head-v4.html" target="_blank" rel="noopener">
+            打开完整原型<span data-icon="arrow-up-right" data-icon-class="icon"></span>
+          </a>
+        </div>
+        <div class="idx-scheme-body">
+          <div class="idx-copy">
+            <div class="idx-point">
+              <h3>结构</h3>
+              <p>头部是一张浅苔色的便签卡：左侧一根青绿装订线压边，放日期、标题与说明；桌面右侧像便签目录一样列出四行「图标 + 模块名 ····· 数量 + 箭头」；移动端收成 2×2 小卡；公告条与筛选条在卡片外。</p>
+            </div>
+            <div class="idx-point">
+              <h3>气质与取舍</h3>
+              <p><strong>气质：</strong>最贴合 80CC 的折角便签与「手帐 / 索引」叙事，温暖有细节，又不像 V3 那样占大色块。</p>
+              <p><strong>取舍：</strong>比 V1 多一层容器与边框；需要保证浅苔底在深色模式下不显脏。</p>
+            </div>
+            <div class="idx-tags">
+              <span class="idx-tag">品牌 + 实用</span>
+              <span class="idx-tag">便签叙事</span>
+              <span class="idx-tag">手帐感</span>
+            </div>
+          </div>
+          <div class="idx-previews">
+            <figure class="idx-shot">
+              <div class="idx-frame mobile">
+                <iframe src="head-v4.html" title="V4 便签索引 移动端预览" loading="lazy" scrolling="no"></iframe>
+              </div>
+              <figcaption><span class="dot"></span>移动端 · 390px</figcaption>
+            </figure>
+            <figure class="idx-shot">
+              <div class="idx-frame desktop">
+                <iframe src="head-v4.html" title="V4 便签索引 桌面端预览" loading="lazy" scrolling="no"></iframe>
+              </div>
+              <figcaption><span class="dot"></span>桌面端 · 1440px 布局</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="idx-scheme" id="head-v5">
+        <div class="idx-scheme-head">
+          <span class="idx-letter v5" aria-hidden="true"><span>V5</span></span>
+          <div class="idx-scheme-title">
+            <h2>极简紧凑条</h2>
+            <p>一行标题 + 日期，一行四个模块文字链接，一条细公告；头部最矮、内容最早出现</p>
+          </div>
+          <a class="idx-open" href="head-v5.html" target="_blank" rel="noopener">
+            打开完整原型<span data-icon="arrow-up-right" data-icon-class="icon"></span>
+          </a>
+        </div>
+        <div class="idx-scheme-body">
+          <div class="idx-copy">
+            <div class="idx-point">
+              <h3>结构</h3>
+              <p>没有大头部：标题与日期同一行，桌面把四个模块文字链接放在右侧、移动端放下一行（四等分带分隔线）；公告压成 34px 细条；筛选条紧接，首屏几乎直接进内容。</p>
+            </div>
+            <div class="idx-point">
+              <h3>气质与取舍</h3>
+              <p><strong>气质：</strong>像贴吧、工具站，效率优先，内容露出最快。</p>
+              <p><strong>取舍：</strong>品牌感与仪式感最弱；如果后续有活动/运营位，会缺少可承载的头部空间。</p>
+            </div>
+            <div class="idx-tags">
+              <span class="idx-tag">头部最矮</span>
+              <span class="idx-tag">内容露出最快</span>
+              <span class="idx-tag">效率优先</span>
+            </div>
+          </div>
+          <div class="idx-previews">
+            <figure class="idx-shot">
+              <div class="idx-frame mobile">
+                <iframe src="head-v5.html" title="V5 极简紧凑条 移动端预览" loading="lazy" scrolling="no"></iframe>
+              </div>
+              <figcaption><span class="dot"></span>移动端 · 390px</figcaption>
+            </figure>
+            <figure class="idx-shot">
+              <div class="idx-frame desktop">
+                <iframe src="head-v5.html" title="V5 极简紧凑条 桌面端预览" loading="lazy" scrolling="no"></iframe>
+              </div>
+              <figcaption><span class="dot"></span>桌面端 · 1440px 布局</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="idx-section" id="compare">
+        <div class="idx-section-head">
+          <h2>5 个头部横向对比</h2>
+          <p>内容流完全相同，差别只在顶部区域的气质与占用。</p>
+        </div>
+        <div class="idx-table-wrap">
+          <table class="idx-table">
+            <thead>
+              <tr>
+                <th>维度</th>
+                <th>V1 编辑报头</th>
+                <th>V2 日历报头</th>
+                <th>V3 青苔横幅</th>
+                <th>V4 便签索引</th>
+                <th>V5 极简紧凑条</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>整体气质</td>
+                <td class="best">克制、编辑感、耐看</td>
+                <td>校园日报感、有日期记忆</td>
+                <td>品牌门户、识别度最强</td>
+                <td class="best">便签 / 手帐叙事、温暖</td>
+                <td>贴吧 / 工具站、效率优先</td>
+              </tr>
+              <tr>
+                <td>移动端头部高度</td>
+                <td>中</td>
+                <td>中</td>
+                <td>最高</td>
+                <td>中</td>
+                <td class="best">最矮</td>
+              </tr>
+              <tr>
+                <td>品牌识别度</td>
+                <td>中</td>
+                <td>中高</td>
+                <td class="best">最强</td>
+                <td class="best">高</td>
+                <td>弱</td>
+              </tr>
+              <tr>
+                <td>模块单页入口</td>
+                <td>四格速览条</td>
+                <td>2×2 文字链接</td>
+                <td>横幅内四格磁贴</td>
+                <td>桌面目录索引 / 移动 2×2 小卡</td>
+                <td>一行四个文字链接</td>
+              </tr>
+              <tr>
+                <td>首屏内容露出</td>
+                <td>中</td>
+                <td>中</td>
+                <td>稍慢</td>
+                <td>中</td>
+                <td class="best">最快</td>
+              </tr>
+              <tr>
+                <td>最适合</td>
+                <td>不想出错、长期耐看</td>
+                <td>想有“今天校园”的日期感</td>
+                <td>想第一眼强化 80CC 品牌</td>
+                <td class="best">品牌与实用兼顾</td>
+                <td>最看重信息密度</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="idx-section" id="notes">
+        <div class="idx-section-head">
+          <h2>建议与落地说明</h2>
+          <p>你选定后再把对应头部同步到其他混合流方案并落到真实代码。</p>
+        </div>
+        <div class="idx-recommend">
+          <div class="idx-card recommend">
+            <p class="idx-card-eyebrow">我的排序</p>
+            <h2>优先看 V4 便签索引 / V2 日历报头，最稳是 V1</h2>
+            <p>
+              上一版头部的问题是元素都挤在一个白卡片里、缺少明确气质。V4 把「折角便签」品牌语言做成了可用的页面结构，V2 用日期牌建立校园日报记忆点；两者都比普通标题栏更有识别度，又不挡内容。V1 最克制；V3 适合想强化门户感；V5 适合只看效率。
+            </p>
+            <ul>
+              <li><strong>想最贴品牌、仍保持轻量：</strong>V4 便签索引。</li>
+              <li><strong>想有校园日常感与日期记忆点：</strong>V2 日历报头。</li>
+              <li><strong>想稳妥、编辑感：</strong>V1 编辑报头。</li>
+              <li><strong>想要最强品牌门户：</strong>V3 青苔横幅。</li>
+              <li><strong>想最快进内容、头部几乎无感：</strong>V5 极简紧凑条。</li>
+            </ul>
+          </div>
+          <div class="idx-card">
+            <p class="idx-card-eyebrow">说明</p>
+            <h2>五套共同前提</h2>
+            <ul>
+              <li>只更换顶部 head；筛选条、单列混合卡片、作者头像/昵称、模块徽标、右栏速览与加载更多完全一致。</li>
+              <li>四模块速览/链接都可一步进入对应模块单页；公告条都可点。</li>
+              <li>移动端 375 / 390、平板 768、桌面 1024 / 1440 均已检查；深浅色同步适配。</li>
+              <li>静态原型、模拟数据，不接后端；确定后同步更新 docs 与真实实现。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="idx-foot">
+      <span>80CC · A 方案头部变体 V1–V5 · 2026-12-19</span>
+      <span>仅评审用，不参与构建；确定方向后再按 docs/ 契约落地</span>
+    </footer>
+  </div>
+
+  <script src="assets/proto.js"></script>
+</body>
+</html>

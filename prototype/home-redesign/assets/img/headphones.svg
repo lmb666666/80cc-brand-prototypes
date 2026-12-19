@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="九成新蓝牙耳机">
+  <rect width="800" height="600" fill="#DEE7E0"/>
+  <circle cx="400" cy="300" r="232" fill="#F8F2E6"/>
+  <path d="M248 330v-54c0-86 68-150 152-150s152 64 152 150v54" fill="none" stroke="#1F5A45" stroke-width="38" stroke-linecap="round"/>
+  <rect x="196" y="288" width="112" height="176" rx="54" fill="#1F5A45"/>
+  <rect x="492" y="288" width="112" height="176" rx="54" fill="#1F5A45"/>
+  <rect x="228" y="320" width="48" height="112" rx="24" fill="#7FA998"/>
+  <rect x="524" y="320" width="48" height="112" rx="24" fill="#7FA998"/>
+  <circle cx="292" cy="376" r="10" fill="#C96B3B"/>
+  <circle cx="508" cy="376" r="10" fill="#C96B3B"/>
+  <path d="M400 480c0 34 20 52 52 52s52-18 52-52" fill="none" stroke="#C96B3B" stroke-width="12" stroke-linecap="round"/>
+  <g fill="#BFD3C4">
+    <circle cx="130" cy="138" r="12"/>
+    <circle cx="676" cy="188" r="9"/>
+    <circle cx="118" cy="474" r="8"/>
+    <circle cx="690" cy="454" r="13"/>
+  </g>
+</svg>

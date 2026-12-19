@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>方案 G · 焦点热帖 + 混合流 · 80CC 首页重构</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/schemes.css">
+  <link rel="stylesheet" href="assets/feed.css">
+</head>
+<body data-scheme="g">
+  <header id="proto-d-header" class="d-header"></header>
+  <header id="proto-m-header" class="m-header"></header>
+
+  <div class="shell">
+    <aside id="proto-d-sidebar" class="d-sidebar"></aside>
+
+    <main class="page">
+      <div class="page-inner">
+        <div class="g-layout">
+          <section class="g-main" aria-label="焦点热帖与全站混合流">
+            <div class="home-head">
+              <div>
+                <p class="home-eyebrow">12 月 19 日 · 周六</p>
+                <h1 class="home-title">校园广场</h1>
+                <p class="home-sub">今日热帖领读，下面是全站最新</p>
+              </div>
+              <div class="home-head-actions">
+                <button class="icon-btn" type="button" aria-label="刷新" data-toast="已刷新（原型）">
+                  <span data-icon="refresh" data-icon-class="icon"></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="announce">
+              <span data-icon="megaphone" data-icon-class="icon"></span>
+              <div class="announce-body">
+                <p class="announce-title">期末周图书馆开放时间调整</p>
+                <p class="announce-text">本周末起主馆延长至 23:00，东区自习室照常 24 小时开放。</p>
+              </div>
+            </div>
+
+            <article
+              class="g-feature"
+              role="link"
+              tabindex="0"
+              data-toast="打开帖子详情：#2「图书馆四楼靠窗的位置今天很空」"
+            >
+              <div class="g-feature-media">
+                <img src="assets/img/library.svg" alt="">
+                <span class="g-feature-badge">今日聚焦</span>
+              </div>
+              <div class="g-feature-body">
+                <div class="g-feature-eyebrow">
+                  <button class="bar-tag t-post" type="button" data-toast="进入发帖墙单页（保留现有）">
+                    <span data-icon="messages" data-icon-class="icon"></span><span>发帖墙</span>
+                  </button>
+                  <span class="g-feature-time">2 小时前</span>
+                </div>
+                <h2 class="g-feature-title">图书馆四楼靠窗的位置今天很空</h2>
+                <p class="g-feature-excerpt">
+                  下午两点后人会多一点，想安静自习可以早点来。插座也够用，靠窗一排几乎全空。
+                </p>
+                <div class="g-feature-foot">
+                  <span class="meta-author">
+                    <span class="avatar xs" aria-hidden="true">
+                      <span data-icon="user-round" data-icon-class="icon"></span>
+                    </span>
+                    <span>林小满</span>
+                  </span>
+                  <span class="meta-right">
+                    <span class="meta-reply">
+                      <span data-icon="message-circle" data-icon-class="icon"></span>
+                      <span>5 回复</span>
+                    </span>
+                    <span class="meta-stat">
+                      <span data-icon="heart" data-icon-class="icon"></span>
+                      <span>12</span>
+                    </span>
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <div class="filterbar">
+              <div class="chips" id="g-chips" role="tablist" aria-label="内容类型"></div>
+              <a class="chip-link" id="g-single-link" href="#" data-toast="打开模块目录（保留现有单页）">
+                <span class="single-label">模块单页</span>
+                <span data-icon="arrow-up-right" data-icon-class="icon"></span>
+              </a>
+            </div>
+
+            <div class="g-feed" id="g-feed"></div>
+
+            <div class="feed-foot" id="g-foot">
+              <button class="more-btn" type="button" id="g-more" hidden>加载更多</button>
+            </div>
+          </section>
+
+          <aside class="g-rail" id="g-rail" aria-label="校园热榜"></aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <nav id="proto-m-nav" class="m-nav"></nav>
+
+  <script src="assets/proto.js"></script>
+  <script src="assets/feed.js"></script>
+  <script>
+    (function () {
+      const P = window.Proto;
+      const F = window.Feed;
+      const filters = [
+        ['all', '全部'],
+        ['post', '帖子'],
+        ['product', '市场'],
+        ['lost', '失物'],
+        ['rating', '评分'],
+      ];
+      const singleLinks = {
+        all: ['模块单页', '打开模块目录（保留现有单页）'],
+        post: ['发帖墙', '进入发帖墙单页（保留现有）'],
+        product: ['交易市场', '进入交易市场单页（保留现有）'],
+        lost: ['失物招领', '进入失物招领单页（保留现有）'],
+        rating: ['评分榜', '进入评分榜单页（保留现有）'],
+      };
+
+      let active = 'all';
+      let visible = 8;
+      const featuredPostId = 2;
+
+      const chipsEl = document.getElementById('g-chips');
+      const feedEl = document.getElementById('g-feed');
+      const moreBtn = document.getElementById('g-more');
+      const singleLink = document.getElementById('g-single-link');
+
+      function itemsFor(key) {
+        return P.DATA.byType(key).filter(
+          (item) => !(item.type === 'post' && item.id === featuredPostId),
+        );
+      }
+
+      function renderChips() {
+        chipsEl.innerHTML = filters
+          .map(
+            ([key, label]) => `<button
+              class="chip${active === key ? ' active' : ''}"
+              type="button"
+              role="tab"
+              aria-selected="${active === key}"
+              data-filter="${key}"
+            >${label}<span class="chip-count">${itemsFor(key).length}</span></button>`,
+          )
+          .join('');
+      }
+
+      function render() {
+        renderChips();
+        const all = itemsFor(active);
+        const shown = all.slice(0, visible);
+        feedEl.innerHTML = shown.map((item) => F.threadRow(item)).join('');
+        const remaining = all.length - shown.length;
+        moreBtn.hidden = remaining <= 0;
+        moreBtn.textContent = remaining > 0 ? `加载更多（剩余 ${remaining} 条）` : '加载更多';
+
+        const [label, tip] = singleLinks[active];
+        singleLink.querySelector('.single-label').textContent = label;
+        singleLink.setAttribute('data-toast', tip);
+      }
+
+      chipsEl.addEventListener('click', (event) => {
+        const btn = event.target.closest('[data-filter]');
+        if (!btn) return;
+        const next = btn.getAttribute('data-filter');
+        if (next === active) return;
+        active = next;
+        visible = 8;
+        render();
+      });
+
+      moreBtn.addEventListener('click', () => {
+        visible += 8;
+        render();
+      });
+
+      document.getElementById('g-rail').innerHTML = F.railHTML();
+      render();
+    })();
+  </script>
+</body>
+</html>

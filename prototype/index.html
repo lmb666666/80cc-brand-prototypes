@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>80CC · UI 视觉方案原型</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f1e8;
+      --card: #fffcf5;
+      --fg: #1b2a24;
+      --fg-2: #3c4a43;
+      --muted: #636a62;
+      --border: #e1dccf;
+      --secondary: #ede9df;
+      --brand: #1f5a45;
+      --brand-soft: #d8e6dd;
+      --highlight: #c96b3b;
+      --highlight-soft: #f5e2d6;
+      --highlight-ink: #8e4522;
+      --success: #166534;
+      --success-soft: #e4f1e8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 36px 24px 64px; }
+    .top { display: flex; align-items: center; gap: 10px; margin-bottom: 34px; }
+    .mark {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--brand); color: #fffcf5;
+      font-size: 15px; font-weight: 900; letter-spacing: -1px;
+    }
+    .top a { margin-left: auto; color: var(--muted); font-size: 12px; }
+    .top a:hover { color: var(--brand); }
+    .eyebrow { color: var(--highlight-ink); font-size: 10.5px; font-weight: 700; letter-spacing: .11em; }
+    h1 { margin: 7px 0 0; font-size: clamp(28px, 4vw, 40px); line-height: 1.15; font-weight: 800; letter-spacing: -.045em; }
+    .lead { max-width: 720px; margin: 10px 0 0; color: var(--fg-2); font-size: 13.5px; line-height: 1.75; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+    .card {
+      display: flex; flex-direction: column; gap: 10px;
+      padding: 18px; border: 1px solid var(--border); border-radius: 18px; background: var(--card);
+      transition: border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+    }
+    .card:hover { border-color: var(--brand); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(20,40,32,.06); }
+    .card-top { display: flex; align-items: center; gap: 8px; }
+    .card h2 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -.02em; }
+    .badge { margin-left: auto; display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 6px; background: var(--secondary); color: var(--muted); font-size: 10.5px; font-weight: 700; white-space: nowrap; }
+    .badge.review { background: var(--highlight-soft); color: var(--highlight-ink); }
+    .badge.done { background: var(--success-soft); color: var(--success); }
+    .card p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.65; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
+    .links a { display: inline-flex; align-items: center; height: 34px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--fg); font-size: 12px; font-weight: 600; }
+    .links a:hover { border-color: var(--brand); color: var(--brand); }
+    .links a.primary { background: var(--brand); border-color: var(--brand); color: #fffcf5; }
+    .links a.primary:hover { background: #174736; color: #fffcf5; }
+    .foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 30px; color: var(--muted); font-size: 11px; }
+    @media (max-width: 700px) {
+      .wrap { padding: 22px 14px 44px; }
+      .grid { grid-template-columns: 1fr; gap: 11px; margin-top: 20px; }
+      .card { padding: 15px; border-radius: 16px; }
+      .foot { flex-direction: column; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top">
+      <span class="mark">80</span>
+      <strong>80CC · UI 视觉原型</strong>
+      <a href="../index.html">品牌原型首页 →</a>
+    </div>
+
+    <p class="eyebrow">UI REDESIGN PROTOTYPES · 2026-12</p>
+    <h1>80CC UI 方案原型</h1>
+    <p class="lead">青苔 MOSS 视觉迭代的静态可点击原型。评审中的页面可分别选择桌面端 / 移动端方案并复制选型文本；已选型页面保留供对照。</p>
+
+    <div class="grid">
+      <article class="card">
+        <div class="card-top">
+          <h2>发布中心与二级发布页</h2>
+          <span class="badge review">评审中</span>
+        </div>
+        <p>发布中心 + 发帖 / 出售求购 / 失物招领 / 申请评分对象：A 纸页手帐、B 侧栏工作台、C 分步向导、D 便签面板。</p>
+        <div class="links">
+          <a class="primary" href="publish-redesign/index.html">预览 4 套方案</a>
+          <a href="publish-redesign/selector.html">方案选择器</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h2>账号与设置页</h2>
+          <span class="badge review">评审中</span>
+        </div>
+        <p>账号与设置一页 4 套结构：A 分组清单、B 账户中心、C 侧栏导航、D 卡片面板，桌面 / 移动分开选。</p>
+        <div class="links">
+          <a class="primary" href="account-settings-redesign/index.html">预览 4 套方案</a>
+          <a href="account-settings-redesign/selector.html">方案选择器</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h2>帖子评论区</h2>
+          <span class="badge done">已选 C · 对话气泡</span>
+        </div>
+        <p>极简清单 / 讨论串 / 对话气泡 / 双列卡片 4 套方案；最终 C 对话气泡（含图标胶囊回复与举报）已落地真实前端。</p>
+        <div class="links">
+          <a class="primary" href="comment-redesign/index.html">预览方案</a>
+          <a href="comment-redesign/selector.html">方案选择器</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h2>内容打开页</h2>
+          <span class="badge done">已选 A · 四类方案</span>
+        </div>
+        <p>帖子纸页长文、商品左图右信息、失物招领启事、评分仪表盘；联系方式改为详情直出。含 4 类 × 8 套历史方案。</p>
+        <div class="links">
+          <a class="primary" href="detail-redesign/index.html">预览方案</a>
+          <a href="detail-redesign/selector.html">方案选择器</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h2>信息卡片</h2>
+          <span class="badge done">已选型落地</span>
+        </div>
+        <p>帖子 P1、商品 M4 / M2、失物 LC / L2、评分 R4 变色刻度；含全部历史方案与选择器。</p>
+        <div class="links">
+          <a class="primary" href="card-redesign/index.html">预览方案</a>
+          <a href="card-redesign/selector.html">方案选择器</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h2>首页综合展示</h2>
+          <span class="badge done">已选 D2 · 频道头</span>
+        </div>
+        <p>首页混合流与频道头重构，含 A–D 初版、E–H 贴吧式混合流与 D1–D10 成熟产品头部探索。</p>
+        <div class="links">
+          <a class="primary" href="home-redesign/index.html">预览方案</a>
+          <a href="home-redesign/designs.html">方案总览</a>
+        </div>
+      </article>
+    </div>
+
+    <footer class="foot">
+      <span>80CC · UI 视觉原型</span>
+      <span>静态原型，仅评审用；数据为模拟，不接后端</span>
+    </footer>
+  </main>
+</body>
+</html>

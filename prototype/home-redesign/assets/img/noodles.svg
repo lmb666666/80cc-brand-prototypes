@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="食堂番茄牛腩面">
+  <rect width="800" height="600" fill="#F0E4D4"/>
+  <rect y="400" width="800" height="200" fill="#D8AE86"/>
+  <rect y="400" width="800" height="10" fill="#8E4522" opacity=".28"/>
+  <path d="M112 440c54-34 120-34 172 0M560 440c46-30 100-30 144 0" fill="none" stroke="#C99B70" stroke-width="10" stroke-linecap="round" opacity=".65"/>
+  <g>
+    <path d="M230 330h340c0 122-70 190-170 190S230 452 230 330Z" fill="#FBF5E8"/>
+    <path d="M230 330h340c0 26-4 48-10 68H240c-6-20-10-42-10-68Z" fill="#1F5A45" opacity=".9"/>
+    <ellipse cx="400" cy="336" rx="150" ry="32" fill="#D97B4C"/>
+    <path d="M284 334c24-20 52-20 76 0s52 20 76 0 52-20 76 0" fill="none" stroke="#F6D9A8" stroke-width="13" stroke-linecap="round"/>
+    <path d="M304 344c22-16 46-16 68 0s46 16 70 0 44-14 62-4" fill="none" stroke="#F0C984" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="342" cy="328" r="20" fill="#8E4522"/>
+    <circle cx="430" cy="320" r="22" fill="#B45E35"/>
+    <circle cx="484" cy="338" r="18" fill="#8E4522"/>
+    <path d="M378 316c8-12 22-18 36-16-2 14-12 24-26 26Z" fill="#4E7E69"/>
+    <path d="M404 312c14-8 30-6 40 4-12 10-28 12-40 6Z" fill="#7FA998"/>
+  </g>
+  <g fill="none" stroke="#FBF5E8" stroke-width="12" stroke-linecap="round" opacity=".85">
+    <path d="M332 250c-18-28 18-42 0-72"/>
+    <path d="M400 236c-18-28 18-46 0-76"/>
+    <path d="M468 250c-18-28 18-42 0-72"/>
+  </g>
+  <path d="M560 178 660 108" stroke="#8E4522" stroke-width="12" stroke-linecap="round"/>
+  <path d="M582 202 682 132" stroke="#C96B3B" stroke-width="12" stroke-linecap="round"/>
+  <rect x="112" y="356" width="94" height="58" rx="10" fill="#FBF5E8"/>
+  <path d="M136 384h46" stroke="#1F5A45" stroke-width="8" stroke-linecap="round"/>
+</svg>

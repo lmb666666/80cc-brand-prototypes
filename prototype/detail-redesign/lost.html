@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>80CC · 失物招领详情方案</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../home-redesign/assets/base.css">
+  <link rel="stylesheet" href="assets/detail.css">
+</head>
+<body class="dv-body" data-detail-type="lost">
+  <main class="dv-page">
+    <header class="dv-top">
+      <a class="dv-brand" href="index.html" aria-label="内容打开页方案总览">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M14.4 0H33.6A14.4 14.4 0 0 1 48 14.4V44.16A3.84 3.84 0 0 1 44.16 48H14.4A14.4 14.4 0 0 1 0 33.6V14.4A14.4 14.4 0 0 1 14.4 0Z" fill="var(--logo-bg)"/>
+          <path d="M35.52 48L48 35.52V48Z" fill="var(--logo-fold)"/>
+          <text x="24" y="31" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif" font-size="22.1" font-weight="900" letter-spacing="-1.4" fill="var(--logo-fg)">80</text>
+        </svg>
+        <span class="brand-wordmark">80CC</span>
+      </a>
+      <span class="dv-top-note">内容打开页视觉提案 · 2026-12-19</span>
+      <nav class="dv-nav" aria-label="方案页面">
+        <a href="posts.html" class="">帖子</a><a href="products.html" class="">商品</a><a href="lost.html" class="is-active" aria-current="page">失物招领</a><a href="ratings.html" class="">评分对象</a>
+        <a href="selector.html" class="dv-nav-pick">方案选择器</a>
+      </nav>
+      <div class="dv-top-actions">
+        <button type="button" class="dv-theme-btn" data-theme-toggle aria-label="切换主题"></button>
+      </div>
+    </header>
+
+    <section class="dv-hero">
+      <p class="dv-eyebrow" id="dv-eyebrow"></p>
+      <h1 id="dv-title"></h1>
+      <p id="dv-desc"></p>
+      <div class="dv-controls">
+        <div class="dv-platform" role="group" aria-label="预览平台">
+          <button type="button" data-platform-opt="desktop" class="is-active" aria-pressed="true">桌面 1180</button>
+          <button type="button" data-platform-opt="mobile" aria-pressed="false">手机 390</button>
+        </div>
+        <span class="dv-controls-hint" id="dv-platform-hint">桌面端 · 1180px 画框</span>
+      </div>
+      <div class="dv-schemes" id="dv-schemes" role="group" aria-label="方案选择"></div>
+      <div class="dv-points" id="dv-points"></div>
+    </section>
+
+    <section class="dv-stage" aria-label="当前方案预览">
+      <div class="dv-frame" id="dv-frame" data-platform="desktop"></div>
+    </section>
+
+    <footer class="dv-foot">
+      <span>80CC · 内容打开页视觉提案</span>
+      <span>仅评审用，不参与构建；模拟数据，点击可预览交互</span>
+    </footer>
+  </main>
+
+  <script src="assets/detail.js"></script>
+  <script src="assets/shell.js"></script>
+  <script src="assets/page.js"></script>
+</body>
+</html>
