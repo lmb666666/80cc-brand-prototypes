@@ -1668,29 +1668,6 @@ html.dark .lp-e-note--lost {
   right: 10px;
 }
 
-.lp-e-brand-foot {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 9px;
-  padding-top: 16px;
-  border-top: 1px solid color-mix(in srgb, var(--brand) 16%, transparent);
-  color: var(--fg-2);
-  font-size: 11px;
-  line-height: 1.5;
-  letter-spacing: 0.03em;
-}
-
-.lp-e-brand-foot i {
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: var(--highlight);
-  opacity: 0.85;
-}
-
 .lp-e-panel {
   position: relative;
   display: flex;
@@ -1813,8 +1790,7 @@ html.dark .lp-e-note--lost {
   line-height: 1.65;
 }
 
-.lp-e.lp-mobile .lp-e-notes,
-.lp-e.lp-mobile .lp-e-brand-foot {
+.lp-e.lp-mobile .lp-e-notes {
   display: none;
 }
 

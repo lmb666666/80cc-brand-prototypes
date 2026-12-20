@@ -424,9 +424,6 @@
             </article>
           </div>
         </div>
-        <div class="lp-e-brand-foot">
-          <span>发帖墙</span><i></i><span>交易市场</span><i></i><span>失物招领</span><i></i><span>评分榜</span>
-        </div>
       </section>
       <section class="lp-e-panel">
         <div class="lp-e-form">
