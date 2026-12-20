@@ -383,10 +383,10 @@
           <div class="lp-e-notes" aria-hidden="true">
             <article class="lp-e-note lp-e-note--post">
               <span class="lp-e-note-tag">发帖墙</span>
-              <strong>学校附近哪家理发不踩雷</strong>
-              <p>不想办卡，剪短一点就行。</p>
+              <strong>西区校园网是不是又崩了</strong>
+              <p>一下午连不上。</p>
               <footer><span>小林</span><i></i><span>2 小时前</span></footer>
-              <span class="lp-e-note-emoji">💇</span>
+              <span class="lp-e-note-emoji">📶</span>
             </article>
             <article class="lp-e-note lp-e-note--market">
               <span class="lp-e-note-tag is-market">交易市场</span>
