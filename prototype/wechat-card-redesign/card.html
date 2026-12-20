@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>80CC 微信 Bot 卡片 · 1440 原图</title>
+    <link rel="stylesheet" href="assets/tokens.css" />
+    <link rel="stylesheet" href="assets/cards.css" />
+    <link rel="stylesheet" href="assets/pages.css" />
+  </head>
+  <body class="wc-standalone-body">
+    <div class="wc-standalone" id="card"></div>
+    <script src="assets/cards.js"></script>
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var schemes = window.WCCards.SCHEMES.map(function (item) { return item.key; });
+        var types = window.WCCards.TYPES.map(function (item) { return item.key; });
+        var scheme = schemes.indexOf(params.get('scheme')) >= 0 ? params.get('scheme') : 'a';
+        var type = types.indexOf(params.get('type')) >= 0 ? params.get('type') : 'post';
+        document.getElementById('card').innerHTML = window.WCCards.renderCard(scheme, type);
+      })();
+    </script>
+  </body>
+</html>

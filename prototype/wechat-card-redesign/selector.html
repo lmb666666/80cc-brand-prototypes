@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>微信 Bot 图片卡片 · 方案选择器 · 80CC</title>
+    <link rel="stylesheet" href="assets/tokens.css" />
+    <link rel="stylesheet" href="assets/cards.css" />
+    <link rel="stylesheet" href="assets/pages.css" />
+  </head>
+  <body class="pv-body">
+    <div class="pv-page">
+      <header class="pv-top">
+        <a class="pv-brand" href="index.html">
+          <span id="brand-mark" aria-hidden="true"></span>
+          <span class="pv-brand-word">80CC</span>
+        </a>
+        <span class="pv-top-note">方案选择器</span>
+        <nav class="pv-nav" aria-label="原型导航">
+          <a href="index.html">方案总览</a>
+          <a class="is-active" href="selector.html">方案选择器</a>
+        </nav>
+      </header>
+
+      <section class="pv-intro">
+        <div class="pv-eyebrow">WECHAT BOT · CARD PICKER</div>
+        <h1>挑一套微信图片卡片方案</h1>
+        <p class="pv-lead">
+          左边选择视觉方案，右侧切换 <strong>手机聊天 / 桌面聊天 / 1440 原图</strong> 和卡片类型。选好后复制底部记录发给我。
+        </p>
+      </section>
+
+      <div class="pk-layout">
+        <aside class="pk-panel pk-schemes" aria-label="方案列表">
+          <div class="pk-panel-head">
+            <h2>视觉方案</h2>
+            <span>4 套</span>
+          </div>
+          <div id="scheme-options"></div>
+          <p class="pk-tip">
+            手机和桌面共用同一张 1440px 图片，切换场景只改变预览大小。
+          </p>
+        </aside>
+
+        <div class="pk-main">
+          <section class="pk-panel pk-toolbar" aria-label="预览控制">
+            <div class="pk-toolbar-top">
+              <div class="pk-selected-title">
+                <h2 id="selected-title"></h2>
+                <p id="selected-desc"></p>
+              </div>
+              <div class="pk-context" id="context-options" role="group" aria-label="预览场景"></div>
+            </div>
+            <div class="pk-types" id="type-options" role="group" aria-label="卡片类型"></div>
+            <div class="pk-toolbar-foot">
+              <span>所有类型均已按同一方案排好版</span>
+              <a id="open-standalone" href="card.html?scheme=a&type=post" target="_blank" rel="noopener">打开 1440 原图 ↗</a>
+            </div>
+          </section>
+
+          <section class="pk-stage" id="stage" aria-label="卡片预览" aria-live="polite"></section>
+        </div>
+      </div>
+
+      <section class="pk-panel pk-summary" aria-label="选型记录">
+        <div class="pk-summary-head">
+          <div>
+            <h2>选型记录</h2>
+            <p>复制后直接发给我；也可以在链接里带上 <code>?scheme=a&amp;type=post&amp;mode=phone</code>。</p>
+          </div>
+          <button type="button" class="pv-btn pv-btn--primary" id="copy-button">复制选型</button>
+        </div>
+        <textarea class="pk-output" id="summary-output" readonly aria-label="选型记录"></textarea>
+      </section>
+
+      <footer class="pv-foot">
+        <span>静态原型，不代表已接入真实 Bot 渲染</span>
+        <span>更新日期 2026-12-20</span>
+      </footer>
+    </div>
+
+    <div class="pk-toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="assets/cards.js"></script>
+    <script src="assets/viewer.js"></script>
+    <script>
+      document.getElementById('brand-mark').innerHTML = window.WCCards.brandMark();
+    </script>
+    <script src="assets/selector.js"></script>
+  </body>
+</html>

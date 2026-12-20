@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>微信 Bot 图片卡片 · 方案总览 · 80CC</title>
+    <link rel="stylesheet" href="assets/tokens.css" />
+    <link rel="stylesheet" href="assets/cards.css" />
+    <link rel="stylesheet" href="assets/pages.css" />
+  </head>
+  <body class="pv-body">
+    <div class="pv-page">
+      <header class="pv-top">
+        <a class="pv-brand" href="index.html">
+          <span id="brand-mark" aria-hidden="true"></span>
+          <span class="pv-brand-word">80CC</span>
+        </a>
+        <span class="pv-top-note">微信 Bot 图片卡片改版</span>
+        <nav class="pv-nav" aria-label="原型导航">
+          <a class="is-active" href="index.html">方案总览</a>
+          <a href="selector.html">方案选择器</a>
+        </nav>
+      </header>
+
+      <section class="pv-intro">
+        <div class="pv-eyebrow">80CC · WECHAT BOT CARD REDESIGN</div>
+        <h1>微信 Bot 图片卡片，4 套视觉方案</h1>
+        <p class="pv-lead">
+          沿用网站的青苔配色、字体层级与卡片语言，重新安排作者、正文、图片、信息与评论的阅读顺序。四套方案各自完整覆盖 <strong>帖子 / 商品 / 失物 / 评分榜 / 评分动态 / 菜单</strong>，可在选择器里切换卡片类型与手机聊天场景查看。
+        </p>
+        <div class="pv-note">输出固定为 1440px 浅色 JPEG；手机与桌面收到的是同一张图，下方聊天预览仅用于判断实际阅读大小。</div>
+      </section>
+
+      <main>
+        <section class="pv-grid" id="scheme-grid" aria-label="四套方案"></section>
+
+        <section class="pv-matrix" aria-labelledby="matrix-title">
+          <h2 id="matrix-title">怎么选</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>方案</th>
+                <th>视觉结构</th>
+                <th>更适合</th>
+                <th>取舍</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-body"></tbody>
+          </table>
+        </section>
+      </main>
+
+      <footer class="pv-foot">
+        <span>静态原型，不代表已接入真实 Bot 渲染</span>
+        <span>青苔暖纸 #F4F1E8 · 深青绿 #1F5A45 · 柿橙 #C96B3B</span>
+      </footer>
+    </div>
+
+    <script src="assets/cards.js"></script>
+    <script src="assets/viewer.js"></script>
+    <script>
+      document.getElementById('brand-mark').innerHTML = window.WCCards.brandMark();
+    </script>
+    <script src="assets/index.js"></script>
+  </body>
+</html>

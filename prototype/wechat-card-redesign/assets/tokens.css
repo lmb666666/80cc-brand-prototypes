@@ -1,0 +1,57 @@
+:root {
+  color-scheme: light;
+  --paper: #f4f1e8;
+  --card: #fffcf5;
+  --ink: #1b2a24;
+  --ink-2: #3c4a43;
+  --muted: #636a62;
+  --faint: #8a8f87;
+  --line: #e1dccf;
+  --line-strong: #cfc8b8;
+  --secondary: #ede9df;
+  --brand: #1f5a45;
+  --brand-soft: #d8e6dd;
+  --brand-wash: #eaf2e6;
+  --orange: #c96b3b;
+  --orange-soft: #f5e2d6;
+  --orange-ink: #8e4522;
+  --danger: #b91c1c;
+  --danger-soft: #f9e7e7;
+  --success: #166534;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial,
+    "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: #e7e2d7;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
