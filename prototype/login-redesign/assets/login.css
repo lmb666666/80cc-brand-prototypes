@@ -1,0 +1,1230 @@
+/* ============================================================
+   80CC · 登录 / 注册页视觉方案原型
+   复用 home-redesign/base.css 的青苔 MOSS tokens
+   A 极简居中 / B 品牌分栏 / C 单流程渐进 / D 底部面板
+   ============================================================ */
+
+.lp-app {
+  --lp-input-h: 46px;
+  --lp-control-radius: 12px;
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 760px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.lp-app *,
+.lp-app *::before,
+.lp-app *::after {
+  box-sizing: border-box;
+}
+
+.lp-app button,
+.lp-app input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(.lp-app) button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* ---------- 通用元素 ---------- */
+
+.lp-mark {
+  display: block;
+  flex: none;
+  width: 30px;
+  height: 30px;
+}
+
+.lp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.lp-brand-word {
+  color: var(--fg);
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.lp-heading h1 {
+  margin: 0;
+  color: var(--fg);
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.04em;
+}
+
+.lp-heading p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.lp-heading strong {
+  color: var(--fg-2);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 标签 */
+
+.lp-tabs {
+  display: flex;
+}
+
+.lp-tabs--segmented {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: 2px;
+  margin-top: 22px;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--secondary);
+}
+
+.lp-tabs--segmented button {
+  height: 38px;
+  padding: 0 6px;
+  border-radius: 9px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background var(--fast) var(--ease), color var(--fast) var(--ease), box-shadow var(--fast) var(--ease);
+}
+
+.lp-tabs--segmented button:hover {
+  color: var(--fg);
+}
+
+.lp-tabs--segmented button.is-active {
+  background: var(--card);
+  color: var(--fg);
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(27, 42, 36, 0.08), 0 0 0 1px rgba(27, 42, 36, 0.03);
+}
+
+html.dark .lp-tabs--segmented button.is-active {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.lp-tabs--underline {
+  gap: 24px;
+  margin-top: 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.lp-tabs--underline button {
+  position: relative;
+  padding: 0 0 11px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: color var(--fast) var(--ease);
+}
+
+.lp-tabs--underline button::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: transparent;
+  transition: background var(--fast) var(--ease);
+}
+
+.lp-tabs--underline button:hover {
+  color: var(--fg);
+}
+
+.lp-tabs--underline button.is-active {
+  color: var(--fg);
+  font-weight: 700;
+}
+
+.lp-tabs--underline button.is-active::after {
+  background: var(--brand);
+}
+
+/* 面板切换 */
+
+.lp-tab-panels {
+  margin-top: 18px;
+}
+
+.lp-panel {
+  min-width: 0;
+}
+
+.lp-panel form,
+.lp-sms-step form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lp-panel > .lp-register-link {
+  margin-top: 14px;
+}
+
+.lp-a[data-tab="sms"] .lp-panel[data-panel="password"],
+.lp-a[data-tab="password"] .lp-panel[data-panel="sms"],
+.lp-b[data-tab="password"] .lp-panel[data-panel="sms"],
+.lp-b[data-tab="sms"] .lp-panel[data-panel="password"],
+.lp-d[data-tab="sms"] .lp-panel[data-panel="password"],
+.lp-d[data-tab="password"] .lp-panel[data-panel="sms"] {
+  display: none;
+}
+
+.lp-sms-step[data-sms-step="code"] {
+  display: none;
+}
+
+.lp-app[data-sms-step="code"] .lp-sms-step[data-sms-step="phone"] {
+  display: none;
+}
+
+.lp-app[data-sms-step="code"] .lp-sms-step[data-sms-step="code"] {
+  display: block;
+}
+
+/* 表单 */
+
+.lp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.lp-field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 18px;
+}
+
+.lp-field label {
+  color: var(--fg-2);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.lp-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.lp-input-wrap input {
+  width: 100%;
+  height: var(--lp-input-h);
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--lp-control-radius);
+  outline: none;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 14px;
+  line-height: 1.4;
+  transition: border-color var(--fast) var(--ease), box-shadow var(--fast) var(--ease), background var(--fast) var(--ease);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.lp-input-wrap input::placeholder {
+  color: var(--faint);
+  letter-spacing: 0;
+  opacity: 0.85;
+}
+
+.lp-input-wrap input:hover {
+  border-color: var(--border-strong);
+}
+
+.lp-input-wrap input:focus {
+  border-color: var(--brand);
+  background: var(--card);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 14%, transparent);
+}
+
+.lp-input-wrap:has(.lp-eye) input {
+  padding-right: 44px;
+}
+
+.lp-field.is-code input {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.26em;
+}
+
+.lp-field.is-code input::placeholder {
+  letter-spacing: 0;
+}
+
+.lp-eye {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  color: var(--muted);
+  transform: translateY(-50%);
+  transition: color var(--fast) var(--ease), background var(--fast) var(--ease);
+}
+
+.lp-eye:hover {
+  background: var(--secondary);
+  color: var(--fg);
+}
+
+.lp-inline-input input {
+  padding-right: 116px;
+}
+
+.lp-inline-code {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 8px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translateY(-50%);
+  transition: background var(--fast) var(--ease), opacity var(--fast) var(--ease);
+}
+
+.lp-inline-code:hover:not(:disabled) {
+  background: var(--brand-soft-2);
+}
+
+.lp-inline-code:disabled {
+  cursor: default;
+  opacity: 0.62;
+}
+
+/* 按钮与链接 */
+
+.lp-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 46px;
+  padding: 0 16px;
+  border-radius: var(--lp-control-radius);
+  background: var(--brand);
+  color: var(--brand-fg);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  transition: background var(--fast) var(--ease), transform 100ms var(--ease);
+}
+
+.lp-primary:hover {
+  background: var(--brand-hover);
+}
+
+.lp-primary:active {
+  transform: translateY(1px);
+}
+
+.lp-primary svg {
+  flex: none;
+  transition: transform var(--fast) var(--ease);
+}
+
+.lp-primary:hover svg {
+  transform: translateX(2px);
+}
+
+.lp-app button:focus-visible,
+.lp-app input:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.lp-input-wrap input:focus-visible {
+  outline: none;
+}
+
+.lp-text-btn {
+  padding: 0;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  transition: color var(--fast) var(--ease);
+}
+
+.lp-text-btn:hover {
+  color: var(--fg);
+}
+
+.lp-text-btn.is-brand,
+.lp-text-btn.is-brand:hover {
+  color: var(--brand);
+}
+
+.lp-link {
+  display: inline;
+  padding: 0;
+  color: var(--brand);
+  font-size: inherit;
+  font-weight: 600;
+  line-height: inherit;
+}
+
+.lp-link:hover {
+  text-decoration: underline;
+}
+
+.lp-register-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  padding: 2px 0 0;
+  color: var(--brand);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  transition: color var(--fast) var(--ease);
+}
+
+.lp-register-link:hover {
+  color: var(--brand-hover);
+}
+
+.lp-register-link svg {
+  flex: none;
+}
+
+.lp-form-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+.lp-form-links.is-single {
+  justify-content: center;
+}
+
+.lp-sent-line {
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.lp-sent-line strong {
+  color: var(--fg-2);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 分割线、第三方登录、协议 */
+
+.lp-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 14px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.lp-divider::before,
+.lp-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.lp-social-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.lp-social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--lp-control-radius);
+  background: var(--card);
+  color: var(--fg-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  transition: border-color var(--fast) var(--ease), color var(--fast) var(--ease), background var(--fast) var(--ease);
+}
+
+.lp-social-btn:hover {
+  border-color: var(--brand);
+  background: color-mix(in srgb, var(--brand-soft) 32%, var(--card));
+  color: var(--fg);
+}
+
+.lp-icon-wechat {
+  color: #1aad19;
+}
+
+.lp-icon-qq {
+  color: #12b7f5;
+}
+
+.lp-mini-social {
+  display: flex;
+  justify-content: center;
+  gap: 26px;
+}
+
+.lp-mini-social-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  transition: color var(--fast) var(--ease);
+}
+
+.lp-mini-social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--fg-2);
+  transition: border-color var(--fast) var(--ease), transform var(--fast) var(--ease), background var(--fast) var(--ease);
+}
+
+.lp-mini-social-btn:hover {
+  color: var(--fg);
+}
+
+.lp-mini-social-btn:hover .lp-mini-social-icon {
+  border-color: var(--brand);
+  background: var(--card);
+  transform: translateY(-1px);
+}
+
+.lp-agreement {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.lp-agreement .lp-link {
+  color: var(--fg-2);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 2px;
+}
+
+.lp-agreement .lp-link:hover {
+  color: var(--brand);
+}
+
+/* Toast */
+
+.lp-toast {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  z-index: 30;
+  max-width: calc(100% - 36px);
+  overflow: hidden;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 8px);
+  transition: opacity 180ms var(--ease), transform 180ms var(--ease);
+}
+
+.lp-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ============================================================
+   A 极简居中 · 参考 GitHub / Vercel / Notion
+   ============================================================ */
+
+.lp-a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 24px 26px;
+}
+
+.lp-a-shell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.lp-a-card {
+  width: 400px;
+  max-width: 100%;
+  padding: 30px 32px 24px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: 0 20px 48px rgba(27, 42, 36, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+html.dark .lp-a-card {
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.lp-a-brand .lp-mark {
+  width: 32px;
+  height: 32px;
+}
+
+.lp-a-card .lp-heading {
+  margin-top: 20px;
+}
+
+.lp-a-card .lp-heading h1 {
+  font-size: 26px;
+}
+
+.lp-a-card .lp-tab-panels {
+  margin-top: 18px;
+}
+
+.lp-page-foot {
+  margin-top: 18px;
+  color: var(--faint);
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+/* A · 移动端：去掉卡片边框，变成整页干净表单 */
+
+.lp-a.lp-mobile {
+  align-items: stretch;
+  justify-content: flex-start;
+  min-height: 780px;
+  padding: 22px 20px 20px;
+}
+
+.lp-a.lp-mobile .lp-a-shell {
+  flex: 1;
+  align-items: stretch;
+}
+
+.lp-a.lp-mobile .lp-a-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  padding: 8px 2px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.lp-a.lp-mobile .lp-a-brand .lp-mark {
+  width: 34px;
+  height: 34px;
+}
+
+.lp-a.lp-mobile .lp-a-card .lp-heading {
+  margin-top: 26px;
+}
+
+.lp-a.lp-mobile .lp-a-card .lp-heading h1 {
+  font-size: 28px;
+}
+
+.lp-a.lp-mobile .lp-tabs--segmented {
+  margin-top: 24px;
+}
+
+.lp-a.lp-mobile .lp-tabs--segmented button {
+  height: 40px;
+}
+
+.lp-a.lp-mobile .lp-tab-panels {
+  margin-top: 20px;
+}
+
+.lp-a.lp-mobile .lp-input-wrap input,
+.lp-a.lp-mobile .lp-primary {
+  height: 48px;
+}
+
+.lp-a.lp-mobile .lp-page-foot {
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+/* ============================================================
+   B 品牌分栏 · 参考 Linear / Stripe
+   ============================================================ */
+
+.lp-b {
+  display: grid;
+  grid-template-columns: 472px minmax(0, 1fr);
+  min-height: 760px;
+  background: var(--card);
+}
+
+.lp-b-brand {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 42px 44px 38px;
+  background: #1f5a45;
+  color: #fffcf5;
+}
+
+html.dark .lp-b-brand {
+  background: #142b23;
+}
+
+.lp-b-brand::after {
+  content: '';
+  position: absolute;
+  right: -140px;
+  bottom: -150px;
+  width: 430px;
+  height: 430px;
+  border: 1px solid rgba(255, 252, 245, 0.1);
+  border-radius: 50%;
+  box-shadow: 0 0 0 46px rgba(255, 252, 245, 0.028), 0 0 0 94px rgba(255, 252, 245, 0.018);
+  pointer-events: none;
+}
+
+.lp-b-brand-top {
+  position: relative;
+  z-index: 1;
+}
+
+.lp-b-brand-top .lp-brand-word {
+  color: #fffcf5;
+}
+
+.lp-b-poster {
+  position: relative;
+  z-index: 1;
+  margin: auto 0;
+  padding: 28px 0;
+}
+
+.lp-b-kicker {
+  margin-bottom: 16px;
+  color: rgba(255, 252, 245, 0.64);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+}
+
+.lp-b-poster h1 {
+  margin: 0;
+  color: #fffcf5;
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.045em;
+}
+
+.lp-b-poster p {
+  margin: 16px 0 0;
+  color: rgba(255, 252, 245, 0.72);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.lp-b-brand-foot {
+  position: relative;
+  z-index: 1;
+  color: rgba(255, 252, 245, 0.52);
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+}
+
+.lp-b-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 44px;
+  background: var(--card);
+}
+
+.lp-b-inner {
+  width: 336px;
+  max-width: 100%;
+}
+
+.lp-b .lp-heading h1 {
+  font-size: 26px;
+}
+
+.lp-b .lp-tab-panels {
+  margin-top: 22px;
+}
+
+/* B · 移动端：品牌页头 + 上浮奶白表单面板 */
+
+.lp-b.lp-mobile {
+  display: flex;
+  flex-direction: column;
+  min-height: 800px;
+  background: var(--card);
+}
+
+.lp-b.lp-mobile .lp-b-brand {
+  flex: none;
+  padding: 22px 22px 46px;
+}
+
+.lp-b.lp-mobile .lp-b-brand .lp-mark {
+  width: 28px;
+  height: 28px;
+}
+
+.lp-b.lp-mobile .lp-b-brand-top .lp-brand-word {
+  font-size: 16px;
+}
+
+.lp-b.lp-mobile .lp-b-poster {
+  margin: 26px 0 0;
+  padding: 0;
+}
+
+.lp-b.lp-mobile .lp-b-kicker {
+  margin-bottom: 8px;
+  font-size: 10px;
+}
+
+.lp-b.lp-mobile .lp-b-poster h1 {
+  font-size: 25px;
+  line-height: 1.3;
+}
+
+.lp-b.lp-mobile .lp-b-poster h1 br {
+  display: none;
+}
+
+.lp-b.lp-mobile .lp-b-poster p {
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.lp-b.lp-mobile .lp-b-brand-foot {
+  display: none;
+}
+
+.lp-b.lp-mobile .lp-b-brand::after {
+  right: -95px;
+  bottom: -120px;
+  width: 230px;
+  height: 230px;
+  box-shadow: 0 0 0 28px rgba(255, 252, 245, 0.028), 0 0 0 58px rgba(255, 252, 245, 0.018);
+}
+
+.lp-b.lp-mobile .lp-b-panel {
+  position: relative;
+  z-index: 2;
+  display: block;
+  flex: 1;
+  margin-top: -26px;
+  padding: 26px 20px 24px;
+  border-radius: 26px 26px 0 0;
+  background: var(--card);
+  box-shadow: 0 -10px 30px rgba(15, 35, 27, 0.1);
+}
+
+.lp-b.lp-mobile .lp-b-inner {
+  width: 100%;
+}
+
+.lp-b.lp-mobile .lp-heading h1 {
+  font-size: 24px;
+}
+
+.lp-b.lp-mobile .lp-tabs--underline {
+  margin-top: 18px;
+}
+
+.lp-b.lp-mobile .lp-tab-panels {
+  margin-top: 18px;
+}
+
+.lp-b.lp-mobile .lp-input-wrap input,
+.lp-b.lp-mobile .lp-primary {
+  height: 48px;
+}
+
+/* ============================================================
+   C 单流程渐进 · 参考 知乎 / 支付宝 / Linear
+   ============================================================ */
+
+.lp-c {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 24px;
+}
+
+.lp-c-inner {
+  width: 352px;
+  max-width: 100%;
+}
+
+.lp-c-brand {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+.lp-c-brand .lp-mark {
+  width: 34px;
+  height: 34px;
+}
+
+.lp-c-brand .lp-brand-word {
+  font-size: 18px;
+}
+
+.lp-c .lp-heading {
+  text-align: center;
+}
+
+.lp-c .lp-heading h1 {
+  font-size: 29px;
+}
+
+.lp-c-step {
+  display: none;
+}
+
+.lp-c[data-step="phone"] .lp-c-step--phone,
+.lp-c[data-step="code"] .lp-c-step--code,
+.lp-c[data-step="password"] .lp-c-step--password {
+  display: block;
+}
+
+.lp-c-step form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.lp-c-step .lp-input-wrap input {
+  height: 48px;
+  background: var(--card);
+}
+
+.lp-c-step .lp-primary {
+  height: 48px;
+}
+
+.lp-c-alt {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+}
+
+.lp-c-alt .lp-text-btn {
+  font-size: 12px;
+}
+
+.lp-c-alt .lp-text-btn:hover {
+  color: var(--brand);
+}
+
+.lp-c .lp-divider {
+  margin: 26px 0 18px;
+}
+
+.lp-c .lp-agreement {
+  margin-top: 24px;
+}
+
+.lp-c .lp-form-links {
+  margin-top: 12px;
+}
+
+/* C · 移动端 */
+
+.lp-c.lp-mobile {
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 780px;
+  padding: 30px 20px 24px;
+}
+
+.lp-c.lp-mobile .lp-c-inner {
+  width: 100%;
+}
+
+.lp-c.lp-mobile .lp-c-brand {
+  margin-bottom: 34px;
+}
+
+.lp-c.lp-mobile .lp-heading h1 {
+  font-size: 28px;
+}
+
+.lp-c.lp-mobile .lp-c-step form {
+  margin-top: 26px;
+}
+
+/* ============================================================
+   D 底部面板 · 参考 小红书 / 微信 / 飞书
+   ============================================================ */
+
+.lp-d {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 456px;
+  min-height: 760px;
+  background: var(--bg);
+}
+
+.lp-d-brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 42px 50px 38px;
+  background: var(--brand-soft);
+  color: var(--fg);
+}
+
+.lp-d-brand-top .lp-brand-word {
+  color: var(--fg);
+}
+
+.lp-d-poster {
+  margin: auto 0;
+  padding: 24px 0;
+}
+
+.lp-d-poster h1 {
+  margin: 0;
+  color: var(--fg);
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+}
+
+.lp-d-poster p {
+  margin: 16px 0 0;
+  color: var(--fg-2);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.lp-d-brand-foot {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+}
+
+.lp-d-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 38px 42px;
+  border-left: 1px solid var(--border);
+  background: var(--card);
+}
+
+.lp-d-form {
+  width: 326px;
+  max-width: 100%;
+}
+
+.lp-d .lp-heading h1 {
+  font-size: 26px;
+}
+
+.lp-d .lp-tab-panels {
+  margin-top: 22px;
+}
+
+/* D · 移动端：浅苔页头 + 底部圆角面板 */
+
+.lp-d.lp-mobile {
+  display: flex;
+  flex-direction: column;
+  min-height: 800px;
+  background: var(--card);
+}
+
+.lp-d.lp-mobile .lp-d-brand {
+  flex: none;
+  padding: 20px 20px 48px;
+  background: var(--brand-soft);
+}
+
+.lp-d.lp-mobile .lp-d-brand .lp-mark {
+  width: 30px;
+  height: 30px;
+}
+
+.lp-d.lp-mobile .lp-d-poster {
+  margin: 22px 0 0;
+  padding: 0;
+}
+
+.lp-d.lp-mobile .lp-d-poster h1 {
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+.lp-d.lp-mobile .lp-d-poster h1 br {
+  display: none;
+}
+
+.lp-d.lp-mobile .lp-d-poster p,
+.lp-d.lp-mobile .lp-d-brand-foot {
+  display: none;
+}
+
+.lp-d.lp-mobile .lp-d-panel {
+  position: relative;
+  z-index: 2;
+  display: block;
+  flex: 1;
+  margin-top: -28px;
+  padding: 24px 20px 24px;
+  border-left: 0;
+  border-radius: 26px 26px 0 0;
+  background: var(--card);
+  box-shadow: 0 -10px 28px rgba(27, 42, 36, 0.08);
+}
+
+.lp-d.lp-mobile .lp-d-form {
+  width: 100%;
+}
+
+.lp-d.lp-mobile .lp-heading h1 {
+  font-size: 24px;
+}
+
+.lp-d.lp-mobile .lp-input-wrap input,
+.lp-d.lp-mobile .lp-primary {
+  height: 48px;
+}
+
+.lp-d.lp-mobile .lp-inline-code {
+  height: 36px;
+  font-size: 11.5px;
+}
+
+/* 选择器页 toast */
+
+.lg-toast {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  z-index: 80;
+  max-width: calc(100vw - 40px);
+  overflow: hidden;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 8px);
+  transition: opacity 180ms var(--ease), transform 180ms var(--ease);
+}
+
+.lg-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* 小屏兜底 */
+
+@media (max-width: 420px) {
+  .lp-tabs--segmented button {
+    font-size: 12px;
+  }
+}
