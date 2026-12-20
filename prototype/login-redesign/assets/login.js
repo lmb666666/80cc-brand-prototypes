@@ -18,8 +18,8 @@
       code: 'B',
       name: '品牌分栏',
       ref: '参考 Linear / Stripe',
-      desc: '左侧深青绿品牌墙只留一句主张，右侧奶白纸面承载窄表单。下划线标签区分密码与验证码，整体更克制、更有呼吸感。',
-      points: ['双栏品牌墙', '奶白窄表单', '下划线标签'],
+      desc: '左侧深青绿品牌墙加入纸页折角与弧线层次，主张文字加暖橙强调；右侧奶白面表单精修 +86 手机号、输入图标、微信 / QQ 图标底与主按钮投影，移动端品牌页头 + 上浮面板。',
+      points: ['深青绿品牌墙', '纸页折角装饰', '输入与按钮精修'],
     },
     {
       key: 'c',
@@ -81,16 +81,22 @@
     if (name === 'shield') {
       return `<svg ${common}><path d="M12 3 5 6v5c0 4.4 2.8 7.6 7 10 4.2-2.4 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>`;
     }
+    if (name === 'lock') {
+      return `<svg ${common}><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></svg>`;
+    }
     return '';
   }
 
-  function field({ id, label, type = 'text', placeholder, autocomplete = '', inputmode = '', maxlength = '', extra = '', wrapClass = '', trailing = '' }) {
+  function field({ id, label, type = 'text', placeholder, autocomplete = '', inputmode = '', maxlength = '', extra = '', wrapClass = '', trailing = '', leading = '', prefix = '' }) {
+    const wrap = `lp-input-wrap${leading ? ' has-leading' : ''}${prefix ? ' has-prefix' : ''}`;
     return `<div class="lp-field ${wrapClass}">
       <div class="lp-field-head">
         <label for="${id}">${label}</label>
         ${extra}
       </div>
-      <div class="lp-input-wrap">
+      <div class="${wrap}">
+        ${prefix ? `<span class="lp-prefix">${prefix}</span>` : ''}
+        ${leading ? `<span class="lp-leading">${leading}</span>` : ''}
         <input id="${id}" type="${type}" placeholder="${placeholder}" ${autocomplete ? `autocomplete="${autocomplete}"` : ''} ${inputmode ? `inputmode="${inputmode}"` : ''} ${maxlength ? `maxlength="${maxlength}"` : ''} />
         ${trailing}
       </div>
@@ -119,8 +125,8 @@
       </div>`;
     }
     return `<div class="lp-social-row">
-      <button type="button" class="lp-social-btn" data-lp-demo="微信登录">${icon('wechat', 19)}<span>微信登录</span></button>
-      <button type="button" class="lp-social-btn" data-lp-demo="QQ 登录">${icon('qq', 19)}<span>QQ 登录</span></button>
+      <button type="button" class="lp-social-btn lp-social-btn--wechat" data-lp-demo="微信登录"><span class="lp-social-icon">${icon('wechat', 19)}</span><span>微信登录</span></button>
+      <button type="button" class="lp-social-btn lp-social-btn--qq" data-lp-demo="QQ 登录"><span class="lp-social-icon">${icon('qq', 19)}</span><span>QQ 登录</span></button>
     </div>`;
   }
 
@@ -128,18 +134,18 @@
     return `<div class="lp-divider"><span>${text}</span></div>`;
   }
 
-  function smsForm(prefix, { defaultTabHint = '' } = {}) {
+  function smsForm(prefix, { enriched = false } = {}) {
     return `<div class="lp-sms-wrap">
       <div class="lp-sms-step" data-sms-step="phone">
         <form data-form="${prefix}-sms-phone" novalidate>
-          ${field({ id: `${prefix}-phone`, label: '手机号', type: 'tel', placeholder: '请输入 11 位手机号', autocomplete: 'tel', inputmode: 'numeric', maxlength: '11' })}
+          ${field({ id: `${prefix}-phone`, label: '手机号', type: 'tel', placeholder: '请输入 11 位手机号', autocomplete: 'tel', inputmode: 'numeric', maxlength: '11', prefix: enriched ? '+86' : '' })}
           <button type="submit" class="lp-primary">获取验证码${icon('arrow', 16)}</button>
         </form>
       </div>
       <div class="lp-sms-step" data-sms-step="code">
         <div class="lp-sent-line">验证码已发送至 <strong data-phone-mask>138****8000</strong></div>
         <form data-form="${prefix}-sms-code" novalidate>
-          ${field({ id: `${prefix}-code`, label: '验证码', type: 'text', placeholder: '请输入 6 位验证码', autocomplete: 'one-time-code', inputmode: 'numeric', maxlength: '6', wrapClass: 'is-code' })}
+          ${field({ id: `${prefix}-code`, label: '验证码', type: 'text', placeholder: '请输入 6 位验证码', autocomplete: 'one-time-code', inputmode: 'numeric', maxlength: '6', wrapClass: 'is-code', leading: enriched ? icon('shield', 18) : '' })}
           <button type="submit" class="lp-primary">登录 / 注册</button>
           <div class="lp-form-links">
             <button type="button" class="lp-text-btn" data-lp-sms-back>修改手机号</button>
@@ -150,9 +156,9 @@
     </div>`;
   }
 
-  function passwordForm(prefix, { register = true } = {}) {
+  function passwordForm(prefix, { register = true, enriched = false } = {}) {
     return `<form data-form="password" novalidate>
-      ${field({ id: `${prefix}-login-phone`, label: '手机号', type: 'tel', placeholder: '请输入 11 位手机号', autocomplete: 'username', inputmode: 'numeric', maxlength: '11' })}
+      ${field({ id: `${prefix}-login-phone`, label: '手机号', type: 'tel', placeholder: '请输入 11 位手机号', autocomplete: 'username', inputmode: 'numeric', maxlength: '11', prefix: enriched ? '+86' : '' })}
       ${field({
         id: `${prefix}-login-password`,
         label: '密码',
@@ -160,6 +166,7 @@
         placeholder: '请输入密码',
         autocomplete: 'current-password',
         maxlength: '32',
+        leading: enriched ? icon('lock', 18) : '',
         extra: '<button type="button" class="lp-text-btn is-brand" data-lp-demo="找回密码">忘记密码？</button>',
         trailing: `<button type="button" class="lp-eye" data-lp-toggle-password aria-label="显示密码" aria-pressed="false">${icon('eye', 18)}</button>`,
       })}
@@ -198,18 +205,37 @@
   function renderB(platform) {
     return `<div class="lp-app lp-b lp-${platform}" data-login-root data-scheme="b" data-platform="${platform}" data-tab="password" data-sms-step="phone">
       <aside class="lp-b-brand">
+        <div class="lp-b-art" aria-hidden="true">
+          <svg class="lp-b-rings" viewBox="0 0 520 520" fill="none">
+            <circle cx="390" cy="390" r="150" stroke="rgba(255,252,245,0.10)" stroke-width="1"/>
+            <circle cx="390" cy="390" r="225" stroke="rgba(255,252,245,0.07)" stroke-width="1"/>
+            <circle cx="390" cy="390" r="300" stroke="rgba(255,252,245,0.045)" stroke-width="1"/>
+            <path d="M390 240a150 150 0 0 1 150 150" stroke="#e69869" stroke-opacity="0.62" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <div class="lp-b-sheet lp-b-sheet--back"></div>
+          <div class="lp-b-sheet lp-b-sheet--front">
+            <div class="lp-b-sheet-head"><span class="lp-b-sheet-avatar"></span><span class="lp-b-sheet-meta"></span></div>
+            <span class="lp-b-sheet-line is-long"></span>
+            <span class="lp-b-sheet-line is-mid"></span>
+            <span class="lp-b-sheet-line is-short"></span>
+            <div class="lp-b-sheet-foot"><span></span><span></span><span></span></div>
+            <span class="lp-b-sheet-fold"></span>
+          </div>
+        </div>
         <div class="lp-b-brand-top">${brandRow(true)}</div>
         <div class="lp-b-poster">
-          <div class="lp-b-kicker">校园社区 · 单校同频</div>
-          <h1>在校园里，<br />遇见同频的人</h1>
+          <div class="lp-b-kicker"><span class="lp-b-kicker-dot"></span>校园社区 · 单校同频</div>
+          <h1>在校园里，<br />遇见<em>同频</em>的人</h1>
           <p>发帖、交易、失物、评分，同一处就够。</p>
         </div>
-        <div class="lp-b-brand-foot">发帖墙 · 交易市场 · 失物招领 · 评分榜</div>
+        <div class="lp-b-brand-foot">
+          <span>发帖墙</span><i></i><span>交易市场</span><i></i><span>失物招领</span><i></i><span>评分榜</span>
+        </div>
       </aside>
       <section class="lp-b-panel">
         <div class="lp-b-inner">
           <div class="lp-heading">
-            <h1>登录 80CC</h1>
+            <h1>登录 <span class="lp-b-h1-mark">80CC</span></h1>
             <p data-lp-sub>使用手机号和密码登录。</p>
           </div>
           <div class="lp-tabs lp-tabs--underline" role="tablist" aria-label="登录方式">
@@ -217,8 +243,8 @@
             <button type="button" role="tab" data-lp-tab="sms" aria-selected="false">验证码登录 / 注册</button>
           </div>
           <div class="lp-tab-panels">
-            <div class="lp-panel" data-panel="password">${passwordForm('b')}</div>
-            <div class="lp-panel" data-panel="sms">${smsForm('b')}</div>
+            <div class="lp-panel" data-panel="password">${passwordForm('b', { enriched: true })}</div>
+            <div class="lp-panel" data-panel="sms">${smsForm('b', { enriched: true })}</div>
           </div>
           ${divider()}
           ${socialButtons()}

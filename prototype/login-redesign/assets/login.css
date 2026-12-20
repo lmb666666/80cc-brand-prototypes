@@ -509,6 +509,13 @@ html.dark .lp-tabs--segmented button.is-active {
   color: var(--fg);
 }
 
+.lp-social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
 .lp-icon-wechat {
   color: #1aad19;
 }
@@ -729,12 +736,12 @@ html.dark .lp-a-card {
 }
 
 /* ============================================================
-   B 品牌分栏 · 参考 Linear / Stripe
+   B 品牌分栏 · 参考 Linear / Stripe（精修）
    ============================================================ */
 
 .lp-b {
   display: grid;
-  grid-template-columns: 472px minmax(0, 1fr);
+  grid-template-columns: 480px minmax(0, 1fr);
   min-height: 760px;
   background: var(--card);
 }
@@ -745,97 +752,451 @@ html.dark .lp-a-card {
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
-  padding: 42px 44px 38px;
-  background: #1f5a45;
+  padding: 42px 46px 36px;
+  background:
+    radial-gradient(120% 90% at 10% 8%, rgba(96, 168, 138, 0.26), transparent 52%),
+    radial-gradient(90% 80% at 100% 100%, rgba(9, 34, 25, 0.48), transparent 66%),
+    #1f5a45;
   color: #fffcf5;
 }
 
 html.dark .lp-b-brand {
-  background: #142b23;
+  background:
+    radial-gradient(120% 90% at 10% 8%, rgba(102, 168, 139, 0.18), transparent 52%),
+    radial-gradient(90% 80% at 100% 100%, rgba(0, 0, 0, 0.36), transparent 66%),
+    #142b23;
 }
 
-.lp-b-brand::after {
-  content: '';
+.lp-b-art {
   position: absolute;
-  right: -140px;
-  bottom: -150px;
-  width: 430px;
-  height: 430px;
-  border: 1px solid rgba(255, 252, 245, 0.1);
-  border-radius: 50%;
-  box-shadow: 0 0 0 46px rgba(255, 252, 245, 0.028), 0 0 0 94px rgba(255, 252, 245, 0.018);
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
   pointer-events: none;
+}
+
+.lp-b-rings {
+  position: absolute;
+  right: -165px;
+  bottom: -175px;
+  width: 580px;
+  height: 580px;
+}
+
+.lp-b-sheet {
+  position: absolute;
+  border-radius: 26px;
+}
+
+.lp-b-sheet--back {
+  right: -18px;
+  bottom: -72px;
+  width: 252px;
+  height: 308px;
+  border: 1px solid rgba(255, 252, 245, 0.11);
+  background: linear-gradient(160deg, rgba(255, 252, 245, 0.08), rgba(255, 252, 245, 0.02));
+  transform: rotate(8deg);
+}
+
+.lp-b-sheet--front {
+  right: -56px;
+  bottom: -44px;
+  width: 238px;
+  height: 294px;
+  overflow: hidden;
+  padding: 24px 22px;
+  border: 1px solid rgba(255, 252, 245, 0.16);
+  background: linear-gradient(155deg, rgba(255, 252, 245, 0.14), rgba(255, 252, 245, 0.035));
+  box-shadow: 0 28px 60px rgba(6, 24, 17, 0.3), inset 0 1px 0 rgba(255, 252, 245, 0.1);
+  transform: rotate(-8deg);
+}
+
+.lp-b-sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 20px;
+}
+
+.lp-b-sheet-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255, 252, 245, 0.16);
+}
+
+.lp-b-sheet-meta {
+  width: 64px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 252, 245, 0.18);
+}
+
+.lp-b-sheet-line {
+  display: block;
+  height: 6px;
+  margin-top: 11px;
+  border-radius: 999px;
+  background: rgba(255, 252, 245, 0.12);
+}
+
+.lp-b-sheet-line.is-long {
+  width: 88%;
+}
+
+.lp-b-sheet-line.is-mid {
+  width: 68%;
+}
+
+.lp-b-sheet-line.is-short {
+  width: 44%;
+}
+
+.lp-b-sheet-foot {
+  display: flex;
+  gap: 6px;
+  margin-top: 24px;
+}
+
+.lp-b-sheet-foot span {
+  width: 22px;
+  height: 16px;
+  border-radius: 6px;
+  background: rgba(255, 252, 245, 0.09);
+}
+
+.lp-b-sheet-fold {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(225deg, rgba(230, 152, 105, 0.82) 0 49%, rgba(230, 152, 105, 0.3) 50% 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
 }
 
 .lp-b-brand-top {
   position: relative;
-  z-index: 1;
+  z-index: 2;
+}
+
+.lp-b-brand-top .lp-brand {
+  gap: 10px;
+}
+
+.lp-b-brand-top .lp-mark {
+  width: 34px;
+  height: 34px;
+  filter: drop-shadow(0 4px 10px rgba(4, 19, 13, 0.25));
 }
 
 .lp-b-brand-top .lp-brand-word {
   color: #fffcf5;
+  font-size: 18px;
 }
 
 .lp-b-poster {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   margin: auto 0;
   padding: 28px 0;
 }
 
 .lp-b-kicker {
-  margin-bottom: 16px;
-  color: rgba(255, 252, 245, 0.64);
-  font-size: 11px;
-  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 5px 12px 5px 9px;
+  border: 1px solid rgba(255, 252, 245, 0.17);
+  border-radius: 999px;
+  background: rgba(255, 252, 245, 0.07);
+  color: rgba(255, 252, 245, 0.82);
+  font-size: 10.5px;
+  font-weight: 600;
   line-height: 1.4;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
+}
+
+.lp-b-kicker-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #e69869;
+  box-shadow: 0 0 0 3px rgba(230, 152, 105, 0.18);
 }
 
 .lp-b-poster h1 {
   margin: 0;
   color: #fffcf5;
-  font-size: 44px;
+  font-size: 47px;
   font-weight: 800;
-  line-height: 1.22;
+  line-height: 1.23;
   letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.lp-b-poster h1 em {
+  color: #f0b48f;
+  font-style: normal;
 }
 
 .lp-b-poster p {
-  margin: 16px 0 0;
+  max-width: 310px;
+  margin: 17px 0 0;
   color: rgba(255, 252, 245, 0.72);
-  font-size: 13px;
-  line-height: 1.7;
+  font-size: 13.5px;
+  line-height: 1.75;
 }
 
 .lp-b-brand-foot {
   position: relative;
-  z-index: 1;
-  color: rgba(255, 252, 245, 0.52);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding-top: 17px;
+  border-top: 1px solid rgba(255, 252, 245, 0.13);
+  color: rgba(255, 252, 245, 0.6);
   font-size: 11px;
   line-height: 1.5;
   letter-spacing: 0.04em;
 }
 
+.lp-b-brand-foot i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(230, 152, 105, 0.85);
+}
+
 .lp-b-panel {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 40px 44px;
-  background: var(--card);
+  background:
+    radial-gradient(70% 52% at 100% 0%, rgba(201, 107, 59, 0.065), transparent 62%),
+    var(--card);
 }
 
 .lp-b-inner {
-  width: 336px;
+  width: 350px;
   max-width: 100%;
 }
 
 .lp-b .lp-heading h1 {
-  font-size: 26px;
+  font-size: 30px;
+  letter-spacing: -0.045em;
+}
+
+.lp-b-h1-mark {
+  color: var(--brand);
+}
+
+.lp-b .lp-heading p {
+  min-height: 20px;
+  margin-top: 9px;
+  font-size: 12.5px;
+}
+
+.lp-b .lp-tabs--underline {
+  gap: 28px;
+  margin-top: 24px;
+}
+
+.lp-b .lp-tabs--underline button {
+  padding-bottom: 12px;
+  font-size: 13px;
 }
 
 .lp-b .lp-tab-panels {
   margin-top: 22px;
+}
+
+.lp-b .lp-field {
+  gap: 8px;
+}
+
+.lp-b .lp-field label {
+  color: var(--fg-2);
+  font-size: 11.5px;
+  letter-spacing: 0.01em;
+}
+
+.lp-b .lp-input-wrap input {
+  height: 48px;
+  border-color: var(--border);
+  background: color-mix(in srgb, var(--bg) 62%, var(--card));
+  font-size: 14px;
+}
+
+.lp-b .lp-input-wrap input:hover {
+  border-color: var(--border-strong);
+}
+
+.lp-b .lp-input-wrap input:focus {
+  border-color: var(--brand);
+  background: var(--card);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 12%, transparent);
+}
+
+.lp-b .lp-input-wrap.has-prefix input {
+  padding-left: 61px;
+}
+
+.lp-b .lp-input-wrap.has-leading input {
+  padding-left: 43px;
+}
+
+.lp-b .lp-prefix {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  padding-right: 10px;
+  border-right: 1px solid var(--border);
+  color: var(--fg-2);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.lp-b .lp-leading {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--faint);
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: color var(--fast) var(--ease);
+}
+
+.lp-b .lp-input-wrap:focus-within .lp-leading {
+  color: var(--brand);
+}
+
+.lp-b .lp-eye {
+  right: 7px;
+  width: 34px;
+  height: 34px;
+}
+
+.lp-b .lp-sent-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 12px;
+  padding: 9px 12px;
+  border: 1px solid color-mix(in srgb, var(--brand) 20%, var(--border));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--brand-soft) 36%, var(--card));
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.lp-b .lp-sent-line strong {
+  color: var(--fg);
+  font-weight: 700;
+}
+
+.lp-b .lp-primary {
+  height: 48px;
+  border-radius: 12px;
+  font-size: 14px;
+  box-shadow: 0 7px 16px rgba(31, 90, 69, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: background var(--fast) var(--ease), transform var(--fast) var(--ease), box-shadow var(--fast) var(--ease);
+}
+
+.lp-b .lp-primary:hover {
+  background: var(--brand-hover);
+  box-shadow: 0 10px 20px rgba(31, 90, 69, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transform: translateY(-1px);
+}
+
+.lp-b .lp-primary:active {
+  transform: translateY(0);
+}
+
+html.dark .lp-b .lp-primary {
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.lp-b .lp-register-link {
+  gap: 5px;
+  margin-top: -1px;
+  font-size: 12px;
+}
+
+.lp-b .lp-divider {
+  margin: 22px 0 15px;
+  color: var(--faint);
+  font-size: 10.5px;
+  letter-spacing: 0.03em;
+}
+
+.lp-b .lp-social-row {
+  gap: 10px;
+}
+
+.lp-b .lp-social-btn {
+  gap: 8px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: 0 1px 2px rgba(27, 42, 36, 0.03);
+  transition: border-color var(--fast) var(--ease), background var(--fast) var(--ease), color var(--fast) var(--ease), transform var(--fast) var(--ease), box-shadow var(--fast) var(--ease);
+}
+
+.lp-b .lp-social-btn:hover {
+  border-color: color-mix(in srgb, var(--brand) 55%, var(--border));
+  background: color-mix(in srgb, var(--brand-soft) 26%, var(--card));
+  box-shadow: 0 4px 12px rgba(27, 42, 36, 0.06);
+  transform: translateY(-1px);
+}
+
+.lp-b .lp-social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+}
+
+.lp-b .lp-social-btn--wechat .lp-social-icon {
+  background: #e6f4e7;
+}
+
+.lp-b .lp-social-btn--qq .lp-social-icon {
+  background: #e4f3fc;
+}
+
+html.dark .lp-b .lp-social-btn--wechat .lp-social-icon {
+  background: rgba(26, 173, 25, 0.14);
+}
+
+html.dark .lp-b .lp-social-btn--qq .lp-social-icon {
+  background: rgba(18, 183, 245, 0.14);
+}
+
+.lp-b .lp-social-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.lp-b .lp-agreement {
+  margin-top: 18px;
+  font-size: 10.8px;
 }
 
 /* B · 移动端：品牌页头 + 上浮奶白表单面板 */
@@ -849,30 +1210,42 @@ html.dark .lp-b-brand {
 
 .lp-b.lp-mobile .lp-b-brand {
   flex: none;
-  padding: 22px 22px 46px;
+  padding: 22px 22px 52px;
+}
+
+.lp-b.lp-mobile .lp-b-art .lp-b-rings {
+  right: -130px;
+  bottom: -175px;
+  width: 330px;
+  height: 330px;
+}
+
+.lp-b.lp-mobile .lp-b-sheet {
+  display: none;
 }
 
 .lp-b.lp-mobile .lp-b-brand .lp-mark {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
 }
 
 .lp-b.lp-mobile .lp-b-brand-top .lp-brand-word {
-  font-size: 16px;
+  font-size: 17px;
 }
 
 .lp-b.lp-mobile .lp-b-poster {
-  margin: 26px 0 0;
+  margin: 24px 0 0;
   padding: 0;
 }
 
 .lp-b.lp-mobile .lp-b-kicker {
-  margin-bottom: 8px;
-  font-size: 10px;
+  margin-bottom: 11px;
+  padding: 4px 10px 4px 8px;
+  font-size: 9.5px;
 }
 
 .lp-b.lp-mobile .lp-b-poster h1 {
-  font-size: 25px;
+  font-size: 27px;
   line-height: 1.3;
 }
 
@@ -889,24 +1262,16 @@ html.dark .lp-b-brand {
   display: none;
 }
 
-.lp-b.lp-mobile .lp-b-brand::after {
-  right: -95px;
-  bottom: -120px;
-  width: 230px;
-  height: 230px;
-  box-shadow: 0 0 0 28px rgba(255, 252, 245, 0.028), 0 0 0 58px rgba(255, 252, 245, 0.018);
-}
-
 .lp-b.lp-mobile .lp-b-panel {
   position: relative;
   z-index: 2;
   display: block;
   flex: 1;
-  margin-top: -26px;
-  padding: 26px 20px 24px;
-  border-radius: 26px 26px 0 0;
+  margin-top: -28px;
+  padding: 28px 20px 26px;
+  border-radius: 28px 28px 0 0;
   background: var(--card);
-  box-shadow: 0 -10px 30px rgba(15, 35, 27, 0.1);
+  box-shadow: 0 -12px 34px rgba(15, 35, 27, 0.14);
 }
 
 .lp-b.lp-mobile .lp-b-inner {
@@ -914,20 +1279,15 @@ html.dark .lp-b-brand {
 }
 
 .lp-b.lp-mobile .lp-heading h1 {
-  font-size: 24px;
+  font-size: 25px;
 }
 
 .lp-b.lp-mobile .lp-tabs--underline {
-  margin-top: 18px;
+  margin-top: 20px;
 }
 
 .lp-b.lp-mobile .lp-tab-panels {
-  margin-top: 18px;
-}
-
-.lp-b.lp-mobile .lp-input-wrap input,
-.lp-b.lp-mobile .lp-primary {
-  height: 48px;
+  margin-top: 20px;
 }
 
 /* ============================================================
