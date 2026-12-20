@@ -378,9 +378,8 @@
         </div>
         <div class="lp-e-brand-top">${brandRow(false)}</div>
         <div class="lp-e-main">
-          <div class="lp-e-kicker"><span class="lp-e-kicker-dot"></span>校园社区 · 单校同频</div>
           <h1>期待与你<em>相遇</em></h1>
-          <p class="lp-e-lead">发帖、交易、失物、评分，校园里的小事都在这里。</p>
+          <p class="lp-e-lead">登录后，看看大家今天发了什么。</p>
           <div class="lp-e-notes" aria-hidden="true">
             <article class="lp-e-note lp-e-note--post">
               <span class="lp-e-note-tag">发帖墙</span>
@@ -389,11 +388,39 @@
               <footer><span>测试用户</span><i></i><span>2 小时前</span></footer>
               <span class="lp-e-note-emoji">📚</span>
             </article>
+            <article class="lp-e-note lp-e-note--market">
+              <span class="lp-e-note-tag is-market">交易市场</span>
+              <div class="lp-e-market-row">
+                <span class="lp-e-note-thumb"></span>
+                <div class="lp-e-market-info">
+                  <strong>九成新台灯</strong>
+                  <span class="lp-e-price">¥8</span>
+                </div>
+              </div>
+              <span class="lp-e-note-emoji">💡</span>
+            </article>
+            <article class="lp-e-note lp-e-note--rating">
+              <span class="lp-e-note-tag">评分榜</span>
+              <div class="lp-e-score"><strong>8.6</strong><span>/ 10</span></div>
+              <b>一食堂</b>
+              <p>食堂餐饮 · 28 人评分</p>
+              <span class="lp-e-note-emoji">🍜</span>
+            </article>
             <article class="lp-e-note lp-e-note--lost">
               <span class="lp-e-note-tag is-lost">失物招领</span>
               <strong>捡到一个黑色水杯</strong>
               <p>操场东侧 · 2 小时前</p>
               <span class="lp-e-note-fold"></span>
+            </article>
+            <article class="lp-e-note lp-e-note--found">
+              <span class="lp-e-note-tag is-lost">失物招领</span>
+              <strong>找到一张校园卡</strong>
+              <p>二食堂门口 · 40 分钟前</p>
+            </article>
+            <article class="lp-e-note lp-e-note--talk">
+              <span class="lp-e-note-tag">发帖墙</span>
+              <strong>求推荐不辣的窗口</strong>
+              <p>二食堂 · 8 分钟前</p>
             </article>
           </div>
         </div>
