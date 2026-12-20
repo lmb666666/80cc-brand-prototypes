@@ -383,10 +383,10 @@
           <div class="lp-e-notes" aria-hidden="true">
             <article class="lp-e-note lp-e-note--post">
               <span class="lp-e-note-tag">发帖墙</span>
-              <strong>图书馆四楼今天很空</strong>
-              <p>下午三点还有位置，插座也够用。</p>
+              <strong>今晚操场有人一起夜跑吗</strong>
+              <p>八点半开始，三公里慢跑。</p>
               <footer><span>测试用户</span><i></i><span>2 小时前</span></footer>
-              <span class="lp-e-note-emoji">📚</span>
+              <span class="lp-e-note-emoji">🏃</span>
             </article>
             <article class="lp-e-note lp-e-note--market">
               <span class="lp-e-note-tag is-market">交易市场</span>
