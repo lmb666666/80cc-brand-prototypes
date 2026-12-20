@@ -6,6 +6,14 @@
 
   const SCHEMES = [
     {
+      key: 'e',
+      code: 'E',
+      name: '融合方案',
+      ref: 'B 品牌分栏 × D 舒适面板 × 当前登录页',
+      desc: '浅苔品牌画布与便签卡片保留校园温度，右侧奶白面板延续现版的密码 / 验证码双标签；验证码同屏内嵌获取按钮，桌面品牌分栏、移动底部上浮面板。',
+      points: ['B 的品牌分栏', 'D 的浅苔舒适', '现版双标签流程'],
+    },
+    {
       key: 'a',
       code: 'A',
       name: '极简居中',
@@ -362,8 +370,74 @@
     </div>`;
   }
 
+  function renderE(platform) {
+    return `<div class="lp-app lp-e lp-${platform}" data-login-root data-scheme="e" data-platform="${platform}" data-tab="password" data-sms-step="phone">
+      <section class="lp-e-brand">
+        <div class="lp-e-art" aria-hidden="true">
+          <span class="lp-e-watermark">80</span>
+        </div>
+        <div class="lp-e-brand-top">${brandRow(false)}</div>
+        <div class="lp-e-main">
+          <div class="lp-e-kicker"><span class="lp-e-kicker-dot"></span>校园社区 · 单校同频</div>
+          <h1>期待与你<em>相遇</em></h1>
+          <p class="lp-e-lead">发帖、交易、失物、评分，校园里的小事都在这里。</p>
+          <div class="lp-e-notes" aria-hidden="true">
+            <article class="lp-e-note lp-e-note--post">
+              <span class="lp-e-note-tag">发帖墙</span>
+              <strong>图书馆四楼今天很空</strong>
+              <p>下午三点还有位置，插座也够用。</p>
+              <footer><span>测试用户</span><i></i><span>2 小时前</span></footer>
+              <span class="lp-e-note-emoji">📚</span>
+            </article>
+            <article class="lp-e-note lp-e-note--lost">
+              <span class="lp-e-note-tag is-lost">失物招领</span>
+              <strong>捡到一个黑色水杯</strong>
+              <p>操场东侧 · 2 小时前</p>
+              <span class="lp-e-note-fold"></span>
+            </article>
+          </div>
+        </div>
+        <div class="lp-e-brand-foot">
+          <span>发帖墙</span><i></i><span>交易市场</span><i></i><span>失物招领</span><i></i><span>评分榜</span>
+        </div>
+      </section>
+      <section class="lp-e-panel">
+        <div class="lp-e-form">
+          <div class="lp-heading">
+            <h1>登录 / 注册</h1>
+            <p data-lp-sub>使用手机号和密码登录。</p>
+          </div>
+          <div class="lp-tabs lp-tabs--segmented lp-e-tabs" role="tablist" aria-label="登录方式">
+            <button type="button" role="tab" class="is-active" data-lp-tab="password" aria-selected="true">密码登录</button>
+            <button type="button" role="tab" data-lp-tab="sms" aria-selected="false">验证码登录 / 注册</button>
+          </div>
+          <div class="lp-tab-panels">
+            <div class="lp-panel" data-panel="password">${passwordForm('e')}</div>
+            <div class="lp-panel" data-panel="sms">
+              <form data-form="e-sms" novalidate>
+                <div class="lp-field">
+                  <div class="lp-field-head"><label for="e-phone">手机号</label></div>
+                  <div class="lp-input-wrap lp-inline-input">
+                    <input id="e-phone" type="tel" placeholder="请输入 11 位手机号" autocomplete="tel" inputmode="numeric" maxlength="11" />
+                    <button type="button" class="lp-inline-code" data-lp-send-code>获取验证码</button>
+                  </div>
+                </div>
+                ${field({ id: 'e-code', label: '验证码', type: 'text', placeholder: '请输入 6 位验证码', autocomplete: 'one-time-code', inputmode: 'numeric', maxlength: '6', wrapClass: 'is-code' })}
+                <button type="submit" class="lp-primary">登录 / 注册</button>
+              </form>
+            </div>
+          </div>
+          ${divider()}
+          ${socialButtons()}
+          ${agreement()}
+        </div>
+      </section>
+      <div class="lp-toast" role="status" aria-live="polite"></div>
+    </div>`;
+  }
+
   function render(scheme, platform) {
-    const renderer = { a: renderA, b: renderB, c: renderC, d: renderD }[scheme] || renderA;
+    const renderer = { a: renderA, b: renderB, c: renderC, d: renderD, e: renderE }[scheme] || renderE;
     return renderer(platform === 'mobile' ? 'mobile' : 'desktop');
   }
 
@@ -396,6 +470,8 @@
         sub.textContent = tab === 'sms' ? '未注册手机号验证后将自动创建账号。' : '使用手机号和密码登录。';
       } else if (scheme === 'd') {
         sub.textContent = tab === 'sms' ? '未注册手机号验证后自动创建账号。' : '使用手机号和密码登录。';
+      } else if (scheme === 'e') {
+        sub.textContent = tab === 'sms' ? '未注册手机号验证后将自动创建账号。' : '使用手机号和密码登录。';
       }
     }
 
@@ -494,7 +570,7 @@
         if (codeInput) codeInput.focus();
         return;
       }
-      if (kind === 'c-code' || kind === 'd-sms' || kind.endsWith('-sms-code')) {
+      if (kind === 'c-code' || kind.endsWith('-sms') || kind.endsWith('-sms-code')) {
         const codeInput = form.querySelector('input[inputmode="numeric"]:not([type="tel"])');
         if (codeInput && !codeInput.value.trim()) {
           showToast('原型演示：请输入 6 位验证码');

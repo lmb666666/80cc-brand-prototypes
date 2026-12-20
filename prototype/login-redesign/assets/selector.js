@@ -14,7 +14,7 @@
     { id: 'login-mobile', platform: 'mobile', platformLabel: '移动端', prefix: 'login-mobile' },
   ];
 
-  const DEFAULTS = { 'login-desktop': 'a', 'login-mobile': 'a' };
+  const DEFAULTS = { 'login-desktop': 'e', 'login-mobile': 'e' };
 
   function load() {
     try {
@@ -103,7 +103,7 @@
       ? '选择桌面端使用的方案（1180px 画框预览）'
       : '选择移动端使用的方案（390px 画框预览）';
     platformTagEl.textContent = slot.platform === 'desktop' ? '桌面端 1180' : '移动端 390';
-    optionsEl.innerHTML = `<div class="pk-option-group"><span>4 套新方案</span><em>参考成熟产品重新设计</em></div>
+    optionsEl.innerHTML = `<div class="pk-option-group"><span>${SCHEMES.length} 套方案 · E 为 B×D×现版融合</span><em>点击选择当前槽位方案</em></div>
       ${SCHEMES.map((scheme) => optionCard(scheme, current)).join('')}`;
   }
 
@@ -166,7 +166,7 @@
     if (action === 'reset') {
       Object.assign(selection, DEFAULTS);
       renderAll();
-      showToast('已重置为默认（全部 A）');
+      showToast('已重置为默认（全部 E）');
     } else if (action === 'copy') {
       const text = outputEl.value;
       const done = () => showToast('已复制方案选型');
