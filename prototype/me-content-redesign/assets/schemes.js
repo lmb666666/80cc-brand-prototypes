@@ -7,7 +7,7 @@
   'use strict';
 
   const D = window.MeContentData;
-  const { IMG_BASE, icon, esc, USER, COUNTS, TABS, POSTS, PRODUCTS, LOST, RATINGS, APPS, LIKES } = D;
+  const { IMG_BASE, icon, esc, COUNTS, TABS, POSTS, PRODUCTS, LOST, RATINGS, APPS, LIKES } = D;
 
   const SCHEMES = [
     {
@@ -190,84 +190,6 @@
       ${meta.desc ? `<p>${esc(meta.desc)}</p>` : ''}
       ${meta.cta ? `<button type="button" class="mc-btn brand" data-action="toast" data-toast="${esc(meta.cta)}（原型演示）">${esc(meta.cta)}</button>` : ''}
     </div>`;
-  }
-
-  /* ============================================================
-     共用页面上下文：我的资料头 / 侧栏
-     ============================================================ */
-
-  function renderAside() {
-    return `<aside class="mc-aside">
-      <div class="mc-aside-cover"><span class="mc-aside-mark">80</span></div>
-      <div class="mc-aside-body">
-        <span class="mc-avatar">${icon('user-round')}</span>
-        <h2>${esc(USER.nickname)}</h2>
-        <p class="mc-id">账号 ID ${esc(USER.id)}</p>
-        <p class="mc-bio">${esc(USER.bio)}</p>
-        <button type="button" class="mc-btn outline full" data-action="toast" data-toast="编辑资料（原型演示）">${icon('pencil')} 编辑资料</button>
-        <div class="mc-stats">
-          <div><b>${USER.stats.posts}</b><span>帖子</span></div>
-          <div><b>${USER.stats.likes_received}</b><span>获赞</span></div>
-          <div><b>${USER.stats.ratings}</b><span>评分</span></div>
-        </div>
-        <div class="mc-links">
-          <button type="button" class="mc-link" data-action="toast" data-toast="打开举报与申诉（原型演示）">
-            <span class="mc-link-ico tone-info">${icon('file-text')}</span>
-            <span>举报与申诉</span>
-            ${icon('chevron-right', 'mc-chev')}
-          </button>
-          <button type="button" class="mc-link" data-action="toast" data-toast="打开处罚记录（原型演示）">
-            <span class="mc-link-ico tone-warning">${icon('shield-alert')}</span>
-            <span>处罚记录</span>
-            ${icon('chevron-right', 'mc-chev')}
-          </button>
-          <button type="button" class="mc-link" data-action="toast" data-toast="打开账号与设置（原型演示）">
-            <span class="mc-link-ico tone-brand">${icon('settings')}</span>
-            <span>账号与设置</span>
-            ${icon('chevron-right', 'mc-chev')}
-          </button>
-        </div>
-        <button type="button" class="mc-logout" data-action="toast" data-toast="退出登录（原型演示）">
-          ${icon('log-out')} 退出登录
-        </button>
-      </div>
-    </aside>`;
-  }
-
-  function renderMobileHeader() {
-    const quick = [
-      { label: '举报与申诉', icon: 'file-text', tone: 'info' },
-      { label: '处罚记录', icon: 'shield-alert', tone: 'warning' },
-      { label: '账号与设置', icon: 'settings', tone: 'brand' },
-      { label: '帮助', icon: 'circle-help', tone: 'danger' },
-    ];
-    return `<div class="mc-mob-cover"><span class="mc-mob-mark">80</span></div>
-    <section class="mc-mob-profile">
-      <div class="mc-mob-top">
-        <span class="mc-avatar">${icon('user-round')}</span>
-        <button type="button" class="mc-btn outline sm" data-action="toast" data-toast="编辑资料（原型演示）">${icon('pencil')} 编辑资料</button>
-      </div>
-      <div class="mc-mob-name">
-        <h1>${esc(USER.nickname)}</h1>
-        <span>账号 ID ${esc(USER.id)}</span>
-      </div>
-      <p class="mc-bio">${esc(USER.bio)}</p>
-      <div class="mc-stats">
-        <div><b>${USER.stats.posts}</b><span>帖子</span></div>
-        <div><b>${USER.stats.likes_received}</b><span>获赞</span></div>
-        <div><b>${USER.stats.ratings}</b><span>评分</span></div>
-      </div>
-    </section>
-    <nav class="mc-mob-quick" aria-label="个人服务">
-      ${quick
-        .map(
-          (item) => `<button type="button" class="mc-quick-item" data-action="toast" data-toast="${esc(item.label)}（原型演示）">
-            <span class="mc-quick-ico tone-${item.tone}">${icon(item.icon)}</span>
-            <span>${esc(item.label)}</span>
-          </button>`,
-        )
-        .join('')}
-    </nav>`;
   }
 
   /* ============================================================
@@ -1125,18 +1047,19 @@
     return renderA(platform, safe);
   }
 
-  function render(schemeKey, platform, state) {
-    const inner = renderScheme(schemeKey, platform, state);
+  function render(profileKey, contentKey, platform, state) {
+    const inner = renderScheme(contentKey, platform, state);
+    const profile = window.MeProfilePrototype.render(profileKey, platform);
     if (platform === 'mobile') {
       return `<div class="mc-root is-mobile">
-        ${renderMobileHeader()}
+        ${profile}
         <div class="mc-mob-content">${inner}</div>
       </div>`;
     }
     return `<div class="mc-root is-desktop">
       <header class="mc-desk-title"><h1>我的</h1></header>
       <div class="mc-desk-grid">
-        ${renderAside()}
+        ${profile}
         <div class="mc-desk-main">${inner}</div>
       </div>
     </div>`;

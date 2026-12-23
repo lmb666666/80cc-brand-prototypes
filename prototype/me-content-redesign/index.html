@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>80CC · 我的内容卡片视觉方案</title>
+  <title>80CC · 我的页视觉方案（资料区 + 内容区）</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../home-redesign/assets/base.css">
   <link rel="stylesheet" href="../detail-redesign/assets/detail.css">
   <link rel="stylesheet" href="assets/me-content.css">
+  <link rel="stylesheet" href="assets/profile.css">
 </head>
 <body class="dv-body">
   <main class="dv-page">
     <header class="dv-top">
-      <a class="dv-brand" href="index.html" aria-label="我的内容卡片方案">
+      <a class="dv-brand" href="index.html" aria-label="我的页方案">
         <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
           <path d="M14.4 0H33.6A14.4 14.4 0 0 1 48 14.4V44.16A3.84 3.84 0 0 1 44.16 48H14.4A14.4 14.4 0 0 1 0 33.6V14.4A14.4 14.4 0 0 1 14.4 0Z" fill="var(--logo-bg)"/>
           <path d="M35.52 48L48 35.52V48Z" fill="var(--logo-fold)"/>
@@ -20,7 +21,7 @@
         </svg>
         <span class="brand-wordmark">80CC</span>
       </a>
-      <span class="dv-top-note">我的内容卡片重构 · 2026-12-23</span>
+      <span class="dv-top-note">我的页视觉重构 · 2026-12-23</span>
       <nav class="dv-nav" aria-label="方案页面">
         <a href="index.html" class="is-active">方案浏览</a>
         <a href="selector.html" class="dv-nav-pick">方案选择器</a>
@@ -31,11 +32,12 @@
     </header>
 
     <section class="dv-hero">
-      <p class="dv-eyebrow">MY CONTENT REDESIGN · 我的内容卡片重构</p>
-      <h1>我的内容 · 4 套方案</h1>
+      <p class="dv-eyebrow">MY PAGE REDESIGN · 我的页视觉重构</p>
+      <h1>我的页 · 资料区与内容区</h1>
       <p>
-        当前卡片把五种内容塞进同一种「80px 缩略图 + 标题 + 状态框 + 省略号」列表：文字帖显示空占位、每条都挂状态框、商品 / 失物 / 评分的信息层次被压平，桌面端单列也浪费宽度。
-        下面 4 套方案只重构「我的内容」卡片，保留 5 个 Tab、数量、加载更多与全部管理操作；桌面端 / 移动端可分开选择。
+        这次一起重做「我的」页的两块：桌面端左侧资料卡 / 移动端顶部资料区域（P1–P4），以及「我的内容」卡片（A–D）。
+        两块可自由组合，桌面端与移动端分开选择；身份、三格数据、个人服务入口、5 个 Tab、审核状态与全部管理操作都保留。
+        下方可切换方案、平台与空状态，画框内也能切内容 Tab 和评分 / 申请记录。
       </p>
       <div class="dv-controls">
         <div class="dv-platform" role="group" aria-label="预览平台">
@@ -48,18 +50,52 @@
         </div>
         <span class="dv-controls-hint" id="mc-platform-hint">桌面端 · 1180px 画框</span>
       </div>
-      <div class="dv-schemes" id="mc-schemes" role="group" aria-label="方案选择"></div>
+    </section>
+
+    <section class="mc-scheme-group">
+      <div class="mc-group-head"><h2>资料区方案</h2><span>桌面左侧资料卡 / 移动端顶部</span></div>
+      <div class="dv-schemes" id="mc-profile-schemes" role="group" aria-label="资料区方案"></div>
+      <div class="dv-points mc-group-points" id="mc-profile-points"></div>
+    </section>
+
+    <section class="mc-scheme-group">
+      <div class="mc-group-head"><h2>内容区方案</h2><span>「我的内容」卡片</span></div>
+      <div class="dv-schemes" id="mc-schemes" role="group" aria-label="内容区方案"></div>
+      <div class="dv-points mc-group-points" id="mc-content-points"></div>
     </section>
 
     <section class="dv-stage" aria-label="当前方案预览">
       <div class="dv-frame" id="mc-frame" data-platform="desktop"></div>
     </section>
 
-    <div class="dv-points" id="mc-points"></div>
+    <section class="mc-notes">
+      <div class="dv-index-section-head">
+        <h2>资料区重构要解决什么</h2>
+        <p>资料区决定打开「我的」页的第一印象，也决定移动端多久能看到内容；四套方案在「省空间」与「主页氛围 / 品牌感」之间取舍。</p>
+      </div>
+      <div class="dv-index-principles">
+        <div class="dv-principle">
+          <strong>压缩顶部高度</strong>
+          <p>去掉 156px 装饰封面与大水印，身份、数据与入口收紧成组，移动端更早看到内容和操作。</p>
+        </div>
+        <div class="dv-principle">
+          <strong>身份与数据成组</strong>
+          <p>头像、昵称、账号 ID、简介与帖子 / 获赞 / 评分三项数据放在一起，不再被封面隔开。</p>
+        </div>
+        <div class="dv-principle">
+          <strong>入口与退出分级</strong>
+          <p>举报与申诉、处罚记录、账号与设置（移动端含帮助）保持原样，退出登录始终最弱、放最后。</p>
+        </div>
+        <div class="dv-principle">
+          <strong>双端各自成立</strong>
+          <p>桌面 300px 侧栏与移动端顶部各自设计，桌面与移动可以按场景混搭不同方案。</p>
+        </div>
+      </div>
+    </section>
 
     <section class="mc-notes">
       <div class="dv-index-section-head">
-        <h2>这次重构解决什么</h2>
+        <h2>内容区重构要解决什么</h2>
         <p>保留能力与数据不变，先把重复噪音拿掉，再让不同内容类型各归其位。</p>
       </div>
       <div class="dv-index-principles">
@@ -83,12 +119,13 @@
     </section>
 
     <footer class="dv-foot">
-      <span>80CC · 我的内容卡片视觉方案</span>
+      <span>80CC · 我的页视觉方案（资料区 + 内容区）</span>
       <span>仅评审用，不参与构建；模拟数据</span>
     </footer>
   </main>
 
   <script src="assets/data.js"></script>
+  <script src="assets/profile.js"></script>
   <script src="assets/schemes.js"></script>
   <script src="assets/shell.js"></script>
   <script src="assets/page.js"></script>

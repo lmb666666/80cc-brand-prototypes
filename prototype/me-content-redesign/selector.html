@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>80CC · 我的内容卡片方案选择器</title>
+  <title>80CC · 我的页方案选择器</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../home-redesign/assets/base.css">
   <link rel="stylesheet" href="../detail-redesign/assets/detail.css">
   <link rel="stylesheet" href="assets/me-content.css">
+  <link rel="stylesheet" href="assets/profile.css">
   <link rel="stylesheet" href="../detail-redesign/assets/selector.css">
 </head>
 <body class="dv-body pk-body">
   <div class="pk-page">
     <header class="dv-top pk-top">
-      <a class="dv-brand" href="index.html" aria-label="我的内容卡片方案">
+      <a class="dv-brand" href="index.html" aria-label="我的页方案">
         <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
           <path d="M14.4 0H33.6A14.4 14.4 0 0 1 48 14.4V44.16A3.84 3.84 0 0 1 44.16 48H14.4A14.4 14.4 0 0 1 0 33.6V14.4A14.4 14.4 0 0 1 14.4 0Z" fill="var(--logo-bg)"/>
           <path d="M35.52 48L48 35.52V48Z" fill="var(--logo-fold)"/>
@@ -21,7 +22,7 @@
         </svg>
         <span class="brand-wordmark">80CC</span>
       </a>
-      <span class="dv-top-note">我的内容卡片方案选择器 · 2026-12-23</span>
+      <span class="dv-top-note">我的页方案选择器 · 2026-12-23</span>
       <nav class="dv-nav" aria-label="方案页面">
         <a href="index.html">方案浏览</a>
         <a href="selector.html" class="dv-nav-pick is-current">方案选择器</a>
@@ -32,18 +33,18 @@
     </header>
 
     <section class="pk-intro">
-      <p class="dv-eyebrow">MY CONTENT PICKER · 方案选择器</p>
-      <h1>我的内容卡片方案选择器</h1>
+      <p class="dv-eyebrow">MY PAGE PICKER · 方案选择器</p>
+      <h1>我的页方案选择器</h1>
       <p>
-        「我的内容」卡片在桌面端与移动端是两个独立槽位，每槽 4 套方案，可自由混搭。选择后实时预览并保存在浏览器，底部生成可复制的选型文本。
+        「我的」页由资料区（桌面左侧资料卡 / 移动端顶部）与内容区（「我的内容」卡片）组成，各有 4 套方案。四个槽位（资料区 / 内容区 × 桌面端 / 移动端）可独立选择、自由混搭；选择实时预览并保存在浏览器，底部生成可复制的选型文本。
       </p>
     </section>
 
     <div class="pk-layout">
       <aside class="pk-slots-card">
-        <div class="pk-slots-title">选择情形 · 2 个槽位</div>
+        <div class="pk-slots-title">选择情形 · 4 个槽位</div>
         <div class="pk-slots" id="pk-slots"></div>
-        <button type="button" class="pk-reset" data-action="reset">重置为默认（全部 A）</button>
+        <button type="button" class="pk-reset" data-action="reset">重置为默认（P1 + A）</button>
       </aside>
 
       <div class="pk-main">
@@ -82,12 +83,13 @@
     </section>
 
     <footer class="dv-foot pk-foot">
-      <span>80CC · 我的内容卡片方案选择器</span>
+      <span>80CC · 我的页方案选择器</span>
       <span>仅评审用，不参与构建；模拟数据，刷新后选择保留在本机</span>
     </footer>
   </div>
 
   <script src="assets/data.js"></script>
+  <script src="assets/profile.js"></script>
   <script src="assets/schemes.js"></script>
   <script src="assets/shell.js"></script>
   <script src="assets/selector.js"></script>

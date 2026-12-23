@@ -1,0 +1,1615 @@
+/* ============================================================
+   80CC · 我的页资料区方案原型
+   P1 极简名片 / P2 封面主页 / P3 数据面板 / P4 纸页手帐
+   桌面端左侧资料卡 + 移动端顶部资料区域
+   ============================================================ */
+
+.mc-aside {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--card);
+}
+
+.mcp-avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.mcp-icon-btn {
+  display: inline-flex;
+  width: 26px;
+  height: 26px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    border-color var(--fast) var(--ease),
+    color var(--fast) var(--ease),
+    background var(--fast) var(--ease);
+}
+
+.mcp-icon-btn .mc-ico {
+  width: 13px;
+  height: 13px;
+}
+
+.mcp-icon-btn:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+/* ============================================================
+   P1 · 极简名片
+   ============================================================ */
+
+.mcp-p1 {
+  padding: 16px 16px 12px;
+}
+
+.p1-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.p1-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 19px;
+}
+
+.p1-avatar .mc-ico {
+  width: 26px;
+  height: 26px;
+}
+
+.p1-id {
+  flex: 1;
+  min-width: 0;
+}
+
+.p1-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.p1-name-row h2 {
+  overflow: hidden;
+  font-size: 19px;
+  line-height: 1.3;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.p1-edit {
+  flex: none;
+}
+
+.p1-uid {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.p1-bio {
+  margin-top: 10px;
+  min-height: 19px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.p1-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 12px;
+  padding: 9px 0;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--secondary) 48%, var(--card));
+  text-align: center;
+}
+
+.p1-stats > div + div {
+  border-left: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
+}
+
+.p1-stats b {
+  display: block;
+  font-size: 17px;
+  line-height: 1.25;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.p1-stats span {
+  display: block;
+  margin-top: 1px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+.p1-menu {
+  margin-top: 12px;
+  padding-top: 4px;
+  border-top: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
+}
+
+.p1-link {
+  display: flex;
+  width: 100%;
+  height: 38px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--fg-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background var(--fast) var(--ease),
+    color var(--fast) var(--ease);
+}
+
+.p1-link:hover {
+  background: color-mix(in srgb, var(--secondary) 46%, transparent);
+  color: var(--fg);
+}
+
+.p1-link > .mc-ico:first-child {
+  width: 15px;
+  height: 15px;
+  color: var(--muted);
+}
+
+.p1-link > .mc-ico:last-child {
+  width: 14px;
+  height: 14px;
+  margin-left: auto;
+  color: var(--faint);
+}
+
+.p1-logout {
+  display: flex;
+  width: 100%;
+  height: 34px;
+  margin-top: 4px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.p1-logout .mc-ico {
+  width: 14px;
+  height: 14px;
+}
+
+.p1-logout:hover {
+  color: var(--danger);
+}
+
+/* P1 移动端 */
+
+.mcp-p1m {
+  padding: 15px 14px 2px;
+}
+
+.p1m-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.p1m-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 17px;
+}
+
+.p1m-avatar .mc-ico {
+  width: 24px;
+  height: 24px;
+}
+
+.p1m-id {
+  min-width: 0;
+}
+
+.p1m-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.p1m-name-row h1 {
+  overflow: hidden;
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.p1m-edit {
+  flex: none;
+}
+
+.p1m-uid {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.p1m-bio {
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.p1m-stats {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.p1m-stats b {
+  margin-right: 1px;
+  color: var(--fg);
+  font-size: 13px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.p1m-stats i {
+  width: 3px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--faint);
+  opacity: 0.7;
+}
+
+.p1m-links {
+  display: flex;
+  align-items: center;
+  margin-top: 9px;
+}
+
+.p1m-links button {
+  padding: 5px 0;
+  border: 0;
+  background: transparent;
+  color: var(--fg-2);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.p1m-links button:hover {
+  color: var(--brand);
+}
+
+.p1m-links i {
+  width: 1px;
+  height: 10px;
+  margin: 0 9px;
+  background: var(--border);
+}
+
+/* ============================================================
+   P2 · 封面主页
+   ============================================================ */
+
+.p2-cover {
+  position: relative;
+  height: 108px;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--brand) 28%, var(--card)) 0%,
+    color-mix(in srgb, var(--brand) 12%, var(--card)) 54%,
+    color-mix(in srgb, var(--highlight-soft) 60%, var(--card)) 100%
+  );
+}
+
+.p2-cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at 86% 16%,
+      color-mix(in srgb, var(--highlight) 34%, transparent) 0 0,
+      transparent 42%
+    ),
+    repeating-linear-gradient(
+      115deg,
+      transparent 0 13px,
+      color-mix(in srgb, var(--brand) 7%, transparent) 13px 14px
+    );
+}
+
+.p2-cover::after {
+  content: '';
+  position: absolute;
+  top: -44px;
+  left: -24px;
+  width: 150px;
+  height: 150px;
+  border: 1px solid color-mix(in srgb, var(--brand) 20%, transparent);
+  border-radius: 999px;
+  opacity: 0.65;
+}
+
+.p2-brand {
+  position: absolute;
+  top: 11px;
+  left: 14px;
+  z-index: 1;
+  color: color-mix(in srgb, var(--brand) 68%, var(--card));
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.p2-mark {
+  position: absolute;
+  right: 14px;
+  bottom: -20px;
+  z-index: 0;
+  color: color-mix(in srgb, var(--brand) 14%, transparent);
+  font-size: 112px;
+  line-height: 0.8;
+  font-weight: 850;
+  letter-spacing: -0.1em;
+  user-select: none;
+  pointer-events: none;
+}
+
+.p2-edit {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  z-index: 2;
+  height: 28px;
+  padding: 0 9px;
+  border-color: color-mix(in srgb, var(--card) 70%, transparent);
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  font-size: 11px;
+  backdrop-filter: blur(4px);
+}
+
+.p2-edit .mc-ico {
+  width: 12px;
+  height: 12px;
+}
+
+.p2-body {
+  position: relative;
+  z-index: 1;
+  padding: 0 16px 12px;
+}
+
+.p2-avatar {
+  width: 76px;
+  height: 76px;
+  margin-top: -36px;
+  border: 4px solid var(--card);
+  border-radius: 27%;
+  background: var(--secondary);
+  color: var(--muted);
+}
+
+.p2-avatar .mc-ico {
+  width: 32px;
+  height: 32px;
+}
+
+.p2-body h2 {
+  margin-top: 7px;
+  overflow: hidden;
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.p2-uid {
+  margin-top: 1px;
+  color: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.p2-bio {
+  margin-top: 7px;
+  min-height: 19px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.p2-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 11px;
+}
+
+.p2-stats > span {
+  display: flex;
+  height: 32px;
+  align-items: baseline;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--brand-soft) 52%, var(--card));
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 32px;
+}
+
+.p2-stats b {
+  color: var(--brand);
+  font-size: 16px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.p2-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 11px;
+}
+
+.p2-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 2px 7px;
+  border: 1px solid color-mix(in srgb, var(--border) 76%, transparent);
+  border-radius: 11px;
+  background: var(--bg);
+  color: var(--fg-2);
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color var(--fast) var(--ease),
+    background var(--fast) var(--ease),
+    color var(--fast) var(--ease);
+}
+
+.p2-tile:hover {
+  border-color: var(--brand);
+  background: var(--card);
+  color: var(--brand);
+}
+
+.p2-tile-ico {
+  display: inline-flex;
+  width: 26px;
+  height: 26px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+.p2-tile-ico .mc-ico {
+  width: 14px;
+  height: 14px;
+}
+
+.p2-logout {
+  display: flex;
+  width: 100%;
+  height: 36px;
+  margin-top: 10px;
+  padding-top: 8px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--border) 74%, transparent);
+  background: transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.p2-logout .mc-ico {
+  width: 13px;
+  height: 13px;
+}
+
+.p2-logout:hover {
+  color: var(--danger);
+}
+
+/* P2 移动端 */
+
+.mcp-p2m {
+  padding-bottom: 2px;
+}
+
+.p2m-cover {
+  position: relative;
+  height: 112px;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--brand) 30%, var(--card)) 0%,
+    color-mix(in srgb, var(--brand) 13%, var(--card)) 54%,
+    color-mix(in srgb, var(--highlight-soft) 62%, var(--card)) 100%
+  );
+}
+
+.p2m-cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at 86% 16%,
+      color-mix(in srgb, var(--highlight) 34%, transparent) 0 0,
+      transparent 42%
+    ),
+    repeating-linear-gradient(
+      115deg,
+      transparent 0 14px,
+      color-mix(in srgb, var(--brand) 7%, transparent) 14px 15px
+    );
+}
+
+.p2m-cover::after {
+  content: '';
+  position: absolute;
+  top: -46px;
+  left: -26px;
+  width: 156px;
+  height: 156px;
+  border: 1px solid color-mix(in srgb, var(--brand) 20%, transparent);
+  border-radius: 999px;
+  opacity: 0.65;
+}
+
+.p2m-brand {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: color-mix(in srgb, var(--brand) 70%, var(--card));
+}
+
+.p2m-mark {
+  position: absolute;
+  right: 12px;
+  bottom: -26px;
+  color: color-mix(in srgb, var(--brand) 14%, transparent);
+  font-size: 124px;
+  line-height: 0.8;
+  font-weight: 850;
+  letter-spacing: -0.1em;
+  user-select: none;
+  pointer-events: none;
+}
+
+.p2m-edit {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  z-index: 2;
+  height: 28px;
+  padding: 0 9px;
+  border-color: color-mix(in srgb, var(--card) 70%, transparent);
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  font-size: 11px;
+}
+
+.p2m-edit .mc-ico {
+  width: 12px;
+  height: 12px;
+}
+
+.p2m-profile {
+  position: relative;
+  z-index: 1;
+  padding: 0 14px;
+}
+
+.p2m-avatar {
+  width: 72px;
+  height: 72px;
+  margin-top: -34px;
+  border: 4px solid var(--card);
+  border-radius: 27%;
+  background: var(--secondary);
+  color: var(--muted);
+}
+
+.p2m-avatar .mc-ico {
+  width: 30px;
+  height: 30px;
+}
+
+.p2m-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.p2m-name-row h1 {
+  overflow: hidden;
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.p2m-uid {
+  flex: none;
+  color: var(--muted);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.p2m-bio {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.p2m-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.p2m-stats > span {
+  display: flex;
+  height: 32px;
+  align-items: baseline;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--brand-soft) 52%, var(--card));
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 32px;
+}
+
+.p2m-stats b {
+  color: var(--brand);
+  font-size: 16px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.p2m-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin: 10px 14px 0;
+}
+
+.p2m-tile {
+  display: flex;
+  height: 44px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--fg);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--fast) var(--ease);
+}
+
+.p2m-tile:hover {
+  border-color: var(--brand);
+}
+
+.p2m-tile .p2-tile-ico {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+}
+
+.p2m-tile-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.p2m-tile > .mc-ico:last-child {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin-left: auto;
+  color: var(--faint);
+}
+
+/* ============================================================
+   P3 · 数据面板
+   ============================================================ */
+
+.mcp-p3 {
+  position: relative;
+}
+
+.p3-head {
+  position: relative;
+  padding: 16px 16px 34px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--brand-soft) 90%, var(--card)) 0%,
+    color-mix(in srgb, var(--brand-soft) 34%, var(--card)) 100%
+  );
+}
+
+.p3-head::after {
+  content: '';
+  position: absolute;
+  top: -36px;
+  right: -26px;
+  width: 120px;
+  height: 120px;
+  border: 1px solid color-mix(in srgb, var(--brand) 14%, transparent);
+  border-radius: 999px;
+  opacity: 0.7;
+}
+
+.p3-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.p3-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 17px;
+  background: var(--card);
+  color: var(--brand);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.p3-avatar .mc-ico {
+  width: 24px;
+  height: 24px;
+}
+
+.p3-id {
+  flex: 1;
+  min-width: 0;
+}
+
+.p3-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.p3-name-row h2 {
+  overflow: hidden;
+  font-size: 19px;
+  line-height: 1.3;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.p3-edit {
+  flex: none;
+  border-color: color-mix(in srgb, var(--brand) 22%, var(--border));
+  background: color-mix(in srgb, var(--card) 80%, transparent);
+}
+
+.p3-uid {
+  margin-top: 2px;
+  color: color-mix(in srgb, var(--fg-2) 80%, var(--muted));
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.p3-bio {
+  position: relative;
+  z-index: 1;
+  margin-top: 10px;
+  color: var(--fg-2);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.p3-metrics {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin: -20px 12px 0;
+}
+
+.p3-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 8px 9px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--card);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.p3-metric-ico {
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2px;
+  border-radius: 7px;
+}
+
+.p3-metric-ico .mc-ico {
+  width: 12px;
+  height: 12px;
+}
+
+.p3-metric b {
+  font-size: 19px;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.p3-metric small {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+.p3-body {
+  padding: 12px 16px;
+}
+
+.p3-label {
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.p3-menu {
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--border) 78%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--secondary) 36%, var(--card));
+}
+
+.p3-link {
+  display: flex;
+  width: 100%;
+  height: 38px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--fast) var(--ease);
+}
+
+.p3-link + .p3-link {
+  border-top: 1px solid color-mix(in srgb, var(--border) 66%, transparent);
+}
+
+.p3-link:hover {
+  background: color-mix(in srgb, var(--card) 78%, transparent);
+}
+
+.p3-link-ico {
+  display: inline-flex;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+.p3-link-ico .mc-ico {
+  width: 13px;
+  height: 13px;
+}
+
+.p3-link > .mc-ico:last-child {
+  width: 14px;
+  height: 14px;
+  margin-left: auto;
+  color: var(--faint);
+}
+
+.p3-logout {
+  display: flex;
+  width: 100%;
+  height: 36px;
+  margin-top: 8px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.p3-logout .mc-ico {
+  width: 13px;
+  height: 13px;
+}
+
+.p3-logout:hover {
+  color: var(--danger);
+}
+
+/* P3 移动端 */
+
+.mcp-p3m {
+  padding-bottom: 2px;
+}
+
+.p3m-head {
+  position: relative;
+  overflow: hidden;
+  padding: 15px 14px 28px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--brand-soft) 90%, var(--card)) 0%,
+    color-mix(in srgb, var(--brand-soft) 34%, var(--card)) 100%
+  );
+}
+
+.p3m-head::after {
+  content: '';
+  position: absolute;
+  top: -40px;
+  right: -30px;
+  width: 132px;
+  height: 132px;
+  border: 1px solid color-mix(in srgb, var(--brand) 14%, transparent);
+  border-radius: 999px;
+  opacity: 0.7;
+}
+
+.p3m-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.p3m-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--brand);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+.p3m-avatar .mc-ico {
+  width: 22px;
+  height: 22px;
+}
+
+.p3m-id {
+  flex: 1;
+  min-width: 0;
+}
+
+.p3m-name-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.p3m-name-row h1 {
+  overflow: hidden;
+  font-size: 19.5px;
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.p3m-edit {
+  flex: none;
+  border-color: color-mix(in srgb, var(--brand) 22%, var(--border));
+  background: color-mix(in srgb, var(--card) 82%, transparent);
+}
+
+.p3m-uid {
+  margin-top: 1px;
+  color: color-mix(in srgb, var(--fg-2) 80%, var(--muted));
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.p3m-bio {
+  position: relative;
+  z-index: 1;
+  margin-top: 8px;
+  color: var(--fg-2);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.p3m-metrics {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: -18px 12px 0;
+}
+
+.p3m-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 7px 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.p3m-metric-ico {
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1px;
+  border-radius: 6px;
+}
+
+.p3m-metric-ico .mc-ico {
+  width: 11px;
+  height: 11px;
+}
+
+.p3m-metric b {
+  font-size: 17px;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.p3m-metric small {
+  color: var(--muted);
+  font-size: 9.5px;
+  line-height: 1.3;
+}
+
+.p3m-quick {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 11px 8px 2px;
+}
+
+.p3m-quick-item {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  background: transparent;
+  color: var(--fg-2);
+  font-size: 10px;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.p3m-quick-item:hover {
+  color: var(--brand);
+}
+
+.p3m-quick-ico {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--border) 55%, transparent);
+}
+
+.p3m-quick-ico .mc-ico {
+  width: 15px;
+  height: 15px;
+}
+
+/* ============================================================
+   P4 · 纸页手帐
+   ============================================================ */
+
+.mcp-p4 {
+  position: relative;
+  padding: 18px 16px 12px;
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--card) 90%, var(--highlight-soft)) 0%,
+    var(--card) 48%,
+    color-mix(in srgb, var(--card) 92%, var(--brand-soft)) 100%
+  );
+}
+
+.p4-fold {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 0;
+  width: 0;
+  height: 0;
+  border-top: 30px solid color-mix(in srgb, var(--highlight) 38%, var(--card));
+  border-left: 30px solid transparent;
+  opacity: 0.85;
+}
+
+.p4-mark {
+  position: absolute;
+  right: 10px;
+  bottom: 18px;
+  z-index: 0;
+  color: color-mix(in srgb, var(--brand) 7%, transparent);
+  font-size: 116px;
+  line-height: 0.8;
+  font-weight: 850;
+  letter-spacing: -0.1em;
+  user-select: none;
+  pointer-events: none;
+}
+
+.mcp-p4 > *:not(.p4-fold):not(.p4-mark) {
+  position: relative;
+  z-index: 1;
+}
+
+.p4-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.p4-avatar {
+  width: 62px;
+  height: 62px;
+  border-radius: 20px;
+  box-shadow:
+    0 0 0 3px var(--card),
+    0 0 0 4px color-mix(in srgb, var(--brand) 16%, transparent);
+}
+
+.p4-avatar .mc-ico {
+  width: 27px;
+  height: 27px;
+}
+
+.p4-id {
+  flex: 1;
+  min-width: 0;
+}
+
+.p4-name-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.p4-name-row h2 {
+  overflow: hidden;
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.p4-edit {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 0;
+  background: transparent;
+  color: var(--brand);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.p4-edit .mc-ico {
+  width: 12px;
+  height: 12px;
+}
+
+.p4-edit:hover {
+  color: var(--brand-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.p4-uid {
+  display: block;
+  margin-top: 1px;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.p4-bio {
+  margin-top: 11px;
+  padding-left: 8px;
+  border-left: 2px solid color-mix(in srgb, var(--highlight) 42%, transparent);
+  color: var(--fg-2);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.p4-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.p4-chip {
+  display: inline-flex;
+  height: 27px;
+  align-items: baseline;
+  gap: 3px;
+  padding: 0 9px;
+  border: 1px dashed color-mix(in srgb, var(--brand) 32%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--card) 58%, transparent);
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 25px;
+}
+
+.p4-chip b {
+  color: var(--fg);
+  font-size: 13px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.p4-rule {
+  margin: 12px 0 4px;
+  border-top: 1px dashed color-mix(in srgb, var(--border) 95%, transparent);
+}
+
+.p4-link {
+  display: flex;
+  width: 100%;
+  height: 36px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  color: var(--fg-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--fast) var(--ease);
+}
+
+.p4-link::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  flex: none;
+  border-radius: 999px;
+  background: var(--highlight);
+  opacity: 0.75;
+}
+
+.p4-link > .mc-ico {
+  width: 13px;
+  height: 13px;
+  margin-left: auto;
+  color: var(--faint);
+}
+
+.p4-link:hover {
+  color: var(--brand);
+}
+
+.p4-logout {
+  display: flex;
+  width: 100%;
+  height: 38px;
+  margin-top: 4px;
+  padding-top: 8px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 0;
+  border-top: 1px dashed color-mix(in srgb, var(--border) 95%, transparent);
+  background: transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.p4-logout .mc-ico {
+  width: 13px;
+  height: 13px;
+}
+
+.p4-logout:hover {
+  color: var(--danger);
+}
+
+/* P4 移动端 */
+
+.mcp-p4m {
+  position: relative;
+  overflow: hidden;
+  padding: 15px 14px 8px;
+  border-bottom: 1px dashed color-mix(in srgb, var(--border) 92%, transparent);
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--card) 90%, var(--highlight-soft)) 0%,
+    var(--card) 55%,
+    color-mix(in srgb, var(--card) 93%, var(--brand-soft)) 100%
+  );
+}
+
+.p4m-fold {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 0;
+  width: 0;
+  height: 0;
+  border-top: 28px solid color-mix(in srgb, var(--highlight) 38%, var(--card));
+  border-left: 28px solid transparent;
+  opacity: 0.85;
+}
+
+.p4m-mark {
+  position: absolute;
+  right: 0;
+  bottom: -14px;
+  z-index: 0;
+  color: color-mix(in srgb, var(--brand) 6%, transparent);
+  font-size: 116px;
+  line-height: 0.8;
+  font-weight: 850;
+  letter-spacing: -0.1em;
+  user-select: none;
+  pointer-events: none;
+}
+
+.mcp-p4m > *:not(.p4m-fold):not(.p4m-mark) {
+  position: relative;
+  z-index: 1;
+}
+
+.p4m-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.p4m-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  box-shadow:
+    0 0 0 3px var(--card),
+    0 0 0 4px color-mix(in srgb, var(--brand) 16%, transparent);
+}
+
+.p4m-avatar .mc-ico {
+  width: 24px;
+  height: 24px;
+}
+
+.p4m-id {
+  flex: 1;
+  min-width: 0;
+}
+
+.p4m-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.p4m-name-row h1 {
+  overflow: hidden;
+  font-size: 19.5px;
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.p4m-edit {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 0;
+  background: transparent;
+  color: var(--brand);
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.p4m-edit .mc-ico {
+  width: 11px;
+  height: 11px;
+}
+
+.p4m-uid {
+  display: block;
+  margin-top: 1px;
+  color: var(--muted);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.p4m-bio {
+  margin-top: 8px;
+  padding-left: 8px;
+  border-left: 2px solid color-mix(in srgb, var(--highlight) 42%, transparent);
+  color: var(--fg-2);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.p4m-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.p4m-chip {
+  display: inline-flex;
+  height: 26px;
+  align-items: baseline;
+  gap: 3px;
+  padding: 0 8px;
+  border: 1px dashed color-mix(in srgb, var(--brand) 32%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--card) 58%, transparent);
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 24px;
+}
+
+.p4m-chip b {
+  color: var(--fg);
+  font-size: 12.5px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.p4m-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 14px;
+  margin-top: 10px;
+  padding-top: 5px;
+  border-top: 1px dashed color-mix(in srgb, var(--border) 92%, transparent);
+}
+
+.p4m-link {
+  display: flex;
+  height: 34px;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--fg-2);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.p4m-link::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  flex: none;
+  border-radius: 999px;
+  background: var(--highlight);
+  opacity: 0.75;
+}
+
+.p4m-link > .mc-ico {
+  width: 12px;
+  height: 12px;
+  margin-left: auto;
+  color: var(--faint);
+}
+
+.p4m-link:hover {
+  color: var(--brand);
+}
