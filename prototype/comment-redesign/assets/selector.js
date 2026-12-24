@@ -1,17 +1,21 @@
 /* ============================================================
-   80CC · 评论区方案选择器
+   80CC · 评论区方案选择器（第二轮）
    2 个槽位（桌面端 / 移动端）独立选择、实时预览并导出选型
+   收录第二轮 E–H 与初版 A–D，共 8 套
    ============================================================ */
 (function () {
   'use strict';
 
   const { SCHEMES, render, showToast } = window.CommentPrototype;
-  const STORAGE_KEY = '80cc-comment-picker-v1';
+  const STORAGE_KEY = '80cc-comment-picker-v2';
+  const NEW_SCHEMES = SCHEMES.filter((scheme) => !scheme.old);
+  const OLD_SCHEMES = SCHEMES.filter((scheme) => scheme.old);
+  const DEFAULT_KEY = (NEW_SCHEMES[0] || SCHEMES[0]).key;
   const SLOTS = [
     { id: 'comment-desktop', platform: 'desktop', platformLabel: '桌面端', prefix: 'comment-desktop' },
     { id: 'comment-mobile', platform: 'mobile', platformLabel: '移动端', prefix: 'comment-mobile' },
   ];
-  const DEFAULTS = Object.fromEntries(SLOTS.map((slot) => [slot.id, SCHEMES[0].key]));
+  const DEFAULTS = Object.fromEntries(SLOTS.map((slot) => [slot.id, DEFAULT_KEY]));
 
   function load() {
     try {
@@ -49,7 +53,7 @@
   const outputEl = document.getElementById('pk-output');
 
   function schemeByKey(key) {
-    return SCHEMES.find((scheme) => scheme.key === key) || SCHEMES[0];
+    return SCHEMES.find((scheme) => scheme.key === key) || NEW_SCHEMES[0] || SCHEMES[0];
   }
 
   function renderSlots() {
@@ -66,6 +70,24 @@
     }).join('');
   }
 
+  function optionCard(scheme, current) {
+    const active = scheme.key === current;
+    const points = (scheme.points || [])
+      .map((point) => `<span>${point}</span>`)
+      .join('');
+    return `<button type="button" class="pk-option${active ? ' is-active' : ''}${scheme.old ? ' is-old' : ''}" data-scheme="${scheme.key}" aria-pressed="${active}">
+      <span class="pk-option-top">
+        <span class="pk-option-code">${scheme.code}</span>
+        <span class="pk-option-name">${scheme.name}</span>
+        ${scheme.old ? '<span class="pk-option-old">初版</span>' : ''}
+        ${active ? '<span class="pk-option-picked">当前已选</span>' : ''}
+      </span>
+      <span class="pk-option-ref">${scheme.ref}</span>
+      <span class="pk-option-desc">${scheme.desc}</span>
+      ${points ? `<span class="pk-option-points">${points}</span>` : ''}
+    </button>`;
+  }
+
   function renderOptions(slot) {
     const current = selection[slot.id];
     slotTitleEl.textContent = `评论区 · ${slot.platformLabel}`;
@@ -73,18 +95,11 @@
       ? '选择帖子详情在桌面端使用的评论区方案（1180px 画框预览）'
       : '选择帖子详情在移动端使用的评论区方案（390px 画框预览）';
     platformTagEl.textContent = slot.platform === 'desktop' ? '桌面端 1180' : '移动端 390';
-    optionsEl.innerHTML = SCHEMES.map((scheme) => {
-      const active = scheme.key === current;
-      return `<button type="button" class="pk-option${active ? ' is-active' : ''}" data-scheme="${scheme.key}" aria-pressed="${active}">
-        <span class="pk-option-top">
-          <span class="pk-option-code">${scheme.code}</span>
-          <span class="pk-option-name">${scheme.name}</span>
-          ${active ? '<span class="pk-option-picked">当前已选</span>' : ''}
-        </span>
-        <span class="pk-option-ref">${scheme.ref}</span>
-        <span class="pk-option-desc">${scheme.desc}</span>
-      </button>`;
-    }).join('');
+    optionsEl.innerHTML = `
+      <div class="pk-option-group"><span>第二轮 · 新方案</span><em>参考成熟产品重新设计</em></div>
+      ${NEW_SCHEMES.map((scheme) => optionCard(scheme, current)).join('')}
+      <div class="pk-option-group is-old"><span>第一轮 · 初版参考</span><em>已落地后仍反馈不好看，保留对照</em></div>
+      ${OLD_SCHEMES.map((scheme) => optionCard(scheme, current)).join('')}`;
   }
 
   function renderPreview(slot) {
@@ -95,7 +110,7 @@
   }
 
   function renderOutput() {
-    const lines = ['80CC 帖子详情评论区方案选型（桌面端 / 移动端分开）'];
+    const lines = ['80CC 帖子详情评论区方案选型（第二轮，桌面端 / 移动端分开）'];
     const codes = [];
     SLOTS.forEach((slot) => {
       const scheme = schemeByKey(selection[slot.id]);

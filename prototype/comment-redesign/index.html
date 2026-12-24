@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>80CC · 帖子评论区视觉方案</title>
+  <title>80CC · 帖子评论区视觉方案（第二轮）</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../home-redesign/assets/base.css">
   <link rel="stylesheet" href="../detail-redesign/assets/detail.css">
   <link rel="stylesheet" href="assets/comments.css">
+  <link rel="stylesheet" href="assets/comments-v2.css">
 </head>
 <body class="dv-body" data-comment-page>
   <main class="dv-page">
@@ -20,7 +21,7 @@
         </svg>
         <span class="brand-wordmark">80CC</span>
       </a>
-      <span class="dv-top-note">评论区视觉提案 · 2026-12-19</span>
+      <span class="dv-top-note">评论区视觉重构 · 2026-12-24</span>
       <nav class="dv-nav" aria-label="方案页面">
         <a href="index.html" class="is-active">评论区方案</a>
         <a href="../detail-redesign/index.html">内容打开页原型</a>
@@ -32,11 +33,11 @@
     </header>
 
     <section class="dv-hero">
-      <p class="dv-eyebrow">COMMENT SECTION REDESIGN · 评论区视觉重构</p>
-      <h1>帖子评论区 · 4 套方案</h1>
+      <p class="dv-eyebrow">COMMENT SECTION REDESIGN · 第二轮</p>
+      <h1>帖子评论区 · 4 套新方案</h1>
       <p>
-        放在已选定的「帖子详情 A · 纸页长文」里一起预览，只重设计评论区：顶部发评论、评论列表、二级回复、加载更多都保留。
-        4 套方案结构不同，桌面端与移动端可分开选择。
+        上一版评论区实际落地后仍显拥挤：回复在气泡里再套边框，操作按钮层层堆叠，输入框和发布按钮偏小。
+        第二轮参考即刻、小红书、GitHub、B站等成熟评论形态做了 4 套新方案 E–H；只重设计评论区，帖子正文、点赞与全部评论能力保留，桌面端与移动端可分开选择。初版 A–D 保留作对照。
       </p>
       <div class="dv-controls">
         <div class="dv-platform" role="group" aria-label="预览平台">
@@ -52,8 +53,35 @@
       <div class="dv-frame" id="cm-frame" data-platform="desktop"></div>
     </section>
 
+    <div class="dv-points" id="cm-points"></div>
+
+    <section class="dv-index-section">
+      <div class="dv-index-section-head">
+        <h2>这轮解决什么</h2>
+        <p>能力与数据不变，先减少套娃和按钮噪音，再让输入与回复路径更顺。</p>
+      </div>
+      <div class="dv-index-principles">
+        <div class="dv-principle">
+          <strong>去掉套娃</strong>
+          <p>回复不再每条再套一层带边框气泡；用缩进细线、统一托盘或卡内列表承载，层级靠留白和字重。</p>
+        </div>
+        <div class="dv-principle">
+          <strong>输入更明确</strong>
+          <p>发布按钮带文字、输入区域更大；桌面分栏把输入卡固定在右侧，移动端把输入卡提到列表前面或放底部。</p>
+        </div>
+        <div class="dv-principle">
+          <strong>操作更安静</strong>
+          <p>回复保留轻胶囊，删除 / 举报弱化为文字或次级按钮；移动端不再用整排 44px 按钮撑高每条回复。</p>
+        </div>
+        <div class="dv-principle">
+          <strong>双端各自成立</strong>
+          <p>桌面 1180 可充分利用宽度做分栏，移动 390 收成单列；桌面端与移动端可以选择不同方案。</p>
+        </div>
+      </div>
+    </section>
+
     <footer class="dv-foot">
-      <span>80CC · 帖子详情评论区视觉方案</span>
+      <span>80CC · 帖子详情评论区视觉方案（第二轮）</span>
       <span>仅评审用，不参与构建；模拟数据</span>
     </footer>
   </main>

@@ -1,0 +1,994 @@
+/* ============================================================
+   80CC · 帖子详情评论区视觉方案 · 第二轮（E–H）
+   平面清单 / 卡片讨论 / 分栏讨论 / 楼中楼
+   初版 A–D 样式仍在 comments.css
+   ============================================================ */
+
+.cm-author-badge {
+  display: inline-flex;
+  height: 18px;
+  align-items: center;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.cm-time {
+  color: var(--muted);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cm-reply-label {
+  color: var(--muted);
+}
+
+.cm-e-head,
+.cm-f-head-row,
+.cm-g-head,
+.cm-h-head {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin: 0 0 11px;
+  padding: 0 2px;
+}
+
+.cm-e-head h2,
+.cm-f-head-row h2,
+.cm-g-head h2,
+.cm-h-head h2 {
+  margin: 0;
+  color: var(--fg);
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+.cm-e-head span,
+.cm-f-head-row span,
+.cm-g-head span,
+.cm-h-head span {
+  color: var(--muted);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cm-e-actions button,
+.cm-e-reply-actions button,
+.cm-f-reply-actions button,
+.cm-f-secondary button,
+.cm-g-actions button,
+.cm-g-reply-actions button,
+.cm-h-reply-actions button,
+.cm-h-secondary button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color var(--fast) var(--ease);
+}
+
+.cm-e-actions button:hover,
+.cm-e-reply-actions button:hover,
+.cm-f-reply-actions button:hover,
+.cm-f-secondary button:hover,
+.cm-g-actions button:hover,
+.cm-g-reply-actions button:hover,
+.cm-h-reply-actions button:hover,
+.cm-h-secondary button:hover {
+  color: var(--brand);
+}
+
+.cm-e-actions button.is-danger:hover,
+.cm-e-reply-actions button.is-danger:hover,
+.cm-f-reply-actions button.is-danger:hover,
+.cm-f-secondary button.is-danger:hover,
+.cm-g-actions button.is-danger:hover,
+.cm-g-reply-actions button.is-danger:hover,
+.cm-h-reply-actions button.is-danger:hover,
+.cm-h-secondary button.is-danger:hover {
+  color: var(--danger);
+}
+
+.cm-e-loadmore,
+.cm-f-loadmore,
+.cm-g-loadmore,
+.cm-h-loadmore {
+  display: inline-flex;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--fg-2);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color var(--fast) var(--ease),
+    color var(--fast) var(--ease),
+    background var(--fast) var(--ease);
+}
+
+.cm-e-loadmore:hover,
+.cm-f-loadmore:hover,
+.cm-g-loadmore:hover,
+.cm-h-loadmore:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.cm-e-more,
+.cm-f-more,
+.cm-g-more,
+.cm-h-more {
+  display: flex;
+  justify-content: center;
+  padding: 10px 0 4px;
+}
+
+/* ============================================================
+   E · 平面清单（即刻 / 微信朋友圈）
+   ============================================================ */
+
+.cm-e {
+  margin-top: 14px;
+  padding: 17px 4px 2px;
+  border-top: 1px solid var(--border);
+}
+
+.cm-e-composer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-bottom: 14px;
+}
+
+.cm-e-composer-box {
+  display: flex;
+  min-width: 0;
+  min-height: 40px;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 4px 3px 13px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  transition:
+    border-color var(--fast) var(--ease),
+    box-shadow var(--fast) var(--ease);
+}
+
+.cm-e-composer-box:focus-within {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 12%, transparent);
+}
+
+.cm-e-composer-box input {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.cm-e-composer-box input::placeholder {
+  color: var(--muted);
+}
+
+.cm-e-composer-box button {
+  flex: none;
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--brand);
+  color: var(--brand-fg);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cm-e-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.cm-e-item {
+  display: flex;
+  gap: 10px;
+  padding: 14px 0;
+  border-top: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
+}
+
+.dv-frame .cm-e-item > .dt-avatar {
+  width: 36px;
+  height: 36px;
+}
+
+.cm-e-item:last-child {
+  padding-bottom: 6px;
+}
+
+.cm-e-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.cm-e-meta,
+.cm-e-reply-meta,
+.cm-g-meta,
+.cm-g-reply-meta,
+.cm-h-meta,
+.cm-h-reply-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  line-height: 1.35;
+}
+
+.cm-e-meta strong,
+.cm-g-meta strong,
+.cm-h-meta strong {
+  color: var(--fg);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.cm-e-text,
+.cm-g-text,
+.cm-h-text {
+  margin: 4px 0 0;
+  color: var(--fg-2);
+  font-size: 13.5px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.cm-e-actions,
+.cm-g-actions {
+  display: flex;
+  gap: 13px;
+  margin-top: 6px;
+}
+
+.cm-e-replies {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 10px;
+  padding-left: 12px;
+  border-left: 1.5px solid color-mix(in srgb, var(--border) 88%, transparent);
+}
+
+.cm-e-reply {
+  min-width: 0;
+}
+
+.cm-e-reply-meta,
+.cm-g-reply-meta,
+.cm-h-reply-meta {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.cm-e-reply-meta strong,
+.cm-g-reply-meta strong,
+.cm-h-reply-meta strong {
+  color: var(--fg);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cm-e-reply-meta b,
+.cm-g-reply-meta b,
+.cm-h-reply-meta b {
+  color: var(--fg-2);
+  font-weight: 600;
+}
+
+.cm-e-reply-text,
+.cm-g-reply-main > p {
+  margin: 2px 0 0;
+  color: var(--fg-2);
+  font-size: 12.5px;
+  line-height: 1.62;
+  white-space: pre-wrap;
+}
+
+.cm-e-reply-actions,
+.cm-g-reply-actions,
+.cm-h-reply-actions {
+  display: flex;
+  gap: 11px;
+  margin-top: 4px;
+}
+
+.cm-e-reply-actions button,
+.cm-g-reply-actions button,
+.cm-h-reply-actions button {
+  font-size: 10.5px;
+}
+
+.cm-e-more-replies,
+.cm-f-more-replies,
+.cm-g-more-replies,
+.cm-h-more-replies {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 3px;
+  margin-top: 1px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--brand);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cm-e-more-replies .dt-ico,
+.cm-f-more-replies .dt-ico,
+.cm-g-more-replies .dt-ico,
+.cm-h-more-replies .dt-ico {
+  width: 12px;
+  height: 12px;
+}
+
+/* ============================================================
+   F · 卡片讨论（小红书 / 豆瓣小组）
+   ============================================================ */
+
+.cm-f {
+  margin-top: 14px;
+}
+
+.cm-f-composer {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 11px;
+  padding: 12px 13px 10px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.dv-frame .cm-f-composer > .dt-avatar,
+.dv-frame .cm-f-card-head > .dt-avatar,
+.dv-frame .cm-g-item > .dt-avatar,
+.dv-frame .cm-h-item > .dt-avatar {
+  width: 34px;
+  height: 34px;
+}
+
+.cm-f-composer-main {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cm-f-composer textarea {
+  width: 100%;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.6;
+  resize: none;
+  outline: none;
+}
+
+.cm-f-composer textarea::placeholder {
+  color: var(--muted);
+}
+
+.cm-f-composer-foot {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.cm-f-composer-foot button {
+  height: 30px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--brand-fg);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cm-f-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cm-f-card {
+  padding: 13px 15px 10px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.cm-f-card-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.cm-f-who {
+  min-width: 0;
+  flex: 1;
+}
+
+.cm-f-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  min-width: 0;
+}
+
+.cm-f-name strong {
+  color: var(--fg);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.cm-f-name .cm-time {
+  margin-left: 0;
+}
+
+.cm-f-text {
+  margin: 9px 0 0;
+  color: var(--fg-2);
+  font-size: 13.5px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.cm-f-replies {
+  margin-top: 10px;
+  padding-top: 3px;
+  border-top: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+}
+
+.cm-f-reply {
+  padding: 8px 0;
+}
+
+.cm-f-reply + .cm-f-reply {
+  border-top: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+}
+
+.cm-f-reply-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 5px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.cm-f-reply-meta strong {
+  color: var(--fg);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cm-f-reply-meta b {
+  color: var(--fg-2);
+  font-weight: 600;
+}
+
+.cm-f-reply > p {
+  margin: 2px 0 0;
+  color: var(--fg-2);
+  font-size: 12.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.cm-f-reply-actions {
+  display: flex;
+  gap: 11px;
+  margin-top: 4px;
+}
+
+.cm-f-reply-actions button {
+  font-size: 10.5px;
+}
+
+.cm-f-more-replies {
+  margin: 2px 0 4px;
+}
+
+.cm-f-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+}
+
+.cm-f-reply-btn,
+.cm-h-reply-btn {
+  display: inline-flex;
+  height: 28px;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--fast) var(--ease);
+}
+
+.cm-f-reply-btn:hover,
+.cm-h-reply-btn:hover {
+  background: var(--brand-soft-2);
+}
+
+.cm-f-reply-btn .dt-ico,
+.cm-h-reply-btn .dt-ico {
+  width: 12px;
+  height: 12px;
+}
+
+.cm-f-secondary,
+.cm-h-secondary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ============================================================
+   G · 分栏讨论（GitHub / 少数派）
+   ============================================================ */
+
+.cm-g {
+  margin-top: 14px;
+}
+
+.cm-g-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 224px;
+  gap: 12px;
+  align-items: start;
+}
+
+.cm-g-list-wrap {
+  padding: 2px 16px 4px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.cm-g-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.cm-g-item {
+  display: flex;
+  gap: 10px;
+  padding: 14px 0;
+}
+
+.cm-g-item + .cm-g-item {
+  border-top: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
+}
+
+.cm-g-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.cm-g-replies {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 9px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--secondary) 38%, transparent);
+}
+
+.cm-g-reply {
+  display: flex;
+  gap: 7px;
+}
+
+.cm-g-reply > .dt-avatar {
+  width: 20px;
+  height: 20px;
+}
+
+.cm-g-reply-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.cm-g-composer-card {
+  position: sticky;
+  top: 14px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.cm-g-composer-card h3 {
+  margin: 0 0 9px;
+  color: var(--fg);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.cm-g-composer-card textarea {
+  width: 100%;
+  min-height: 92px;
+  padding: 10px 11px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.6;
+  resize: none;
+  outline: none;
+}
+
+.cm-g-composer-card textarea::placeholder {
+  color: var(--muted);
+}
+
+.cm-g-composer-card textarea:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 12%, transparent);
+}
+
+.cm-g-composer-card button {
+  width: 100%;
+  height: 36px;
+  margin-top: 9px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--brand-fg);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cm-g-composer-card button:hover {
+  background: var(--brand-hover);
+}
+
+/* ============================================================
+   H · 楼中楼（B站 / 知乎）
+   ============================================================ */
+
+.cm-h {
+  margin-top: 14px;
+  padding: 16px 18px 14px;
+}
+
+.cm-h-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.cm-h-item {
+  display: flex;
+  gap: 10px;
+  padding: 14px 0;
+}
+
+.cm-h-item:first-child {
+  padding-top: 4px;
+}
+
+.cm-h-item + .cm-h-item {
+  border-top: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
+}
+
+.cm-h-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.cm-h-replies {
+  margin-top: 9px;
+  padding: 3px 11px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--secondary) 40%, transparent);
+}
+
+.cm-h-reply {
+  display: flex;
+  gap: 7px;
+  padding: 8px 0;
+}
+
+.cm-h-reply + .cm-h-reply {
+  border-top: 1px solid color-mix(in srgb, var(--border) 62%, transparent);
+}
+
+.cm-h-reply > .dt-avatar {
+  width: 22px;
+  height: 22px;
+}
+
+.cm-h-reply-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.cm-h-reply-main > p {
+  margin: 2px 0 0;
+  color: var(--fg-2);
+  font-size: 12.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.cm-h-more-replies {
+  margin: 0 0 6px;
+}
+
+.cm-h-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.cm-h-composer {
+  display: flex;
+  gap: 9px;
+  margin-top: 12px;
+  padding-top: 13px;
+  border-top: 1px solid color-mix(in srgb, var(--border) 72%, transparent);
+}
+
+.cm-h-composer-box {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cm-h-composer textarea {
+  width: 100%;
+  min-height: 54px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.6;
+  resize: none;
+  outline: none;
+}
+
+.cm-h-composer textarea::placeholder {
+  color: var(--muted);
+}
+
+.cm-h-composer textarea:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 12%, transparent);
+}
+
+.cm-h-composer-foot {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.cm-h-composer-foot button {
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--brand-fg);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ============================================================
+   移动端适配
+   ============================================================ */
+
+.dv-frame[data-platform='mobile'] .cm-e,
+.dv-frame[data-platform='mobile'] .cm-f,
+.dv-frame[data-platform='mobile'] .cm-g,
+.dv-frame[data-platform='mobile'] .cm-h {
+  margin-top: 10px;
+}
+
+.dv-frame[data-platform='mobile'] .cm-e {
+  padding: 14px 2px 2px;
+}
+
+.dv-frame[data-platform='mobile'] .cm-e-composer {
+  gap: 8px;
+  padding-bottom: 12px;
+}
+
+.dv-frame[data-platform='mobile'] .cm-e-composer-box {
+  min-height: 42px;
+}
+
+.dv-frame[data-platform='mobile'] .cm-e-composer-box button {
+  height: 32px;
+}
+
+.dv-frame[data-platform='mobile'] .cm-e-item {
+  gap: 9px;
+  padding: 13px 0;
+}
+
+.dv-frame[data-platform='mobile'] .cm-e-item > .dt-avatar {
+  width: 34px;
+  height: 34px;
+}
+
+.dv-frame[data-platform='mobile'] .cm-e-actions button,
+.dv-frame[data-platform='mobile'] .cm-e-reply-actions button,
+.dv-frame[data-platform='mobile'] .cm-f-reply-actions button,
+.dv-frame[data-platform='mobile'] .cm-f-secondary button,
+.dv-frame[data-platform='mobile'] .cm-g-actions button,
+.dv-frame[data-platform='mobile'] .cm-g-reply-actions button,
+.dv-frame[data-platform='mobile'] .cm-h-reply-actions button,
+.dv-frame[data-platform='mobile'] .cm-h-secondary button {
+  padding: 6px 0;
+  margin: -6px 0;
+}
+
+.dv-frame[data-platform='mobile'] .cm-f-composer {
+  padding: 10px 11px 9px;
+  border-radius: 14px;
+}
+
+.dv-frame[data-platform='mobile'] .cm-f-composer textarea {
+  min-height: 36px;
+}
+
+.dv-frame[data-platform='mobile'] .cm-f-composer-foot button {
+  height: 32px;
+}
+
+.dv-frame[data-platform='mobile'] .cm-f-card {
+  padding: 12px 13px 9px;
+  border-radius: 14px;
+}
+
+.dv-frame[data-platform='mobile'] .cm-f-card-head {
+  gap: 8px;
+}
+
+.dv-frame[data-platform='mobile'] .cm-f-reply-btn,
+.dv-frame[data-platform='mobile'] .cm-h-reply-btn {
+  height: 32px;
+  padding: 0 12px;
+}
+
+.dv-frame[data-platform='mobile'] .cm-g-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.dv-frame[data-platform='mobile'] .cm-g-composer-card {
+  order: -1;
+  position: static;
+  padding: 11px 12px;
+  border-color: transparent;
+  border-radius: 14px;
+}
+
+.dv-frame[data-platform='mobile'] .cm-g-composer-card h3 {
+  display: none;
+}
+
+.dv-frame[data-platform='mobile'] .cm-g-composer-card textarea {
+  min-height: 48px;
+}
+
+.dv-frame[data-platform='mobile'] .cm-g-composer-card button {
+  height: 34px;
+  margin-top: 7px;
+}
+
+.dv-frame[data-platform='mobile'] .cm-g-list-wrap {
+  padding: 0 12px 2px;
+  border-color: transparent;
+  border-radius: 14px;
+}
+
+.dv-frame[data-platform='mobile'] .cm-g-item {
+  gap: 9px;
+  padding: 13px 0;
+}
+
+.dv-frame[data-platform='mobile'] .cm-g-item > .dt-avatar,
+.dv-frame[data-platform='mobile'] .cm-h-item > .dt-avatar {
+  width: 34px;
+  height: 34px;
+}
+
+.dv-frame[data-platform='mobile'] .cm-g-replies {
+  padding: 8px 9px;
+}
+
+.dv-frame[data-platform='mobile'] .cm-h {
+  padding: 14px 13px 12px;
+}
+
+.dv-frame[data-platform='mobile'] .cm-h-item {
+  gap: 9px;
+  padding: 13px 0;
+}
+
+.dv-frame[data-platform='mobile'] .cm-h-replies {
+  padding: 3px 9px;
+}
+
+.dv-frame[data-platform='mobile'] .cm-h-composer textarea {
+  min-height: 50px;
+  padding: 9px 11px;
+}
+
+.dv-frame[data-platform='mobile'] .cm-h-composer-foot button {
+  height: 34px;
+}

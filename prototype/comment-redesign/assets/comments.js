@@ -19,6 +19,7 @@
     flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
     lightbulb: '<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2v.3h6v-.3c0-.8.3-1.5 1-2A7 7 0 0 0 12 2Z"/>',
     'arrow-right': '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    'chevron-down': '<path d="m6 9 6 6 6-6"/>',
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
     moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>',
   };
@@ -55,7 +56,7 @@
     ],
     images: ['library.svg', 'books.svg', 'notes.svg'],
     likes: 42,
-    commentTotal: 4,
+    commentTotal: 10,
   };
 
   const COMMENTS = [
@@ -63,12 +64,38 @@
       author: '周周',
       time: '1 小时前',
       text: '靠窗那排下午两点前基本都有位置，插座就在桌沿下面，很方便。',
+      canDelete: false,
+      replyCount: 5,
       replies: [
-        { author: '林小满', time: '50 分钟前', text: '对，靠窗第二排最靠里的位置插座最顺手。' },
+        { author: '林小满', isAuthor: true, time: '50 分钟前', text: '对，靠窗第二排最靠里的位置插座最顺手。', canDelete: true },
+        { author: '陈屿', time: '45 分钟前', replyTo: '林小满', text: '第二排靠里今天下午有人占了，换到第一排也还行。', canDelete: false },
       ],
     },
-    { author: '陈屿', time: '40 分钟前', text: '四楼冷气有点足，久坐记得带件外套。' },
-    { author: '汤圆', time: '20 分钟前', text: '三楼新开的自习区人少一些，不过插座没四楼多。' },
+    {
+      author: '汤圆',
+      time: '25 分钟前',
+      text: '三楼新开的自习区人少一些，不过插座没四楼多，适合只看书不带电脑的时候去。',
+      canDelete: false,
+      replies: [],
+    },
+    {
+      author: '林小满',
+      isAuthor: true,
+      time: '15 分钟前',
+      text: '补充一句，四楼晚上九点后空调会关，怕冷的同学可以早点回去。',
+      canDelete: true,
+      replyCount: 1,
+      replies: [
+        { author: '陈屿', time: '10 分钟前', replyTo: '林小满', text: '收到，那九点前撤。', canDelete: false },
+      ],
+    },
+    {
+      author: '阿禾',
+      time: '5 分钟前',
+      text: '窗边插座真的好评，已经连着来了三天。',
+      canDelete: false,
+      replies: [],
+    },
   ];
 
   const SCHEMES = [
@@ -78,6 +105,7 @@
       name: '极简清单',
       ref: '豆瓣 / 少数派',
       desc: '评论区不再套一层大卡片，发丝线分隔；输入框做成单行胶囊，回复直接紧跟在评论下方，安静克制。',
+      old: true,
     },
     {
       key: 'comment-b',
@@ -85,6 +113,7 @@
       name: '讨论串',
       ref: 'Reddit / Medium',
       desc: '左侧竖线串联头像形成讨论时间线，回复嵌在浅色分支里；更像一栋楼的回帖，结构感最强。',
+      old: true,
     },
     {
       key: 'comment-c',
@@ -92,6 +121,7 @@
       name: '对话气泡',
       ref: 'Threads / 微信',
       desc: '评论与回复都是圆角对话气泡，输入框固定在底部；轻快、有来有回，适合社区闲聊。',
+      old: true,
     },
     {
       key: 'comment-d',
@@ -99,6 +129,39 @@
       name: '双列评论卡片',
       ref: '小红书 / 酷安',
       desc: '每条评论独立成卡，桌面双列、移动单列；输入框单独成卡，扫读多条评论时最轻松。',
+      old: true,
+    },
+    {
+      key: 'comment-e',
+      code: 'E',
+      name: '平面清单',
+      ref: '即刻 / 微信朋友圈',
+      desc: '去掉气泡与嵌套卡片，发丝线分隔；主评论和回复都是平面文字，操作弱化为文字链接，顶部单行输入。',
+      points: ['最轻、最像聊天', '长列表滚动省力', '层级靠字重与缩进'],
+    },
+    {
+      key: 'comment-f',
+      code: 'F',
+      name: '卡片讨论',
+      ref: '小红书 / 豆瓣小组',
+      desc: '每条主评论一张圆角卡片，回复收进卡内无边框列表；输入框独立成卡，边界和层级更完整。',
+      points: ['卡片边界清楚', '回复区不套娃', '适合较长评论'],
+    },
+    {
+      key: 'comment-g',
+      code: 'G',
+      name: '分栏讨论',
+      ref: 'GitHub / 少数派',
+      desc: '桌面端评论列表与右侧输入卡分栏，利用宽屏；移动端收成单列并把输入卡提到最前面。',
+      points: ['桌面充分利用宽度', '输入框始终显眼', '双端结构差异最大'],
+    },
+    {
+      key: 'comment-h',
+      code: 'H',
+      name: '楼中楼',
+      ref: 'B站 / 知乎',
+      desc: '主评论平铺，回复收进浅色分支托盘并标注回复对象；操作收拢成轻胶囊与文字按钮，输入框置底。',
+      points: ['回复层级最清楚', '支持楼中楼展开', '熟悉的中文社区习惯'],
     },
   ];
 
@@ -155,7 +218,7 @@
     </aside>`;
   }
 
-  function replyList(variant, replies) {
+  function replyList(variant, replies, rootAuthor) {
     return replies.map((reply) => {
       if (variant === 'b') {
         return `<div class="cm-b-reply">
@@ -177,7 +240,7 @@
           <strong>${esc(reply.author)}</strong>：${esc(reply.text)}
         </div>`;
       }
-      return `<p class="cm-a-reply"><strong>${esc(reply.author)}</strong> 回复 <b>${esc(COMMENTS[0].author)}</b>：${esc(reply.text)}</p>`;
+      return `<p class="cm-a-reply"><strong>${esc(reply.author)}</strong> 回复 <b>${esc(reply.replyTo || rootAuthor)}</b>：${esc(reply.text)}</p>`;
     }).join('');
   }
 
@@ -197,7 +260,7 @@
           <div class="cm-a-main">
             <div class="cm-a-meta"><strong>${esc(comment.author)}</strong><span>${esc(comment.time)}</span></div>
             <p>${esc(comment.text)}</p>
-            ${comment.replies ? `<div class="cm-a-replies">${replyList('a', comment.replies)}</div>` : ''}
+            ${comment.replies ? `<div class="cm-a-replies">${replyList('a', comment.replies, comment.author)}</div>` : ''}
             <div class="cm-a-actions">
               <button type="button" data-action="toast" data-toast="回复评论（原型演示）">回复</button>
               <button type="button" data-action="toast" data-toast="举报评论（原型演示）">举报</button>
@@ -228,7 +291,7 @@
               <button type="button" data-action="toast" data-toast="回复评论（原型演示）">回复</button>
             </div>
             <p>${esc(comment.text)}</p>
-            ${comment.replies ? `<div class="cm-b-replies">${replyList('b', comment.replies)}</div>` : ''}
+            ${comment.replies ? `<div class="cm-b-replies">${replyList('b', comment.replies, comment.author)}</div>` : ''}
           </div>
         </article>`).join('')}
       </div>
@@ -248,7 +311,7 @@
             <div class="cm-c-bubble">
               <div class="cm-c-meta"><strong>${esc(comment.author)}</strong><span>${esc(comment.time)}</span></div>
               <p>${esc(comment.text)}</p>
-              ${comment.replies ? replyList('c', comment.replies) : ''}
+              ${comment.replies ? replyList('c', comment.replies, comment.author) : ''}
             </div>
             <div class="cm-c-actions">
               <button type="button" class="cm-c-reply-btn" data-action="toast" data-toast="回复评论（原型演示）">${icon('reply')}回复</button>
@@ -280,7 +343,7 @@
             <div><strong>${esc(comment.author)}</strong><span>${esc(comment.time)}</span></div>
           </header>
           <p>${esc(comment.text)}</p>
-          ${comment.replies ? `<div class="cm-d-replies">${replyList('d', comment.replies)}</div>` : ''}
+          ${comment.replies ? `<div class="cm-d-replies">${replyList('d', comment.replies, comment.author)}</div>` : ''}
           <footer class="cm-d-card-foot">
             <button type="button" data-action="toast" data-toast="回复评论（原型演示）">回复</button>
             <button type="button" data-action="toast" data-toast="举报评论（原型演示）">举报</button>
@@ -291,11 +354,232 @@
     </section>`;
   }
 
+  function authorBadge(item) {
+    return item.isAuthor ? '<span class="cm-author-badge">作者</span>' : '';
+  }
+
+  function rootMeta(comment) {
+    return `<strong>${esc(comment.author)}</strong>${authorBadge(comment)}<span class="cm-time">${esc(comment.time)}</span>`;
+  }
+
+  function replyMeta(reply) {
+    return `<strong>${esc(reply.author)}</strong>${authorBadge(reply)}${reply.replyTo ? ` <span class="cm-reply-label">回复</span> <b>${esc(reply.replyTo)}</b>` : ''} <span class="cm-time">${esc(reply.time)}</span>`;
+  }
+
+  function secondaryActions(item, kind) {
+    if (item.canDelete) {
+      return `<button type="button" class="is-danger" data-action="toast" data-toast="删除${kind}（原型演示）">删除</button>`;
+    }
+    return `<button type="button" data-action="toast" data-toast="举报${kind}（原型演示）">举报</button>`;
+  }
+
+  function moreReplies(comment, cls) {
+    const loaded = (comment.replies || []).length;
+    if (!(comment.replyCount > loaded)) return '';
+    return `<button type="button" class="${cls}" data-action="toast" data-toast="加载全部 ${comment.replyCount} 条回复（原型演示）">查看全部 ${comment.replyCount} 条回复${icon('chevron-down')}</button>`;
+  }
+
+  /* ---------- E 平面清单 ---------- */
+
+  function commentE() {
+    const items = COMMENTS.map((comment) => {
+      const replies = comment.replies || [];
+      const repliesHtml = replies.length || comment.replyCount > replies.length
+        ? `<div class="cm-e-replies">
+            ${replies.map((reply) => `<div class="cm-e-reply">
+              <div class="cm-e-reply-meta">${replyMeta(reply)}</div>
+              <p class="cm-e-reply-text">${esc(reply.text)}</p>
+              <div class="cm-e-reply-actions">
+                <button type="button" data-action="toast" data-toast="回复评论（原型演示）">回复</button>
+                ${secondaryActions(reply, '回复')}
+              </div>
+            </div>`).join('')}
+            ${moreReplies(comment, 'cm-e-more-replies')}
+          </div>`
+        : '';
+      return `<article class="cm-e-item">
+        ${avatar('md')}
+        <div class="cm-e-main">
+          <div class="cm-e-meta">${rootMeta(comment)}</div>
+          <p class="cm-e-text">${esc(comment.text)}</p>
+          <div class="cm-e-actions">
+            <button type="button" data-action="toast" data-toast="回复评论（原型演示）">回复</button>
+            ${secondaryActions(comment, '评论')}
+          </div>
+          ${repliesHtml}
+        </div>
+      </article>`;
+    }).join('');
+    return `<section class="cm-e">
+      <header class="cm-e-head"><h2>评论</h2><span>${POST.commentTotal}</span></header>
+      <form class="cm-e-composer" onsubmit="return false">
+        ${avatar('md')}
+        <div class="cm-e-composer-box">
+          <input type="text" placeholder="写下你的评论…" aria-label="写评论">
+          <button type="submit" data-action="toast" data-toast="评论已发布（原型演示）">发布</button>
+        </div>
+      </form>
+      <div class="cm-e-list">${items}</div>
+      <div class="cm-e-more"><button type="button" class="cm-e-loadmore" data-action="toast" data-toast="加载更多评论（原型演示）">加载更多评论</button></div>
+    </section>`;
+  }
+
+  /* ---------- F 卡片讨论 ---------- */
+
+  function commentF() {
+    const cards = COMMENTS.map((comment) => {
+      const replies = comment.replies || [];
+      const repliesHtml = replies.length || comment.replyCount > replies.length
+        ? `<div class="cm-f-replies">
+            ${replies.map((reply) => `<div class="cm-f-reply">
+              <div class="cm-f-reply-meta">${replyMeta(reply)}</div>
+              <p>${esc(reply.text)}</p>
+              <div class="cm-f-reply-actions">
+                <button type="button" data-action="toast" data-toast="回复评论（原型演示）">回复</button>
+                ${secondaryActions(reply, '回复')}
+              </div>
+            </div>`).join('')}
+            ${moreReplies(comment, 'cm-f-more-replies')}
+          </div>`
+        : '';
+      return `<article class="cm-f-card">
+        <header class="cm-f-card-head">
+          ${avatar('md')}
+          <div class="cm-f-who"><div class="cm-f-name">${rootMeta(comment)}</div></div>
+        </header>
+        <p class="cm-f-text">${esc(comment.text)}</p>
+        ${repliesHtml}
+        <footer class="cm-f-card-foot">
+          <button type="button" class="cm-f-reply-btn" data-action="toast" data-toast="回复评论（原型演示）">${icon('reply')}回复</button>
+          <div class="cm-f-secondary">${secondaryActions(comment, '评论')}</div>
+        </footer>
+      </article>`;
+    }).join('');
+    return `<section class="cm-f">
+      <header class="cm-f-head-row"><h2>评论</h2><span>${POST.commentTotal}</span></header>
+      <form class="cm-f-composer" onsubmit="return false">
+        ${avatar('md')}
+        <div class="cm-f-composer-main">
+          <textarea rows="2" placeholder="写下你的评论…" aria-label="写评论"></textarea>
+          <div class="cm-f-composer-foot">
+            <button type="submit" data-action="toast" data-toast="评论已发布（原型演示）">发布</button>
+          </div>
+        </div>
+      </form>
+      <div class="cm-f-list">${cards}</div>
+      <div class="cm-f-more"><button type="button" class="cm-f-loadmore" data-action="toast" data-toast="加载更多评论（原型演示）">加载更多评论</button></div>
+    </section>`;
+  }
+
+  /* ---------- G 分栏讨论 ---------- */
+
+  function commentG() {
+    const items = COMMENTS.map((comment) => {
+      const replies = comment.replies || [];
+      const repliesHtml = replies.length || comment.replyCount > replies.length
+        ? `<div class="cm-g-replies">
+            ${replies.map((reply) => `<div class="cm-g-reply">
+              ${avatar('xs')}
+              <div class="cm-g-reply-main">
+                <div class="cm-g-reply-meta">${replyMeta(reply)}</div>
+                <p>${esc(reply.text)}</p>
+                <div class="cm-g-reply-actions">
+                  <button type="button" data-action="toast" data-toast="回复评论（原型演示）">回复</button>
+                  ${secondaryActions(reply, '回复')}
+                </div>
+              </div>
+            </div>`).join('')}
+            ${moreReplies(comment, 'cm-g-more-replies')}
+          </div>`
+        : '';
+      return `<article class="cm-g-item">
+        ${avatar('md')}
+        <div class="cm-g-main">
+          <div class="cm-g-meta">${rootMeta(comment)}</div>
+          <p class="cm-g-text">${esc(comment.text)}</p>
+          <div class="cm-g-actions">
+            <button type="button" data-action="toast" data-toast="回复评论（原型演示）">回复</button>
+            ${secondaryActions(comment, '评论')}
+          </div>
+          ${repliesHtml}
+        </div>
+      </article>`;
+    }).join('');
+    return `<section class="cm-g">
+      <header class="cm-g-head"><h2>评论</h2><span>${POST.commentTotal}</span></header>
+      <div class="cm-g-layout">
+        <div class="cm-g-list-wrap">
+          <div class="cm-g-list">${items}</div>
+          <div class="cm-g-more"><button type="button" class="cm-g-loadmore" data-action="toast" data-toast="加载更多评论（原型演示）">加载更多评论</button></div>
+        </div>
+        <aside class="cm-g-composer-card">
+          <h3>写评论</h3>
+          <textarea rows="4" placeholder="写下你的评论…" aria-label="写评论"></textarea>
+          <button type="button" data-action="toast" data-toast="评论已发布（原型演示）">发布评论</button>
+        </aside>
+      </div>
+    </section>`;
+  }
+
+  /* ---------- H 楼中楼 ---------- */
+
+  function commentH() {
+    const items = COMMENTS.map((comment) => {
+      const replies = comment.replies || [];
+      const repliesHtml = replies.length || comment.replyCount > replies.length
+        ? `<div class="cm-h-replies">
+            ${replies.map((reply) => `<div class="cm-h-reply">
+              ${avatar('xs')}
+              <div class="cm-h-reply-main">
+                <div class="cm-h-reply-meta">${replyMeta(reply)}</div>
+                <p>${esc(reply.text)}</p>
+                <div class="cm-h-reply-actions">
+                  <button type="button" data-action="toast" data-toast="回复评论（原型演示）">回复</button>
+                  ${secondaryActions(reply, '回复')}
+                </div>
+              </div>
+            </div>`).join('')}
+            ${moreReplies(comment, 'cm-h-more-replies')}
+          </div>`
+        : '';
+      return `<article class="cm-h-item">
+        ${avatar('md')}
+        <div class="cm-h-main">
+          <div class="cm-h-meta">${rootMeta(comment)}</div>
+          <p class="cm-h-text">${esc(comment.text)}</p>
+          ${repliesHtml}
+          <div class="cm-h-actions">
+            <button type="button" class="cm-h-reply-btn" data-action="toast" data-toast="回复评论（原型演示）">${icon('reply')}回复</button>
+            <div class="cm-h-secondary">${secondaryActions(comment, '评论')}</div>
+          </div>
+        </div>
+      </article>`;
+    }).join('');
+    return `<section class="cm-h dt-surface">
+      <header class="cm-h-head"><h2>评论</h2><span>${POST.commentTotal}</span></header>
+      <div class="cm-h-list">${items}</div>
+      <div class="cm-h-more"><button type="button" class="cm-h-loadmore" data-action="toast" data-toast="加载更多评论（原型演示）">加载更多评论</button></div>
+      <form class="cm-h-composer" onsubmit="return false">
+        ${avatar('md')}
+        <div class="cm-h-composer-box">
+          <textarea rows="2" placeholder="写下你的评论…" aria-label="写评论"></textarea>
+          <div class="cm-h-composer-foot">
+            <button type="submit" data-action="toast" data-toast="评论已发布（原型演示）">发布</button>
+          </div>
+        </div>
+      </form>
+    </section>`;
+  }
+
   const RENDERERS = {
     'comment-a': commentA,
     'comment-b': commentB,
     'comment-c': commentC,
     'comment-d': commentD,
+    'comment-e': commentE,
+    'comment-f': commentF,
+    'comment-g': commentG,
+    'comment-h': commentH,
   };
 
   function render(schemeKey) {
