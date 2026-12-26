@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="傍晚的校园篮球场">
+  <rect width="800" height="600" fill="#E4E9DF"/>
+  <rect width="800" height="300" fill="#D5E1D6"/>
+  <rect y="400" width="800" height="200" fill="#D9A273"/>
+  <path d="M0 400h800" stroke="#F8EFE0" stroke-width="12"/>
+  <path d="M250 400 150 600M550 400l100 200" stroke="#F8EFE0" stroke-width="10" opacity=".7"/>
+  <circle cx="650" cy="130" r="54" fill="#E7B08A"/>
+  <rect x="580" y="160" width="160" height="116" rx="8" fill="#FBF5E8" stroke="#1F5A45" stroke-width="12"/>
+  <rect x="616" y="198" width="88" height="58" rx="4" fill="none" stroke="#1F5A45" stroke-width="8"/>
+  <path d="M692 276v36" stroke="#1F5A45" stroke-width="10"/>
+  <path d="M652 312h92" stroke="#C96B3B" stroke-width="12" stroke-linecap="round"/>
+  <g>
+    <circle cx="300" cy="376" r="78" fill="#C96B3B"/>
+    <path d="M300 298c26 30 38 62 38 78s-12 48-38 78M300 298c-26 30-38 62-38 78s12 48 38 78M222 376h156M232 336c40 22 96 22 136 0M232 416c40-22 96-22 136 0" fill="none" stroke="#7A3E1D" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <path d="M110 438c18-34 44-46 72-38s44 30 46 58Z" fill="#4E7E69"/>
+  <path d="M72 458c12-22 30-30 48-24s28 18 30 34Z" fill="#7FA998"/>
+  <path d="M120 420v-70M120 350l28-22M120 366l-26-18" stroke="#1F5A45" stroke-width="10" stroke-linecap="round"/>
+</svg>

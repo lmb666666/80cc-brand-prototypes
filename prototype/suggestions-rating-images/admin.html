@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>管理后台 · 建议与评分图集 · 80CC 功能原型</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/proto.css">
+</head>
+<body class="admin-page" data-page="admin" data-admin-page data-theme-default="light">
+  <div class="admin-shell">
+    <aside class="admin-side">
+      <a class="admin-brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M14.4 0H33.6A14.4 14.4 0 0 1 48 14.4V44.16A3.84 3.84 0 0 1 44.16 48H14.4A14.4 14.4 0 0 1 0 33.6V14.4A14.4 14.4 0 0 1 14.4 0Z" fill="var(--logo-bg)"/>
+          <path d="M35.52 48L48 35.52V48Z" fill="var(--logo-fold)"/>
+          <text x="24" y="31" text-anchor="middle" font-size="22.1" font-weight="900" letter-spacing="-1.4" fill="var(--logo-fg)">80</text>
+        </svg>
+        <span>80CC</span>
+        <small>PROTO</small>
+      </a>
+
+      <div class="admin-group">工作队列</div>
+      <nav class="admin-nav" aria-label="工作队列">
+        <a href="#" data-toast="数据总览原型未展开"><span data-icon="grid" data-icon-class="p-icon sm"></span>数据总览</a>
+        <a href="?view=rating-images" data-admin-view="rating-images"><span data-icon="inbox" data-icon-class="p-icon sm"></span>审核队列 <span class="badge">4</span></a>
+        <a href="?view=suggestions" data-admin-view="suggestions"><span data-icon="file-text" data-icon-class="p-icon sm"></span>建议反馈 <span class="badge">2</span></a>
+        <a href="#" data-toast="用户管理原型未展开"><span data-icon="user" data-icon-class="p-icon sm"></span>用户</a>
+      </nav>
+
+      <div class="admin-group">内容</div>
+      <nav class="admin-nav" aria-label="内容管理">
+        <a href="#" data-toast="内容管理原型未展开"><span data-icon="messages" data-icon-class="p-icon sm"></span>内容管理</a>
+        <a href="?view=gallery" data-admin-view="gallery"><span data-icon="star" data-icon-class="p-icon sm"></span>评分对象库</a>
+        <a href="#" data-toast="首页展示原型未展开"><span data-icon="megaphone" data-icon-class="p-icon sm"></span>首页展示</a>
+      </nav>
+
+      <div class="admin-group">系统</div>
+      <nav class="admin-nav" aria-label="系统">
+        <a href="#" data-toast="外部服务原型未展开"><span data-icon="settings" data-icon-class="p-icon sm"></span>外部服务</a>
+        <a href="#" data-toast="微信机器人原型未展开"><span data-icon="messages" data-icon-class="p-icon sm"></span>微信机器人</a>
+        <a href="#" data-toast="操作日志原型未展开"><span data-icon="clock" data-icon-class="p-icon sm"></span>操作日志</a>
+      </nav>
+
+      <div class="admin-side-foot">
+        <a href="index.html" style="display:inline-flex;align-items:center;gap:5px;color:var(--brand);font-weight:650">
+          <span data-icon="chevron-left" data-icon-class="p-icon sm"></span>返回原型总览
+        </a>
+        <p style="margin-top:6px">模拟数据，不落库；仅评审界面与流程。</p>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-top">
+        <span class="admin-top-title">管理后台 · 功能原型</span>
+        <div class="admin-top-right">
+          <button class="p-btn sm icon ghost" type="button" data-theme-toggle aria-label="切换主题"></button>
+          <span class="admin-user"><span class="dot"></span>超级管理员</span>
+        </div>
+      </header>
+
+      <nav class="admin-mobile-nav" aria-label="后台原型分区">
+        <a href="?view=suggestions" data-admin-view="suggestions">建议反馈</a>
+        <a href="?view=rating-images" data-admin-view="rating-images">审核队列</a>
+        <a href="?view=gallery" data-admin-view="gallery">评分对象库</a>
+        <a href="index.html">返回总览</a>
+      </nav>
+
+      <main class="admin-content">
+        <!-- 建议反馈 -->
+        <section data-admin-panel="suggestions" hidden>
+          <div class="admin-head">
+            <div>
+              <h1>建议反馈</h1>
+              <p>用户提交的功能建议、Bug 和体验问题；只进后台，不公开展示、不回复用户。</p>
+            </div>
+          </div>
+
+          <div class="admin-toolbar">
+            <div class="admin-search">
+              <span data-icon="search" data-icon-class="p-icon sm"></span>
+              <input class="p-input" id="suggest-admin-search" type="search" placeholder="搜索建议内容或用户" aria-label="搜索建议">
+            </div>
+            <div class="p-chip-row" role="group" aria-label="建议类型">
+              <button class="p-chip active" type="button" data-sg-filter="category" data-value="">全部类型</button>
+              <button class="p-chip" type="button" data-sg-filter="category" data-value="功能建议">功能建议</button>
+              <button class="p-chip" type="button" data-sg-filter="category" data-value="Bug 反馈">Bug 反馈</button>
+              <button class="p-chip" type="button" data-sg-filter="category" data-value="体验问题">体验问题</button>
+              <button class="p-chip" type="button" data-sg-filter="category" data-value="其他">其他</button>
+            </div>
+            <div class="p-chip-row" role="group" aria-label="处理状态">
+              <button class="p-chip active" type="button" data-sg-filter="status" data-value="">全部状态</button>
+              <button class="p-chip" type="button" data-sg-filter="status" data-value="pending">待处理</button>
+              <button class="p-chip" type="button" data-sg-filter="status" data-value="handled">已处理</button>
+            </div>
+          </div>
+
+          <div class="admin-suggestlist" id="suggest-admin-list">
+            <article class="admin-suggest" data-suggest-item data-id="sg1" data-category="功能建议" data-status="pending" data-user="林小满 · ID 1024" data-time="今天 10:24" data-page="/market" data-version="v1.8.2"
+              data-content="希望交易市场能按价格排序，现在找便宜一点的商品得一直往下翻。">
+              <div>
+                <div class="admin-suggest-top">
+                  <span class="p-badge brand">功能建议</span>
+                </div>
+                <p class="admin-suggest-content">希望交易市场能按价格排序，现在找便宜一点的商品得一直往下翻。</p>
+                <div class="admin-suggest-meta">
+                  <span>林小满 · ID 1024</span>
+                  <span>今天 10:24</span>
+                  <span>页面 /market</span>
+                </div>
+              </div>
+              <div class="admin-suggest-actions">
+                <span class="p-badge warning" data-suggest-badge>待处理</span>
+                <button class="p-btn outline sm" type="button" data-toggle-handled>标记已处理</button>
+              </div>
+            </article>
+
+            <article class="admin-suggest" data-suggest-item data-id="sg2" data-category="Bug 反馈" data-status="pending" data-user="陈屿 · ID 2048" data-time="今天 09:51" data-page="/posts/128" data-version="v1.8.2"
+              data-content="帖子详情页点返回发帖墙时，刚才的滚动位置会回到最上面，每次都要重新往下找。">
+              <div>
+                <div class="admin-suggest-top">
+                  <span class="p-badge danger">Bug 反馈</span>
+                </div>
+                <p class="admin-suggest-content">帖子详情页点返回发帖墙时，刚才的滚动位置会回到最上面，每次都要重新往下找。</p>
+                <div class="admin-suggest-meta">
+                  <span>陈屿 · ID 2048</span>
+                  <span>今天 09:51</span>
+                  <span>页面 /posts/128</span>
+                </div>
+              </div>
+              <div class="admin-suggest-actions">
+                <span class="p-badge warning" data-suggest-badge>待处理</span>
+                <button class="p-btn outline sm" type="button" data-toggle-handled>标记已处理</button>
+              </div>
+            </article>
+
+            <article class="admin-suggest" data-suggest-item data-id="sg3" data-category="体验问题" data-status="pending" data-user="许知夏 · ID 3072" data-time="昨天 21:16" data-page="/publish?type=lost-found" data-version="v1.8.1"
+              data-content="发失物招领时选时间要来回点两次，日期和小时能不能直接输入，或者默认填当前时间。">
+              <div>
+                <div class="admin-suggest-top">
+                  <span class="p-badge info">体验问题</span>
+                </div>
+                <p class="admin-suggest-content">发失物招领时选时间要来回点两次，日期和小时能不能直接输入，或者默认填当前时间。</p>
+                <div class="admin-suggest-meta">
+                  <span>许知夏 · ID 3072</span>
+                  <span>昨天 21:16</span>
+                  <span>页面 /publish?type=lost-found</span>
+                </div>
+              </div>
+              <div class="admin-suggest-actions">
+                <span class="p-badge warning" data-suggest-badge>待处理</span>
+                <button class="p-btn outline sm" type="button" data-toggle-handled>标记已处理</button>
+              </div>
+            </article>
+
+            <article class="admin-suggest handled" data-suggest-item data-id="sg4" data-category="其他" data-status="handled" data-user="阿禾 · ID 4096" data-time="昨天 18:02" data-page="/ratings/3" data-version="v1.8.1"
+              data-content="图书馆四楼靠窗有几个插座没电了，能不能帮忙反馈给后勤。">
+              <div>
+                <div class="admin-suggest-top">
+                  <span class="p-badge muted">其他</span>
+                </div>
+                <p class="admin-suggest-content">图书馆四楼靠窗有几个插座没电了，能不能帮忙反馈给后勤。</p>
+                <div class="admin-suggest-meta">
+                  <span>阿禾 · ID 4096</span>
+                  <span>昨天 18:02</span>
+                  <span>页面 /ratings/3</span>
+                </div>
+              </div>
+              <div class="admin-suggest-actions">
+                <span class="p-badge success" data-suggest-badge>已处理</span>
+                <button class="p-btn outline sm" type="button" data-toggle-handled>恢复待处理</button>
+              </div>
+            </article>
+          </div>
+          <div class="admin-empty" id="suggest-admin-empty" hidden>没有符合条件的建议</div>
+        </section>
+
+        <!-- 统一审核队列 -->
+        <section data-admin-panel="rating-images" hidden>
+          <div class="admin-head">
+            <div>
+              <h1>审核队列</h1>
+              <p>内容、举报、申诉、评分申请与评分图片统一处理；评分图片通过后进入对象图集。</p>
+            </div>
+          </div>
+
+          <div class="queue-tabs" role="tablist" aria-label="审核类型">
+            <button class="queue-tab" type="button" role="tab" data-queue-other="内容审核">内容审核 <b>12</b></button>
+            <button class="queue-tab" type="button" role="tab" data-queue-other="举报">举报 <b>4</b></button>
+            <button class="queue-tab" type="button" role="tab" data-queue-other="申诉">申诉 <b>1</b></button>
+            <button class="queue-tab" type="button" role="tab" data-queue-other="评分申请">评分申请 <b>2</b></button>
+            <button class="queue-tab active new" type="button" role="tab" aria-selected="true" data-queue-rating-tab>评分图片 <b data-queue-rating-tab data-rating-image-count>4</b></button>
+          </div>
+
+          <div class="queue-layout">
+            <div class="queue-list" id="queue-list"></div>
+            <div class="queue-detail p-card" id="queue-detail"></div>
+            <div class="queue-empty" id="queue-empty" hidden>
+              评分图片已全部处理完。<br>
+              <span style="display:inline-block;margin-top:8px;font-size:11.5px">通过后的图片会进入对应评分对象图集，并刷新榜单与卡片缓存。</span>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap">
+            <span class="tiny muted">仅评分图片分类可在此原型中操作；其他分类保留现有统一队列能力。</span>
+            <button class="p-btn outline sm" type="button" data-queue-all-done>模拟处理本页剩余</button>
+          </div>
+        </section>
+
+        <!-- 评分对象图库 -->
+        <section data-admin-panel="gallery" hidden>
+          <div class="admin-head">
+            <div>
+              <h1>评分对象库</h1>
+              <p>管理评分对象的官方图与用户贡献图集；用户贡献图需审核，官方图自动通过。</p>
+            </div>
+            <button class="p-btn outline sm" type="button" data-to-admin-view="rating-images">
+              <span data-icon="inbox" data-icon-class="p-icon sm"></span>待审核图片
+            </button>
+          </div>
+
+          <div class="gallery-admin-layout">
+            <div class="admin-object-list">
+              <button class="admin-object active" type="button" data-admin-object="o1" data-object-name="一食堂麻辣香锅">
+                <span class="p-side-thumb"><img src="assets/img/stirfry.svg" alt=""></span>
+                <span class="admin-object-main"><strong>一食堂麻辣香锅</strong><span>餐饮 · 32 人评分</span></span>
+                <span class="admin-object-count" data-object-count>4 张</span>
+              </button>
+              <button class="admin-object" type="button" data-admin-object="o2" data-object-name="图书馆四楼自习区">
+                <span class="p-side-thumb"><img src="assets/img/library.svg" alt=""></span>
+                <span class="admin-object-main"><strong>图书馆四楼自习区</strong><span>设施 · 46 人评分</span></span>
+                <span class="admin-object-count" data-object-count>3 张</span>
+              </button>
+              <button class="admin-object" type="button" data-admin-object="o3" data-object-name="东区篮球场">
+                <span class="p-side-thumb"><img src="assets/img/basketball.svg" alt=""></span>
+                <span class="admin-object-main"><strong>东区篮球场</strong><span>设施 · 18 人评分</span></span>
+                <span class="admin-object-count" data-object-count>2 张</span>
+              </button>
+              <button class="admin-object" type="button" data-admin-object="o4" data-object-name="三食堂麻辣烫">
+                <span class="p-side-thumb"><img src="assets/img/noodles.svg" alt=""></span>
+                <span class="admin-object-main"><strong>三食堂麻辣烫</strong><span>餐饮 · 21 人评分</span></span>
+                <span class="admin-object-count" data-object-count>0 张</span>
+              </button>
+            </div>
+
+            <div class="p-card admin-gallery">
+              <div class="admin-gallery-head">
+                <div>
+                  <h2 id="admin-gallery-title">一食堂麻辣香锅</h2>
+                  <p id="admin-gallery-sub">4 张图片 · 官方图自动通过 · 用户图需审核</p>
+                </div>
+                <button class="p-btn primary sm" type="button" id="admin-gallery-upload">
+                  <span data-icon="upload" data-icon-class="p-icon sm"></span>上传官方图
+                </button>
+              </div>
+              <div class="admin-gallery-grid" id="admin-gallery-grid"></div>
+              <div class="admin-empty" id="admin-gallery-empty" hidden>该对象还没有图片，可以上传官方图或等待用户贡献。</div>
+              <div class="admin-gallery-foot">
+                <span>顺序决定前端图集轮播顺序</span>
+                <span>上限 50 张</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- 建议详情弹层 -->
+  <div class="p-modal-backdrop" id="suggest-detail-modal" hidden>
+    <div class="p-modal" role="dialog" aria-modal="true" aria-labelledby="suggest-detail-title">
+      <div class="p-modal-head">
+        <div>
+          <h2 id="suggest-detail-title">建议详情</h2>
+          <p>仅后台可见，不向其他用户展示，也不回复用户。</p>
+        </div>
+        <button class="p-btn sm icon ghost" type="button" data-close-suggest aria-label="关闭">
+          <span data-icon="x" data-icon-class="p-icon"></span>
+        </button>
+      </div>
+      <div class="admin-detail-content">
+        <div class="detail-meta" style="margin-bottom:10px">
+          <span class="p-badge brand" data-detail-category></span>
+          <span class="p-badge warning" data-detail-status></span>
+        </div>
+        <div class="admin-detail-text" data-detail-content></div>
+        <div class="admin-detail-meta">
+          <span>提交用户：<strong data-detail-user></strong></span>
+          <span>提交时间：<strong data-detail-time></strong></span>
+          <span>页面路径：<strong data-detail-page></strong></span>
+          <span>App 版本：<strong data-detail-version></strong></span>
+        </div>
+      </div>
+      <div class="p-modal-foot">
+        <button class="p-btn outline" type="button" data-close-suggest>关闭</button>
+        <button class="p-btn primary" type="button" data-detail-toggle>标记已处理</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/proto.js"></script>
+</body>
+</html>

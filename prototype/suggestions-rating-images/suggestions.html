@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>建议 · 80CC 功能原型</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/proto.css">
+</head>
+<body data-page="suggestions" data-shell="suggestions">
+  <header id="proto-d-header" class="d-header"></header>
+  <header id="proto-m-header" class="m-header"></header>
+
+  <div class="shell fp-shell">
+    <aside id="proto-d-sidebar" class="d-sidebar"></aside>
+    <main class="page">
+      <div class="page-inner">
+        <div class="suggest-wrap">
+          <header class="p-page-head">
+            <div>
+              <h1>建议</h1>
+              <p>想增加的功能、遇到的 Bug 或用着不顺手的地方，都可以告诉我们。</p>
+            </div>
+          </header>
+
+          <section class="p-card suggest-card">
+            <form id="suggest-form" novalidate>
+              <div class="p-field">
+                <div class="p-field-label">类型</div>
+                <div class="p-chip-row" role="group" aria-label="建议类型">
+                  <button class="p-chip active" type="button" data-suggest-type="功能建议">功能建议</button>
+                  <button class="p-chip" type="button" data-suggest-type="Bug 反馈">Bug 反馈</button>
+                  <button class="p-chip" type="button" data-suggest-type="体验问题">体验问题</button>
+                  <button class="p-chip" type="button" data-suggest-type="其他">其他</button>
+                </div>
+              </div>
+
+              <div class="p-field">
+                <label class="p-field-label" for="suggest-content">
+                  <span>内容</span>
+                  <span>10–1000 字</span>
+                </label>
+                <textarea
+                  id="suggest-content"
+                  class="p-textarea"
+                  maxlength="1000"
+                  placeholder="想增加什么功能，或者哪里用着不顺手？尽量说清楚具体场景。"
+                  aria-describedby="suggest-error"
+                ></textarea>
+                <p class="p-counter" id="suggest-count">0 / 1000</p>
+                <p class="p-field-error" id="suggest-error" role="alert"></p>
+              </div>
+
+              <div class="suggest-note">
+                <span data-icon="shield" data-icon-class="p-icon sm"></span>
+                <span>只提交给管理员查看，不会公开展示给其他用户。提交时会自动附上当前页面路径和 App 版本，方便定位问题。</span>
+              </div>
+
+              <div class="suggest-actions">
+                <span class="meta">不传图片，提交后无需等待审核。</span>
+                <button class="p-btn primary" type="submit" id="suggest-submit">提交建议</button>
+              </div>
+            </form>
+
+            <div class="suggest-success" id="suggest-success" hidden>
+              <div class="suggest-success-icon">
+                <span data-icon="check" data-icon-class="p-icon lg"></span>
+              </div>
+              <h2>已收到</h2>
+              <p>感谢反馈，管理员会在后台查看。</p>
+              <p class="suggest-meta" id="suggest-success-meta" style="justify-content:center"></p>
+              <button class="p-btn outline" type="button" id="suggest-again">再提一条</button>
+            </div>
+          </section>
+
+          <div class="suggest-meta">
+            <span>入口：移动端「模块 → 校园服务 → 建议」</span>
+            <span>桌面端「我的 → 服务 → 建议」</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <nav id="proto-m-nav" class="m-nav"></nav>
+  <script src="assets/proto.js"></script>
+</body>
+</html>

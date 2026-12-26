@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>一食堂麻辣香锅 · 评分详情 · 80CC 功能原型</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/proto.css">
+</head>
+<body data-page="detail" data-shell="ratings">
+  <header id="proto-d-header" class="d-header"></header>
+  <header id="proto-m-header" class="m-header"></header>
+
+  <div class="shell fp-shell">
+    <aside id="proto-d-sidebar" class="d-sidebar"></aside>
+    <main class="page">
+      <div class="page-inner">
+        <div class="detail-layout">
+          <div>
+            <button class="p-btn ghost sm" type="button" onclick="location.href='ratings.html'">
+              <span data-icon="chevron-left" data-icon-class="p-icon sm"></span>返回评分榜
+            </button>
+          </div>
+
+          <article class="p-card detail-card">
+            <header class="detail-head">
+              <div class="min-w-0">
+                <div class="detail-meta">
+                  <span class="p-badge brand">餐饮</span>
+                  <span class="p-badge muted">一食堂二楼窗口</span>
+                </div>
+                <h1 class="detail-title">一食堂麻辣香锅</h1>
+                <p class="detail-desc">自选称重，番茄和麻辣锅底比较稳定，午高峰排队约 10 分钟。</p>
+              </div>
+              <button class="p-btn sm icon ghost" type="button" data-toast="更多操作：举报对象（原型）" aria-label="更多操作">
+                <span data-icon="more" data-icon-class="p-icon"></span>
+              </button>
+            </header>
+
+            <div class="gallery" data-gallery>
+              <div class="gallery-stage">
+                <div class="p-rating-slide active" data-gslide><img src="assets/img/stirfry.svg" alt="一食堂麻辣香锅"></div>
+                <div class="p-rating-slide" data-gslide><img src="assets/img/noodles.svg" alt="一食堂麻辣香锅"></div>
+                <div class="p-rating-slide" data-gslide><img src="assets/img/canteen.svg" alt="一食堂麻辣香锅"></div>
+                <div class="p-rating-slide" data-gslide><img src="assets/img/menu.svg" alt="一食堂麻辣香锅"></div>
+                <span class="p-rating-count"><span data-icon="image-plus" data-icon-class="p-icon xs"></span>4 图</span>
+              </div>
+              <div class="gallery-thumbs" aria-label="图片缩略图">
+                <button class="gallery-thumb active" type="button" data-gthumb aria-label="查看第 1 张图"><img src="assets/img/stirfry.svg" alt=""></button>
+                <button class="gallery-thumb" type="button" data-gthumb aria-label="查看第 2 张图"><img src="assets/img/noodles.svg" alt=""></button>
+                <button class="gallery-thumb" type="button" data-gthumb aria-label="查看第 3 张图"><img src="assets/img/canteen.svg" alt=""></button>
+                <button class="gallery-thumb" type="button" data-gthumb aria-label="查看第 4 张图"><img src="assets/img/menu.svg" alt=""></button>
+              </div>
+              <div class="gallery-foot">
+                <span>4 张图片 · 点击可放大查看</span>
+                <button class="p-btn primary sm" type="button" data-open-contribute>
+                  <span data-icon="image-plus" data-icon-class="p-icon sm"></span>贡献图片
+                </button>
+              </div>
+            </div>
+
+            <div class="my-contrib" id="my-contrib">
+              <div class="my-contrib-head">我的贡献 <span>仅自己可见</span></div>
+              <div class="my-contrib-empty" id="my-contrib-empty" hidden>还没有提交过，审核结果只在这里显示。</div>
+              <div class="my-contrib-list" id="my-contrib-list">
+                <div class="my-contrib-item">
+                  <img src="assets/img/canteen.svg" alt="我的待审核图片">
+                  <span>审核中</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-score-row">
+              <div>
+                <div class="detail-score-main">
+                  <span class="detail-score-number">8.9<small>/10</small></span>
+                </div>
+                <p class="detail-score-sub">综合评分 · 32 人评分</p>
+                <div class="detail-ticks" aria-hidden="true">
+                  <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>
+                </div>
+              </div>
+              <div class="detail-dist">
+                <h3>评分分布</h3>
+                <div class="detail-dist-row"><span>10</span><div class="detail-dist-bar"><i style="width:36%"></i></div><b>12</b></div>
+                <div class="detail-dist-row"><span>9</span><div class="detail-dist-bar"><i style="width:28%"></i></div><b>9</b></div>
+                <div class="detail-dist-row"><span>8</span><div class="detail-dist-bar"><i style="width:19%"></i></div><b>6</b></div>
+                <div class="detail-dist-row"><span>7</span><div class="detail-dist-bar"><i style="width:10%"></i></div><b>3</b></div>
+                <div class="detail-dist-row"><span>6</span><div class="detail-dist-bar"><i style="width:4%"></i></div><b>1</b></div>
+                <div class="detail-dist-row"><span>5</span><div class="detail-dist-bar"><i style="width:3%"></i></div><b>1</b></div>
+              </div>
+            </div>
+
+            <div class="detail-my-rating">
+              <div class="mine">
+                <span class="p-badge brand">我的评分 9 分</span>
+                <p class="line-clamp">番茄牛腩面稳定发挥，窗口阿姨手不抖。</p>
+              </div>
+              <div style="display:flex;gap:6px;flex:none">
+                <button class="p-btn outline sm" type="button" data-toast="打开修改评分（原型）">修改</button>
+                <button class="p-btn ghost sm" type="button" data-toast="取消评分需二次确认（原型）" style="color:var(--danger)">取消评分</button>
+              </div>
+            </div>
+          </article>
+
+          <section class="p-card detail-card">
+            <div class="detail-section-head">
+              <h2>锐评</h2>
+              <div class="p-seg" role="group" aria-label="锐评排序">
+                <button class="active" type="button" data-toast="按最新排序（原型）">最新</button>
+                <button type="button" data-toast="按高分排序（原型）">高分</button>
+                <button type="button" data-toast="按低分排序（原型）">低分</button>
+              </div>
+            </div>
+
+            <article class="detail-review">
+              <span class="avatar sm"><span data-icon="user" data-icon-class="p-icon sm"></span></span>
+              <div class="detail-review-body">
+                <div class="detail-review-meta">
+                  <strong>汤圆</strong>
+                  <span class="p-badge brand" style="height:19px;padding:0 5px">9 分</span>
+                  <time>1 小时前</time>
+                </div>
+                <p>番茄牛腩面稳定发挥，窗口阿姨手不抖。麻辣锅底偏香，不太能吃辣的可以选微辣。</p>
+              </div>
+            </article>
+            <article class="detail-review">
+              <span class="avatar sm"><span data-icon="user" data-icon-class="p-icon sm"></span></span>
+              <div class="detail-review-body">
+                <div class="detail-review-meta">
+                  <strong>阿泽</strong>
+                  <span class="p-badge brand" style="height:19px;padding:0 5px">8 分</span>
+                  <time>昨天</time>
+                </div>
+                <p>午高峰人有点多，建议十二点前或者一点后去。菜品补得挺快，价格也还行。</p>
+              </div>
+            </article>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <nav id="proto-m-nav" class="m-nav"></nav>
+
+  <div class="p-modal-backdrop" id="contribute-modal" hidden>
+    <div class="p-modal" role="dialog" aria-modal="true" aria-labelledby="contribute-title">
+      <div class="p-modal-head">
+        <div>
+          <h2 id="contribute-title">贡献图片</h2>
+          <p>审核通过后会出现在对象图集里</p>
+        </div>
+        <button class="p-btn sm icon ghost" type="button" data-close-contribute aria-label="关闭">
+          <span data-icon="x" data-icon-class="p-icon"></span>
+        </button>
+      </div>
+      <div class="p-modal-body">
+        <div class="upload-grid" id="contribute-grid">
+          <button class="upload-add" type="button" id="contribute-add">
+            <span data-icon="image-plus" data-icon-class="p-icon lg"></span>
+            <span>添加图片</span>
+          </button>
+        </div>
+        <div class="upload-rules">
+          <strong>说明：</strong>单次最多 9 张；提交后进入后台人工审核，通过前不会公开展示；前端不显示贡献者信息。
+        </div>
+      </div>
+      <div class="p-modal-foot">
+        <button class="p-btn outline" type="button" data-close-contribute>取消</button>
+        <button class="p-btn primary" type="button" id="contribute-submit">提交审核</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/proto.js"></script>
+</body>
+</html>

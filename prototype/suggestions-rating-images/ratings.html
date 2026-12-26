@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>评分榜 · 图集轮播 · 80CC 功能原型</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/proto.css">
+</head>
+<body data-page="ratings" data-shell="ratings">
+  <header id="proto-d-header" class="d-header"></header>
+  <header id="proto-m-header" class="m-header"></header>
+
+  <div class="shell fp-shell">
+    <aside id="proto-d-sidebar" class="d-sidebar"></aside>
+    <main class="page">
+      <div class="page-inner">
+        <header class="p-page-head">
+          <div>
+            <h1>评分榜</h1>
+            <p>按分类查看校园评分排行</p>
+          </div>
+        </header>
+
+        <div class="ratings-layout">
+          <div class="ratings-main">
+            <div class="ratings-filters">
+              <div class="ratings-toolbar">
+                <div class="p-chip-row" role="group" aria-label="评分分类">
+                  <button class="p-chip active" type="button" data-filter-cat="">全部</button>
+                  <button class="p-chip" type="button" data-filter-cat="food">餐饮</button>
+                  <button class="p-chip" type="button" data-filter-cat="course">课程</button>
+                  <button class="p-chip" type="button" data-filter-cat="facility">设施</button>
+                  <button class="p-chip" type="button" data-filter-cat="event">活动</button>
+                  <button class="p-chip" type="button" data-filter-cat="other">其他</button>
+                </div>
+              </div>
+              <div class="ratings-toolbar">
+                <div class="p-seg" role="group" aria-label="榜单类型">
+                  <button class="active" type="button" data-board-type="overall">总榜</button>
+                  <button type="button" data-board-type="high">高分</button>
+                  <button type="button" data-board-type="low">低分</button>
+                  <button type="button" data-board-type="most_rated">最多评价</button>
+                </div>
+                <span class="p-badge muted">满 3 人评分上榜</span>
+              </div>
+            </div>
+
+            <div class="rating-stack">
+              <article class="p-rating has-media" data-rating-card data-category="food" data-band="high">
+                <div class="p-rating-media" data-carousel>
+                  <div class="p-rating-slide active" data-slide><img src="assets/img/stirfry.svg" alt="一食堂麻辣香锅"></div>
+                  <div class="p-rating-slide" data-slide><img src="assets/img/noodles.svg" alt="一食堂麻辣香锅"></div>
+                  <div class="p-rating-slide" data-slide><img src="assets/img/canteen.svg" alt="一食堂麻辣香锅"></div>
+                  <button class="p-rating-arrow prev" type="button" data-prev aria-label="上一张"><span data-icon="chevron-left" data-icon-class="p-icon sm"></span></button>
+                  <button class="p-rating-arrow next" type="button" data-next aria-label="下一张"><span data-icon="chevron-right" data-icon-class="p-icon sm"></span></button>
+                  <span class="p-rating-count"><span data-icon="image-plus" data-icon-class="p-icon xs"></span>3 图</span>
+                  <div class="p-rating-dots" aria-hidden="true">
+                    <button class="active" type="button" data-dot tabindex="-1"></button>
+                    <button type="button" data-dot tabindex="-1"></button>
+                    <button type="button" data-dot tabindex="-1"></button>
+                  </div>
+                </div>
+                <div class="p-rating-body">
+                  <div class="p-rating-head">
+                    <div class="p-rating-main">
+                      <div class="p-rating-top">
+                        <span class="p-rating-rank top">#1</span>
+                        <span class="p-rating-cat">餐饮</span>
+                        <h2 class="p-rating-name">一食堂麻辣香锅</h2>
+                      </div>
+                    </div>
+                    <div class="p-rating-score">8.9<small>/10</small></div>
+                  </div>
+                  <div class="p-rating-bar" aria-hidden="true">
+                    <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>
+                  </div>
+                  <div class="p-rating-sub">
+                    <span>32 人评分</span>
+                    <span class="p-badge highlight">评分榜</span>
+                  </div>
+                  <div class="p-rating-review">
+                    <p>“番茄牛腩面稳定发挥，窗口阿姨手不抖。”</p>
+                    <span class="by">汤圆</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="p-rating has-media" data-rating-card data-category="facility" data-band="high">
+                <div class="p-rating-media" data-carousel>
+                  <div class="p-rating-slide active" data-slide><img src="assets/img/library.svg" alt="图书馆四楼自习区"></div>
+                  <div class="p-rating-slide" data-slide><img src="assets/img/books.svg" alt="图书馆四楼自习区"></div>
+                  <div class="p-rating-slide" data-slide><img src="assets/img/notes.svg" alt="图书馆四楼自习区"></div>
+                  <button class="p-rating-arrow prev" type="button" data-prev aria-label="上一张"><span data-icon="chevron-left" data-icon-class="p-icon sm"></span></button>
+                  <button class="p-rating-arrow next" type="button" data-next aria-label="下一张"><span data-icon="chevron-right" data-icon-class="p-icon sm"></span></button>
+                  <span class="p-rating-count"><span data-icon="image-plus" data-icon-class="p-icon xs"></span>3 图</span>
+                  <div class="p-rating-dots" aria-hidden="true">
+                    <button class="active" type="button" data-dot tabindex="-1"></button>
+                    <button type="button" data-dot tabindex="-1"></button>
+                    <button type="button" data-dot tabindex="-1"></button>
+                  </div>
+                </div>
+                <div class="p-rating-body">
+                  <div class="p-rating-head">
+                    <div class="p-rating-main">
+                      <div class="p-rating-top">
+                        <span class="p-rating-rank top">#2</span>
+                        <span class="p-rating-cat">设施</span>
+                        <h2 class="p-rating-name">图书馆四楼自习区</h2>
+                      </div>
+                    </div>
+                    <div class="p-rating-score">8.7<small>/10</small></div>
+                  </div>
+                  <div class="p-rating-bar" aria-hidden="true">
+                    <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>
+                  </div>
+                  <div class="p-rating-sub">
+                    <span>46 人评分</span>
+                    <span class="p-badge highlight">评分榜</span>
+                  </div>
+                  <div class="p-rating-review">
+                    <p>“插座够用，靠窗安静，就是周末要早起占座。”</p>
+                    <span class="by">林小满</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="p-rating no-media" data-rating-card data-category="course" data-band="mid">
+                <div class="p-rating-body">
+                  <div class="p-rating-head">
+                    <div class="p-rating-main">
+                      <div class="p-rating-top">
+                        <span class="p-rating-rank">#3</span>
+                        <span class="p-rating-cat">课程</span>
+                        <h2 class="p-rating-name">高等数学 A</h2>
+                      </div>
+                    </div>
+                    <div class="p-rating-score mid">6.4<small>/10</small></div>
+                  </div>
+                  <div class="p-rating-bar" aria-hidden="true">
+                    <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i>
+                  </div>
+                  <div class="p-rating-sub">
+                    <span>37 人评分</span>
+                    <span class="p-badge highlight">评分榜</span>
+                  </div>
+                  <div class="p-rating-review">
+                    <p>“老师讲得细，但作业真的不少。”</p>
+                    <span class="by">北北</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="p-rating has-media" data-rating-card data-category="food" data-band="mid">
+                <div class="p-rating-media" data-carousel>
+                  <div class="p-rating-slide active" data-slide><img src="assets/img/noodles.svg" alt="三食堂麻辣烫"></div>
+                  <div class="p-rating-slide" data-slide><img src="assets/img/canteen.svg" alt="三食堂麻辣烫"></div>
+                  <button class="p-rating-arrow prev" type="button" data-prev aria-label="上一张"><span data-icon="chevron-left" data-icon-class="p-icon sm"></span></button>
+                  <button class="p-rating-arrow next" type="button" data-next aria-label="下一张"><span data-icon="chevron-right" data-icon-class="p-icon sm"></span></button>
+                  <span class="p-rating-count"><span data-icon="image-plus" data-icon-class="p-icon xs"></span>2 图</span>
+                  <div class="p-rating-dots" aria-hidden="true">
+                    <button class="active" type="button" data-dot tabindex="-1"></button>
+                    <button type="button" data-dot tabindex="-1"></button>
+                  </div>
+                </div>
+                <div class="p-rating-body">
+                  <div class="p-rating-head">
+                    <div class="p-rating-main">
+                      <div class="p-rating-top">
+                        <span class="p-rating-rank">#4</span>
+                        <span class="p-rating-cat">餐饮</span>
+                        <h2 class="p-rating-name">三食堂麻辣烫</h2>
+                      </div>
+                    </div>
+                    <div class="p-rating-score mid">7.6<small>/10</small></div>
+                  </div>
+                  <div class="p-rating-bar" aria-hidden="true">
+                    <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>
+                  </div>
+                  <div class="p-rating-sub">
+                    <span>21 人评分</span>
+                    <span class="p-badge highlight">评分榜</span>
+                  </div>
+                  <div class="p-rating-review">
+                    <p>“可以自选，晚上人很多，建议错峰。”</p>
+                    <span class="by">阿泽</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <p class="p-empty-note" id="ratings-empty" hidden>这个分类下暂无评分对象</p>
+          </div>
+
+          <aside class="ratings-side" aria-label="评分榜侧栏">
+            <section class="p-card p-side-card">
+              <h2>评分榜 <span>总榜 Top 5</span></h2>
+              <div class="p-side-row" data-open-rating>
+                <span class="p-side-thumb"><img src="assets/img/stirfry.svg" alt=""></span>
+                <span class="p-side-main"><strong>一食堂麻辣香锅</strong><span>餐饮 · 32 人评分</span></span>
+                <span class="p-side-score">8.9</span>
+              </div>
+              <div class="p-side-row" data-open-rating>
+                <span class="p-side-thumb"><img src="assets/img/library.svg" alt=""></span>
+                <span class="p-side-main"><strong>图书馆四楼自习区</strong><span>设施 · 46 人评分</span></span>
+                <span class="p-side-score">8.7</span>
+              </div>
+              <div class="p-side-row" data-open-rating>
+                <span class="p-side-thumb"><img src="assets/img/notes.svg" alt=""></span>
+                <span class="p-side-main"><strong>高等数学 A</strong><span>课程 · 37 人评分</span></span>
+                <span class="p-side-score">6.4</span>
+              </div>
+              <div class="p-side-row" data-open-rating>
+                <span class="p-side-thumb"><img src="assets/img/noodles.svg" alt=""></span>
+                <span class="p-side-main"><strong>三食堂麻辣烫</strong><span>餐饮 · 21 人评分</span></span>
+                <span class="p-side-score">7.6</span>
+              </div>
+              <div class="p-side-row" data-open-rating>
+                <span class="p-side-thumb"><img src="assets/img/basketball.svg" alt=""></span>
+                <span class="p-side-main"><strong>东区篮球场</strong><span>设施 · 18 人评分</span></span>
+                <span class="p-side-score">8.2</span>
+              </div>
+            </section>
+            <div class="p-side-tip">
+              <strong>图集轮播</strong>
+              评分对象有审核通过的图片时，卡片展示图集轮播；没有图片的对象保持原文字卡片。图片由用户贡献或管理员上传，不展示贡献者。
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <nav id="proto-m-nav" class="m-nav"></nav>
+  <script src="assets/proto.js"></script>
+</body>
+</html>

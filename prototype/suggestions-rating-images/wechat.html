@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>微信卡片 · 图集适配 · 80CC 功能原型</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/proto.css">
+</head>
+<body class="wechat-page" data-page="wechat" data-theme-default="light">
+  <div class="wechat-wrap">
+    <header class="wechat-head">
+      <div>
+        <a href="index.html" style="display:inline-flex;align-items:center;gap:4px;color:var(--brand);font-size:12px;font-weight:650;margin-bottom:8px">
+          <span data-icon="chevron-left" data-icon-class="p-icon sm"></span>返回原型总览
+        </a>
+        <h1>微信卡片 · 图集适配</h1>
+        <p>微信长图不能轮播，评分榜卡片改为每个对象最多 3 张审核通过图片的缩略图拼贴，超过 3 张用「+N」提示；没有图片的对象保持原文字行，不占位。</p>
+      </div>
+      <button class="p-btn sm icon outline" type="button" data-theme-toggle="p" aria-label="切换主题"></button>
+    </header>
+
+    <div class="wechat-stage">
+      <div class="wechat-phone">
+        <div class="wechat-phone-top">
+          <span>19:42</span>
+          <strong>80CC 校园墙</strong>
+          <span>5G</span>
+        </div>
+        <div class="wechat-chat">
+          <div class="wechat-day">今天 19:40</div>
+          <div class="wechat-msg me">
+            <span class="wechat-avatar user">我</span>
+            <div class="wechat-bubble">评分榜</div>
+          </div>
+          <div class="wechat-msg">
+            <span class="wechat-avatar">80</span>
+            <div class="wechat-image-card">
+              <div class="wechat-image-head">
+                <div class="wechat-image-eyebrow">80CC · 评分榜</div>
+                <h2>校园评分总榜</h2>
+                <p>满 3 人评分上榜 · 按综合评分排序</p>
+              </div>
+
+              <div class="wechat-board-row">
+                <span class="rank">1</span>
+                <div>
+                  <div class="wechat-row-top"><strong>一食堂麻辣香锅</strong><b>8.9</b></div>
+                  <div class="wechat-row-sub">餐饮 · 32 人评分</div>
+                  <div class="wechat-thumbs">
+                    <span class="wechat-thumb"><img src="assets/img/stirfry.svg" alt=""></span>
+                    <span class="wechat-thumb"><img src="assets/img/noodles.svg" alt=""></span>
+                    <span class="wechat-thumb"><img src="assets/img/canteen.svg" alt=""></span>
+                    <span class="wechat-thumb more">+2</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="wechat-board-row">
+                <span class="rank">2</span>
+                <div>
+                  <div class="wechat-row-top"><strong>图书馆四楼自习区</strong><b>8.7</b></div>
+                  <div class="wechat-row-sub">设施 · 46 人评分</div>
+                  <div class="wechat-thumbs">
+                    <span class="wechat-thumb"><img src="assets/img/library.svg" alt=""></span>
+                    <span class="wechat-thumb"><img src="assets/img/books.svg" alt=""></span>
+                    <span class="wechat-thumb"><img src="assets/img/notes.svg" alt=""></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="wechat-board-row">
+                <span class="rank">3</span>
+                <div>
+                  <div class="wechat-row-top"><strong>高等数学 A</strong><b>6.4</b></div>
+                  <div class="wechat-row-sub">课程 · 37 人评分</div>
+                </div>
+              </div>
+
+              <div class="wechat-board-row">
+                <span class="rank">4</span>
+                <div>
+                  <div class="wechat-row-top"><strong>三食堂麻辣烫</strong><b>7.6</b></div>
+                  <div class="wechat-row-sub">餐饮 · 21 人评分</div>
+                  <div class="wechat-thumbs">
+                    <span class="wechat-thumb"><img src="assets/img/noodles.svg" alt=""></span>
+                    <span class="wechat-thumb"><img src="assets/img/canteen.svg" alt=""></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="wechat-board-row">
+                <span class="rank">5</span>
+                <div>
+                  <div class="wechat-row-top"><strong>东区篮球场</strong><b>8.2</b></div>
+                  <div class="wechat-row-sub">设施 · 18 人评分</div>
+                  <div class="wechat-thumbs">
+                    <span class="wechat-thumb"><img src="assets/img/basketball.svg" alt=""></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="wechat-image-foot">
+                <span>回复编号查看评分与图集</span>
+                <span>80CC</span>
+              </div>
+            </div>
+          </div>
+          <div class="wechat-msg">
+            <span class="wechat-avatar">80</span>
+            <div class="wechat-bubble">直接回复编号看对象详情；图集审核通过后会显示在评分榜和卡片里。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wechat-phone">
+        <div class="wechat-phone-top">
+          <span>19:44</span>
+          <strong>80CC 校园墙</strong>
+          <span>5G</span>
+        </div>
+        <div class="wechat-chat">
+          <div class="wechat-day">今天 19:44</div>
+          <div class="wechat-msg me">
+            <span class="wechat-avatar user">我</span>
+            <div class="wechat-bubble">评分动态</div>
+          </div>
+          <div class="wechat-msg">
+            <span class="wechat-avatar">80</span>
+            <div class="wechat-digest-card">
+              <div class="wechat-image-eyebrow">80CC · 评分动态</div>
+              <h2 style="margin-top:3px;font-size:15px;font-weight:850;letter-spacing:-0.03em">最新锐评</h2>
+
+              <div class="wechat-digest-row">
+                <span class="wechat-thumb"><img src="assets/img/stirfry.svg" alt=""></span>
+                <span class="wechat-digest-main">
+                  <strong>一食堂麻辣香锅 · 9 分</strong>
+                  <span>汤圆：番茄牛腩面稳定发挥，阿姨手不抖。</span>
+                </span>
+              </div>
+
+              <div class="wechat-digest-row">
+                <span class="wechat-thumb"><img src="assets/img/library.svg" alt=""></span>
+                <span class="wechat-digest-main">
+                  <strong>图书馆四楼自习区 · 8 分</strong>
+                  <span>林小满：插座够用，靠窗安静。</span>
+                </span>
+              </div>
+
+              <div class="wechat-digest-row">
+                <span class="wechat-digest-main">
+                  <strong>高等数学 A · 6 分</strong>
+                  <span>北北：老师讲得细，作业不少。</span>
+                </span>
+              </div>
+
+              <div class="wechat-image-foot" style="margin:10px -12px -12px;padding:7px 12px 9px">
+                <span>有图对象展示封面缩略图</span>
+                <span>80CC</span>
+              </div>
+            </div>
+          </div>
+          <div class="wechat-msg">
+            <span class="wechat-avatar">80</span>
+            <div class="wechat-bubble">评分动态里，有图对象显示第 1 张审核通过图片；无图对象只显示文字，不显示贡献者。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="wechat-note-card p-card" aria-label="微信卡片适配说明">
+      <h2>实现说明</h2>
+      <ul>
+        <li>评分榜一个对象最多取前 3 张审核通过图片拼成缩略图行，第 4 张起显示「+N」；超过 50 张的部分不进入图集。</li>
+        <li>评分动态每个对象取第 1 张审核通过图片作为小缩略图；没有图片时回退纯文字排版。</li>
+        <li>缩略图使用独立小图规格，限制并发与超时，避免 50 行长图拉取原图拖慢回复。</li>
+        <li>对象图集审核通过、删除、排序调整后递增图集版本并失效卡片缓存；不展示贡献者昵称或头像。</li>
+      </ul>
+    </section>
+  </div>
+
+  <script src="assets/proto.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-label="校园晨光、书本与纸飞机插画">
+  <!-- 太阳 -->
+  <circle cx="592" cy="104" r="70" fill="#E8B48C"/>
+  <circle cx="592" cy="104" r="92" fill="none" stroke="#E8B48C" stroke-width="3" opacity=".38"/>
+  <!-- 远山 -->
+  <path d="M0 302c120-52 220-42 330-12s250-40 390-4v134H0Z" fill="#C9DCCF"/>
+  <path d="M0 338c150-42 270-18 400 10s220-18 320-14v86H0Z" fill="#8FB3A0"/>
+  <!-- 纸飞机 -->
+  <path d="M268 176c26-16 46-26 64-30" fill="none" stroke="#7FA998" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"/>
+  <path d="M356 118 470 78l-52 66-25-19Z" fill="#FFF9EC"/>
+  <path d="M470 78 418 144l-8-31Z" fill="#E3B58E"/>
+  <path d="m470 78-52 66-25-19Z" fill="none" stroke="#D9C9AE" stroke-width="2" stroke-linejoin="round"/>
+  <!-- 飞鸟 -->
+  <path d="M496 172c7-8 14-8 20 0 6-8 13-8 20 0M534 142c6-7 12-7 17 0 5-7 11-7 17 0" fill="none" stroke="#2F7058" stroke-width="4" stroke-linecap="round"/>
+  <!-- 前景山丘 -->
+  <path d="M0 368c180-34 330-6 480 12 110 12 180-8 240-14v54H0Z" fill="#2F7058"/>
+  <!-- 打开的书 -->
+  <g>
+    <path d="M104 334c58-22 108-16 146 8v58c-38-22-88-26-146-6Z" fill="#FFF9EC"/>
+    <path d="M250 342c38-24 88-30 146-8v60c-58-20-108-16-146 6Z" fill="#F4ECDC"/>
+    <path d="M246 340c1-2 4-2 6 0v60c-2-2-5-2-6 0Z" fill="#C96B3B"/>
+    <path d="M126 358c34-10 64-8 96 6M126 374c34-10 64-8 96 6M278 364c32-14 62-16 96-6M278 380c32-14 62-16 96-6" fill="none" stroke="#D9C9AE" stroke-width="4" stroke-linecap="round"/>
+    <path d="M352 330c10-4 20-6 30-4l-10 24-12-7Z" fill="#C96B3B"/>
+  </g>
+  <!-- 右侧植物 -->
+  <g>
+    <path d="M634 374c-4-54 2-96 18-130" fill="none" stroke="#1F5A45" stroke-width="7" stroke-linecap="round"/>
+    <path d="M648 282c-22-22-22-48-4-64 20 12 26 38 12 64Z" fill="#7FA998"/>
+    <path d="M656 316c26-22 54-18 66 2-20 20-48 20-74 10Z" fill="#1F5A45"/>
+    <path d="M640 342c-26-14-42-40-36-62 26 8 42 30 42 58Z" fill="#4E7E69"/>
+    <path d="M662 264c12-20 32-28 50-22-4 22-22 38-46 40Z" fill="#A9C6B4"/>
+    <circle cx="664" cy="246" r="9" fill="#C96B3B"/>
+  </g>
+  <!-- 左侧小草 -->
+  <g fill="#7FA998">
+    <path d="M64 416c2-24 12-38 28-46-2 20-8 36-18 46Z"/>
+    <path d="M84 416c6-20 18-30 34-34-4 18-14 30-26 34Z" fill="#A9C6B4"/>
+  </g>
+  <!-- 点缀 -->
+  <g fill="#E3B58E">
+    <circle cx="376" cy="196" r="7"/>
+    <circle cx="516" cy="228" r="5"/>
+  </g>
+  <g fill="#FFF9EC">
+    <circle cx="430" cy="210" r="4"/>
+    <circle cx="548" cy="262" r="4"/>
+  </g>
+  <path d="M472 218v18M463 227h18" stroke="#FFF9EC" stroke-width="4" stroke-linecap="round"/>
+</svg>

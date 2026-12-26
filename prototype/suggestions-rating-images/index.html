@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>80CC · 建议与评分图集功能原型</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/proto.css">
+</head>
+<body data-page="index" data-theme-default="light">
+  <header class="proto-review-header">
+    <div class="proto-review-inner">
+      <a class="proto-review-brand" href="index.html">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M14.4 0H33.6A14.4 14.4 0 0 1 48 14.4V44.16A3.84 3.84 0 0 1 44.16 48H14.4A14.4 14.4 0 0 1 0 33.6V14.4A14.4 14.4 0 0 1 14.4 0Z" fill="var(--logo-bg)"/>
+          <path d="M35.52 48L48 35.52V48Z" fill="var(--logo-fold)"/>
+          <text x="24" y="31" text-anchor="middle" font-size="22.1" font-weight="900" letter-spacing="-1.4" fill="var(--logo-fg)">80</text>
+        </svg>
+        <span>80CC</span>
+        <small>功能原型</small>
+      </a>
+      <nav class="proto-review-nav" aria-label="原型页面">
+        <a class="active" href="index.html">总览</a>
+        <a href="suggestions.html">建议提交</a>
+        <a href="ratings.html">评分榜</a>
+        <a href="rating-detail.html">评分详情</a>
+        <a href="admin.html?view=suggestions">后台建议</a>
+        <a href="admin.html?view=rating-images">审核队列</a>
+        <a href="admin.html?view=gallery">对象图库</a>
+        <a href="wechat.html">微信卡片</a>
+      </nav>
+      <div class="proto-review-actions">
+        <button type="button" class="p-btn sm icon outline" data-theme-toggle="p" aria-label="切换主题"></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="review-page">
+    <section class="review-hero">
+      <p class="review-eyebrow">FEATURE PROTOTYPE · 2026-12-26</p>
+      <h1>建议反馈与评分图集<br>可点击功能原型</h1>
+      <p>
+        两个功能按已确认规则做的 1:1 页面原型。建议功能私密提交到管理后台，不传图、不审核、不展示给其他用户；
+        评分对象图集支持任何登录用户贡献、后台人工审核、管理员上传官方图，并在评分榜、首页、搜索与微信卡片展示。
+      </p>
+      <div class="review-rules">
+        <span class="p-chip active">建议：无图 / 不审核 / 无历史</span>
+        <span class="p-chip active">评分图集：图集约 5 张，桌面 9 / 移动 390</span>
+        <span class="p-chip active">审核：统一队列新增评分图片</span>
+        <span class="p-chip active">不展示贡献者</span>
+      </div>
+    </section>
+
+    <div class="review-section-title">
+      <h2>用户端</h2>
+      <span>点击卡片打开 1:1 页面；支持桌面 / 手机宽度与深浅色</span>
+    </div>
+    <section class="review-grid">
+      <a class="review-card" href="suggestions.html">
+        <div class="review-thumb form-art"></div>
+        <h2>建议提交页</h2>
+        <p>功能建议 / Bug 反馈 / 体验问题，10–1000 字，提交成功态。入口：移动端模块→校园服务；桌面端我的→服务。</p>
+        <span class="review-go">打开页面 <span data-icon="arrow-right"></span></span>
+      </a>
+      <a class="review-card" href="ratings.html">
+        <div class="review-thumb">
+          <div class="review-thumb-art"><span></span><span></span><span></span></div>
+        </div>
+        <h2>评分榜 · 图集轮播</h2>
+        <p>评分卡展示对象图集轮播，桌面左侧图 + 右侧信息，移动顶部轮播；无图对象保持原文字版式。</p>
+        <span class="review-go">打开页面 <span data-icon="arrow-right"></span></span>
+      </a>
+      <a class="review-card" href="rating-detail.html">
+        <div class="review-thumb">
+          <div class="review-thumb-art"><span></span><span></span><span></span></div>
+        </div>
+        <h2>评分详情 · 图集与贡献</h2>
+        <p>大图轮播 + 灯箱查看；贡献图片弹层（单次最多 9 张），提交后显示待审核状态，不展示贡献者。</p>
+        <span class="review-go">打开页面 <span data-icon="arrow-right"></span></span>
+      </a>
+    </section>
+
+    <div class="review-section-title">
+      <h2>管理后台</h2>
+      <span>沿用统一审核队列与青苔视觉</span>
+    </div>
+    <section class="review-grid">
+      <a class="review-card" href="admin.html?view=suggestions">
+        <div class="review-thumb form-art"></div>
+        <h2>建议反馈列表</h2>
+        <p>工作队列新增「建议反馈」；按类型/状态筛选、搜索、查看详情、标记已处理或恢复待处理，不回复用户。</p>
+        <span class="review-go">打开后台页 <span data-icon="arrow-right"></span></span>
+      </a>
+      <a class="review-card" href="admin.html?view=rating-images">
+        <div class="review-thumb">
+          <div class="review-thumb-art"><span></span><span></span><span></span></div>
+        </div>
+        <h2>统一审核队列 · 评分图片</h2>
+        <p>队列第五类「评分图片」：左侧待审列表、右侧大图与对象信息，通过 / 驳回 / 删除，上传账号仅后台可见。</p>
+        <span class="review-go">打开后台页 <span data-icon="arrow-right"></span></span>
+      </a>
+      <a class="review-card" href="admin.html?view=gallery">
+        <div class="review-thumb form-art"></div>
+        <h2>评分对象库 · 图集管理</h2>
+        <p>管理员直接上传官方图（自动通过），查看已通过图集，调整顺序与删除；用户图仅展示缩略图，不展示贡献者。</p>
+        <span class="review-go">打开后台页 <span data-icon="arrow-right"></span></span>
+      </a>
+    </section>
+
+    <div class="review-section-title">
+      <h2>微信卡片</h2>
+      <span>静态长图适配</span>
+    </div>
+    <section class="review-grid">
+      <a class="review-card" href="wechat.html">
+        <div class="review-thumb">
+          <div class="review-thumb-art"><span></span><span></span><span></span></div>
+        </div>
+        <h2>微信评分榜 / 评分动态</h2>
+        <p>微信长图不能轮播，改为每个对象最多 3 张缩略图拼贴 + 剩余数量角标；无图自动回退文字行。</p>
+        <span class="review-go">打开微信卡片 <span data-icon="arrow-right"></span></span>
+      </a>
+    </section>
+
+    <section class="review-notes" aria-label="原型说明">
+      <div class="review-note">
+        <strong>原型边界</strong>
+        所有数据与操作均为演示，不落库、不参与构建；正式实现时按接口与表结构重新开发，不照搬原型代码。
+      </div>
+      <div class="review-note">
+        <strong>推荐检查宽度</strong>
+        桌面 1440 / 1180，移动 390 / 375；评分详情与微信卡片在窄屏下的轮播和弹层均可操作。
+      </div>
+      <div class="review-note">
+        <strong>后续落地</strong>
+        建议功能独立权限 + 后台列表；评分图片进入统一审核队列，评分对象图库支持官方图上传与排序。
+      </div>
+    </section>
+
+    <footer class="review-foot">
+      <span>80CC · 建议与评分图集功能原型</span>
+      <span>仅评审用，模拟数据</span>
+    </footer>
+  </main>
+
+  <script src="assets/proto.js"></script>
+</body>
+</html>

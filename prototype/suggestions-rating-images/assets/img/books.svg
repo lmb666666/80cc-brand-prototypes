@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="叠放的书本和笔记本">
+  <rect width="800" height="600" fill="#E5E8DE"/>
+  <rect y="452" width="800" height="148" fill="#C8A47F"/>
+  <ellipse cx="400" cy="470" rx="250" ry="26" fill="#8E4522" opacity=".13"/>
+  <g>
+    <rect x="148" y="356" width="500" height="96" rx="10" fill="#1F5A45"/>
+    <rect x="168" y="374" width="460" height="18" rx="4" fill="#F8F2E6" opacity=".85"/>
+    <path d="M182 420h124" stroke="#D8E6DD" stroke-width="10" stroke-linecap="round"/>
+    <rect x="190" y="270" width="420" height="86" rx="10" fill="#C96B3B"/>
+    <rect x="212" y="286" width="376" height="16" rx="4" fill="#FBF5E8" opacity=".9"/>
+    <path d="M228 326h90" stroke="#F8E3D4" stroke-width="9" stroke-linecap="round"/>
+    <rect x="234" y="194" width="354" height="76" rx="10" fill="#F5EAD7"/>
+    <rect x="252" y="208" width="318" height="14" rx="4" fill="#D8C7AE"/>
+    <path d="M264 244h104" stroke="#8E4522" stroke-width="8" stroke-linecap="round" opacity=".6"/>
+    <rect x="296" y="126" width="248" height="68" rx="10" fill="#7FA998"/>
+    <path d="M316 160h130" stroke="#F8F2E6" stroke-width="10" stroke-linecap="round"/>
+  </g>
+  <g>
+    <path d="M594 236c54 2 82 36 74 86-40 10-72-8-88-48Z" fill="#4E7E69"/>
+    <path d="M620 278c22 10 40 26 50 48" fill="none" stroke="#D8E6DD" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <circle cx="132" cy="158" r="30" fill="#E7B08A"/>
+  <path d="M94 206c18-14 40-18 64-10" fill="none" stroke="#C99B70" stroke-width="7" stroke-linecap="round"/>
+</svg>
