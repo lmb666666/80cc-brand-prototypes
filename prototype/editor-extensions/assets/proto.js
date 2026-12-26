@@ -368,7 +368,7 @@
       </div>
       ${v.error ? `<div class="ee-video-error">${icon('info')}<span>${esc(v.error)}</span></div>` : ''}
       ${preview}
-      <p class="ee-media-note">支持 B 站、抖音、YouTube 等视频链接，自动解析标题与封面。</p>`;
+      <p class="ee-media-note">支持 B 站、抖音等视频链接，自动解析标题与封面。</p>`;
   }
 
   function renderExtTool(key, label, iconName) {
@@ -1494,15 +1494,6 @@
         title: '二食堂新窗口试吃',
         cover: IMG + 'noodles.svg',
         portrait: true,
-        source: raw,
-      };
-    }
-    if (host === 'youtube.com' || host.endsWith('.youtube.com') || host === 'youtu.be') {
-      return {
-        provider: 'YouTube',
-        title: 'Campus Tour · 图书馆四楼',
-        cover: IMG + 'library.svg',
-        portrait: false,
         source: raw,
       };
     }
