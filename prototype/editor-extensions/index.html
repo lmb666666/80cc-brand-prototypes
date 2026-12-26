@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>80CC · 发帖编辑器扩展原型（音乐 / 视频 / 投票 / 引用）</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../home-redesign/assets/base.css">
+  <link rel="stylesheet" href="../detail-redesign/assets/detail.css">
+  <link rel="stylesheet" href="../wechat-card-redesign/assets/cards.css">
+  <link rel="stylesheet" href="assets/proto.css">
+</head>
+<body class="dv-body">
+  <main class="dv-page">
+    <header class="dv-top">
+      <a class="dv-brand" href="index.html" aria-label="发帖编辑器扩展原型">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M14.4 0H33.6A14.4 14.4 0 0 1 48 14.4V44.16A3.84 3.84 0 0 1 44.16 48H14.4A14.4 14.4 0 0 1 0 33.6V14.4A14.4 14.4 0 0 1 14.4 0Z" fill="var(--logo-bg)"/>
+          <path d="M35.52 48L48 35.52V48Z" fill="var(--logo-fold)"/>
+          <text x="24" y="31" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif" font-size="22.1" font-weight="900" letter-spacing="-1.4" fill="var(--logo-fg)">80</text>
+        </svg>
+        <span class="brand-wordmark">80CC</span>
+      </a>
+      <span class="dv-top-note">编辑器扩展原型 · 2026-12-26</span>
+      <div class="dv-top-actions">
+        <button type="button" class="dv-theme-btn" data-theme-toggle aria-label="切换主题"></button>
+      </div>
+    </header>
+
+    <section class="dv-hero">
+      <p class="dv-eyebrow">EDITOR EXTENSIONS · 发帖墙帖子</p>
+      <h1>发帖编辑器 · 扩展卡片原型</h1>
+      <p>
+        发帖墙帖子编辑器新增：<strong>投票</strong>、<strong>音乐</strong>（Meting 解析，失败降级外链卡片）、<strong>引用</strong>（帖子 / 商品 / 失物 / 评分对象）；
+        图片、上传视频、视频链接三选一。全部扩展同步进入帖子详情、信息流卡片与微信 Bot 图片卡片。
+      </p>
+      <div class="dv-controls">
+        <div class="dv-platform" role="group" aria-label="预览平台">
+          <button type="button" data-platform-opt="desktop" class="is-active" aria-pressed="true">桌面 1180</button>
+          <button type="button" data-platform-opt="mobile" aria-pressed="false">手机 390</button>
+        </div>
+        <div class="ee-view-tabs" id="ee-view-tabs" role="tablist" aria-label="预览页面"></div>
+        <span class="dv-controls-hint" id="ee-view-hint">桌面端 · 发帖编辑器</span>
+      </div>
+      <div class="ee-subcontrols" id="ee-subcontrols"></div>
+    </section>
+
+    <section class="dv-stage" aria-label="当前原型预览">
+      <div class="dv-frame" id="ee-frame" data-platform="desktop"></div>
+    </section>
+
+    <footer class="dv-foot">
+      <span>80CC · 发帖编辑器扩展原型（投票 / 音乐 / 视频链接 / 引用）</span>
+      <span>仅评审用，不参与构建；模拟数据与状态</span>
+    </footer>
+  </main>
+
+  <script src="assets/proto.js"></script>
+</body>
+</html>
