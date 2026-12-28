@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="俯视球场上的分组对抗">
+  <rect width="800" height="600" fill="#B9D2C2"/>
+  <g opacity=".55">
+    <rect x="40" width="72" height="600" fill="#C6DACB"/>
+    <rect x="184" width="72" height="600" fill="#C6DACB"/>
+    <rect x="328" width="72" height="600" fill="#C6DACB"/>
+    <rect x="472" width="72" height="600" fill="#C6DACB"/>
+    <rect x="616" width="72" height="600" fill="#C6DACB"/>
+  </g>
+  <g fill="none" stroke="#F8EFE0" stroke-width="7">
+    <rect x="38" y="44" width="724" height="512" rx="4"/>
+    <path d="M400 44v512"/>
+    <circle cx="400" cy="300" r="66"/>
+    <rect x="38" y="196" width="108" height="208"/>
+    <rect x="654" y="196" width="108" height="208"/>
+    <path d="M146 252a66 66 0 0 1 0 96M654 252a66 66 0 0 0 0 96"/>
+  </g>
+  <circle cx="400" cy="300" r="7" fill="#F8EFE0"/>
+  <g>
+    <circle cx="258" cy="210" r="20" fill="#1F5A45" stroke="#FBF5E8" stroke-width="4"/>
+    <circle cx="342" cy="408" r="20" fill="#1F5A45" stroke="#FBF5E8" stroke-width="4"/>
+    <circle cx="466" cy="178" r="20" fill="#1F5A45" stroke="#FBF5E8" stroke-width="4"/>
+    <circle cx="520" cy="402" r="20" fill="#1F5A45" stroke="#FBF5E8" stroke-width="4"/>
+    <circle cx="152" cy="344" r="20" fill="#C96B3B" stroke="#FBF5E8" stroke-width="4"/>
+  </g>
+  <g>
+    <circle cx="306" cy="306" r="20" fill="#FBF5E8" stroke="#1F5A45" stroke-width="5"/>
+    <circle cx="430" cy="272" r="20" fill="#FBF5E8" stroke="#1F5A45" stroke-width="5"/>
+    <circle cx="610" cy="216" r="20" fill="#FBF5E8" stroke="#1F5A45" stroke-width="5"/>
+    <circle cx="588" cy="352" r="20" fill="#FBF5E8" stroke="#1F5A45" stroke-width="5"/>
+    <circle cx="690" cy="314" r="20" fill="#C96B3B" stroke="#FBF5E8" stroke-width="4"/>
+  </g>
+  <g transform="translate(376 356)">
+    <circle r="14" fill="#FBF5E8" stroke="#1F5A45" stroke-width="4"/>
+    <path d="m0-6 5 4-2 6h-6l-2-6Z" fill="#1F5A45"/>
+  </g>
+  <path d="M262 232c26 14 38 34 42 54" fill="none" stroke="#F8EFE0" stroke-width="6" stroke-linecap="round" stroke-dasharray="12 14"/>
+  <g>
+    <rect x="300" y="500" width="200" height="60" rx="14" fill="#FBF5E8" opacity=".92"/>
+    <text x="400" y="538" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="28" font-weight="800" fill="#1F5A45">5 v 5</text>
+  </g>
+</svg>

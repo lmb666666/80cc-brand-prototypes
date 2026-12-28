@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="足球社赛后合影">
+  <rect width="800" height="600" fill="#E7EEE3"/>
+  <rect y="300" width="800" height="300" fill="#C9DCCF"/>
+  <path d="M0 455h800" stroke="#F8EFE0" stroke-width="9" opacity=".85"/>
+  <path d="M120 300v155M680 300v155M120 300h560" stroke="#1F5A45" stroke-width="8" opacity=".22" fill="none"/>
+  <path d="M300 180h200v120H300Z" fill="none" stroke="#1F5A45" stroke-width="9" opacity=".3"/>
+  <path d="M300 180 400 300M500 180 400 300M350 180v120M450 180v120" stroke="#1F5A45" stroke-width="4" opacity=".18"/>
+  <g>
+    <rect x="44" y="228" width="120" height="166" rx="10" fill="#D9D2C2"/>
+    <rect x="636" y="206" width="120" height="188" rx="10" fill="#D9D2C2"/>
+    <rect x="60" y="250" width="26" height="34" rx="3" fill="#BFD5C6"/>
+    <rect x="98" y="250" width="26" height="34" rx="3" fill="#BFD5C6"/>
+    <rect x="660" y="230" width="26" height="34" rx="3" fill="#BFD5C6"/>
+    <rect x="700" y="230" width="26" height="34" rx="3" fill="#BFD5C6"/>
+    <path d="M742 394c0-44 18-72 42-84 10 24 10 58 0 84Z" fill="#4E7E69"/>
+    <path d="M20 394c0-36 14-62 34-72 8 22 8 50 0 72Z" fill="#7FA998"/>
+  </g>
+  <g>
+    <circle cx="140" cy="278" r="27" fill="#E7B08A"/>
+    <path d="M113 272c2-22 14-34 28-34 15 0 26 12 28 32-10-6-20-8-28-8-10 0-19 4-28 10Z" fill="#3A342C"/>
+    <rect x="96" y="312" width="88" height="110" rx="24" fill="#FBF5E8"/>
+    <path d="M96 344h88" stroke="#D8D0BF" stroke-width="5"/>
+    <text x="140" y="382" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="30" font-weight="900" fill="#1F5A45">12</text>
+    <rect x="104" y="422" width="72" height="46" rx="10" fill="#1F5A45"/>
+    <path d="M122 468v46M158 468v46" stroke="#E7B08A" stroke-width="15" stroke-linecap="round"/>
+    <path d="M112 520h26M148 520h26" stroke="#FBF5E8" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <g>
+    <circle cx="285" cy="254" r="28" fill="#D9A273"/>
+    <path d="M257 248c3-20 15-32 29-32 15 0 26 12 28 30-12-4-24-6-34-4-9 2-16 4-23 6Z" fill="#2E3B34"/>
+    <rect x="239" y="290" width="92" height="116" rx="24" fill="#1F5A45"/>
+    <path d="M262 290c8 10 38 10 46 0" fill="none" stroke="#4E7E69" stroke-width="6"/>
+    <text x="285" y="362" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="32" font-weight="900" fill="#FBF5E8">4</text>
+    <rect x="248" y="406" width="74" height="48" rx="10" fill="#FBF5E8"/>
+    <path d="M267 454v48M303 454v48" stroke="#D9A273" stroke-width="16" stroke-linecap="round"/>
+    <path d="M254 512h28M292 512h28" stroke="#1F5A45" stroke-width="12" stroke-linecap="round"/>
+    <path d="M330 312c22 10 30 34 26 58" fill="none" stroke="#1F5A45" stroke-width="20" stroke-linecap="round"/>
+    <path d="M350 370c6 2 12 2 18 2" stroke="#D9A273" stroke-width="16" stroke-linecap="round"/>
+  </g>
+  <g>
+    <circle cx="425" cy="258" r="28" fill="#F0C9A6"/>
+    <path d="M397 250c4-19 16-30 30-30 14 0 25 10 28 29-8-5-18-8-29-8-10 0-20 3-29 9Z" fill="#4A3B2E"/>
+    <rect x="379" y="294" width="92" height="116" rx="24" fill="#1F5A45"/>
+    <path d="M402 294c8 10 38 10 46 0" fill="none" stroke="#4E7E69" stroke-width="6"/>
+    <text x="425" y="366" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="32" font-weight="900" fill="#FBF5E8">8</text>
+    <rect x="388" y="410" width="74" height="48" rx="10" fill="#FBF5E8"/>
+    <path d="M407 458v46M443 458v46" stroke="#F0C9A6" stroke-width="16" stroke-linecap="round"/>
+    <path d="M394 514h28M432 514h28" stroke="#1F5A45" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <g>
+    <circle cx="565" cy="256" r="28" fill="#C98E5E"/>
+    <path d="M537 250c3-20 15-32 29-32 15 0 26 12 28 30-11-5-22-7-33-5-9 2-17 4-24 7Z" fill="#2E3B34"/>
+    <rect x="519" y="292" width="92" height="116" rx="24" fill="#1F5A45"/>
+    <path d="M542 292c8 10 38 10 46 0" fill="none" stroke="#4E7E69" stroke-width="6"/>
+    <text x="565" y="364" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="32" font-weight="900" fill="#FBF5E8">7</text>
+    <rect x="528" y="408" width="74" height="48" rx="10" fill="#FBF5E8"/>
+    <path d="M547 456v48M583 456v48" stroke="#C98E5E" stroke-width="16" stroke-linecap="round"/>
+    <path d="M534 514h28M572 514h28" stroke="#1F5A45" stroke-width="12" stroke-linecap="round"/>
+    <path d="M510 314c-20 12-28 34-26 58" fill="none" stroke="#1F5A45" stroke-width="20" stroke-linecap="round"/>
+  </g>
+  <g>
+    <circle cx="700" cy="276" r="27" fill="#E7B08A"/>
+    <path d="M673 270c2-22 14-34 28-34 15 0 26 12 28 32-10-6-20-8-28-8-10 0-19 4-28 10Z" fill="#3A342C"/>
+    <rect x="656" y="310" width="88" height="110" rx="24" fill="#C96B3B"/>
+    <text x="700" y="380" text-anchor="middle" font-family="system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif" font-size="30" font-weight="900" fill="#FBF5E8">1</text>
+    <rect x="664" y="420" width="72" height="46" rx="10" fill="#1F5A45"/>
+    <path d="M682 466v46M718 466v46" stroke="#E7B08A" stroke-width="15" stroke-linecap="round"/>
+    <path d="M672 520h26M708 520h26" stroke="#FBF5E8" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(92 492)">
+    <circle r="30" fill="#FBF5E8" stroke="#1F5A45" stroke-width="6"/>
+    <path d="m0-13 11 8-4 13h-14l-4-13Z" fill="#1F5A45"/>
+    <path d="M0-13v-11M11-5l11-3M7 8l7 11M-7 8l-7 11M-11-5l-11-3" stroke="#1F5A45" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,1162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>足球社 · 80CC 社团页原型</title>
+  <link rel="icon" href="data:,">
+  <script>
+    try {
+      if (new URLSearchParams(location.search).get('theme') === 'dark') {
+        document.documentElement.classList.add('dark')
+      }
+    } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="../../ui-refinement/assets/tokens.css">
+  <link rel="stylesheet" href="../../ui-refinement/assets/base.css">
+  <link rel="stylesheet" href="../../ui-refinement/assets/components.css">
+  <link rel="stylesheet" href="../../ui-refinement/assets/shell.css">
+  <link rel="stylesheet" href="../assets/club.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 桌面顶栏（真实 AppHeader 1:1） -->
+    <header class="app-header">
+      <div class="app-header__inner">
+        <a href="#" class="brand" style="--mark-size:34px" aria-label="80CC 首页">
+          <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M14.4 0H33.6A14.4 14.4 0 0 1 48 14.4V44.16A3.84 3.84 0 0 1 44.16 48H14.4A14.4 14.4 0 0 1 0 33.6V14.4A14.4 14.4 0 0 1 14.4 0Z" fill="var(--logo-bg)"/>
+            <path d="M35.52 48L48 35.52V48Z" fill="var(--logo-fold)"/>
+            <text x="24" y="31" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif" font-size="22.1" font-weight="900" letter-spacing="-1.4" fill="var(--logo-fg)">80</text>
+          </svg>
+          <span class="brand__wordmark">80CC</span>
+        </a>
+        <div class="app-header__search">
+          <div class="app-search">
+            <span class="app-search__icon" data-icon="search"></span>
+            <input class="app-search__input" type="search" maxlength="50" placeholder="搜索帖子、商品、失物、评分对象" aria-label="搜索">
+          </div>
+        </div>
+        <div class="app-header__actions">
+          <button type="button" class="btn btn--ghost btn--icon" data-theme-toggle aria-label="切换主题">
+            <span class="theme-moon" data-icon="moon"></span>
+            <span class="theme-sun" data-icon="sun"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 移动顶栏（真实 MobileHeader 1:1） -->
+    <header class="mobile-header">
+      <div class="mobile-header__inner">
+        <a href="#" class="brand-badge" style="--mark-size:32px" aria-label="80CC 首页">
+          <svg viewBox="0 0 96 48" aria-hidden="true">
+            <path d="M14.4 0H81.6A14.4 14.4 0 0 1 96 14.4V44.16A3.84 3.84 0 0 1 92.16 48H14.4A14.4 14.4 0 0 1 0 33.6V14.4A14.4 14.4 0 0 1 14.4 0Z" fill="var(--logo-bg)"/>
+            <path d="M83.52 48L96 35.52V48Z" fill="var(--logo-fold)"/>
+            <text x="48" y="31" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif" font-size="20" font-weight="900" letter-spacing="-1.2" fill="var(--logo-fg)">80CC</text>
+          </svg>
+        </a>
+        <a href="#" class="mobile-search">
+          <span data-icon="search"></span>
+          <span class="mobile-search__text">搜索帖子、商品、失物、评分</span>
+        </a>
+        <button type="button" class="mobile-theme" data-theme-toggle aria-label="切换主题">
+          <span class="theme-moon" data-icon="moon"></span>
+          <span class="theme-sun" data-icon="sun"></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <!-- 桌面侧栏（真实 AppSidebar 1:1，新增「社团」） -->
+      <aside class="app-sidebar">
+        <nav class="side-nav" aria-label="主导航">
+          <a href="#" class="side-link"><span data-icon="house"></span>首页</a>
+          <a href="#" class="side-link"><span data-icon="messages-square"></span>发帖墙</a>
+          <a href="#" class="side-link"><span data-icon="store"></span>交易市场</a>
+          <a href="#" class="side-link"><span data-icon="star"></span>评分榜</a>
+          <a href="#" class="side-link"><span data-icon="package-search"></span>失物招领</a>
+          <a href="#" class="side-link is-active" aria-current="page"><span data-icon="football"></span>社团</a>
+        </nav>
+        <div class="side-divider"></div>
+        <a href="#" class="side-publish"><span data-icon="plus"></span>发布</a>
+        <nav class="side-nav" style="margin-top:12px" aria-label="个人导航">
+          <a href="#" class="side-link">
+            <span data-icon="bell"></span>消息
+            <span class="side-badge">3</span>
+          </a>
+          <a href="#" class="side-link">
+            <span class="club-avatar side-avatar"><span data-icon="user-round"></span></span>
+            林晓
+          </a>
+        </nav>
+        <div style="margin-top:auto;padding-top:16px">
+          <button type="button" class="side-more"><span data-icon="more-horizontal"></span>更多</button>
+        </div>
+      </aside>
+
+      <main class="app-main">
+        <div class="app-content">
+          <div class="club-page">
+            <div class="club-topbar">
+              <a class="club-topbar__link" href="#">
+                <span data-icon="arrow-left"></span>
+                社团
+              </a>
+              <button type="button" class="club-topbar__share" data-action="share">
+                <span data-icon="link-2"></span>
+                分享
+              </button>
+            </div>
+
+            <!-- 足球社 Hero：浅苔渐变 + 单色球场线稿 + 圆形队徽 -->
+            <header class="club-hero">
+              <svg class="club-hero__pitch" viewBox="0 0 600 280" fill="none" aria-hidden="true">
+                <rect x="58" y="30" width="484" height="220" rx="8" stroke="currentColor" stroke-width="2"/>
+                <path d="M300 30V250" stroke="currentColor" stroke-width="2"/>
+                <circle cx="300" cy="140" r="38" stroke="currentColor" stroke-width="2"/>
+                <circle cx="300" cy="140" r="3" fill="currentColor"/>
+                <path d="M58 76h86v128H58M144 106h40v68h-40M542 76h-86v128h86M456 106h-40v68h40" stroke="currentColor" stroke-width="2"/>
+                <path d="M144 106a34 34 0 0 1 0 68M456 106a34 34 0 0 0 0 68" stroke="currentColor" stroke-width="2"/>
+                <path d="M58 44a14 14 0 0 0 14-14M542 44a14 14 0 0 1-14-14M58 236a14 14 0 0 1 14 14M542 236a14 14 0 0 0-14 14" stroke="currentColor" stroke-width="2"/>
+              </svg>
+
+              <div class="club-hero__main">
+                <span class="club-crest" aria-hidden="true"><span data-icon="football"></span></span>
+                <div class="club-hero__copy">
+                  <div class="club-kicker">80CC · 校足球社</div>
+                  <h1 class="club-name">足球社</h1>
+                  <p class="club-slogan">每周三、周五傍晚训练，周末约球和校内联赛都在这里。</p>
+                  <div class="club-chips">
+                    <span class="club-chip club-chip--recruiting">
+                      <span class="club-dot"></span>
+                      招新中 · 1 月 10 日截止
+                    </span>
+                    <span class="club-chip">16 名成员</span>
+                    <span class="club-chip">2026 秋季联赛 2 胜 1 平 1 负</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="club-hero__actions">
+                <button type="button" class="btn btn--brand btn--cta" data-action="join">我要加入</button>
+                <button type="button" class="btn btn--outline btn--cta" data-action="contact">
+                  <span data-icon="message-circle"></span>
+                  联系社团
+                </button>
+                <button type="button" class="btn btn--outline btn--cta club-manage-btn" data-action="manage" hidden>
+                  <span data-icon="settings"></span>
+                  管理
+                </button>
+              </div>
+            </header>
+
+            <!-- 页内导航：下划线 Tabs，指示条与文字等宽 -->
+            <div class="club-tabs-wrap">
+              <div class="line-tabs club-tabs" role="tablist" aria-label="社团页面导航">
+                <button type="button" class="line-tabs__tab is-active" role="tab" aria-selected="true" data-club-tab="home">
+                  <span class="line-tabs__label">首页</span>
+                </button>
+                <button type="button" class="line-tabs__tab" role="tab" aria-selected="false" data-club-tab="schedule">
+                  <span class="line-tabs__label">赛程</span>
+                  <span class="line-tabs__count">6</span>
+                </button>
+                <button type="button" class="line-tabs__tab" role="tab" aria-selected="false" data-club-tab="notices">
+                  <span class="line-tabs__label">公告</span>
+                  <span class="line-tabs__count">5</span>
+                </button>
+                <button type="button" class="line-tabs__tab" role="tab" aria-selected="false" data-club-tab="album">
+                  <span class="line-tabs__label">相册</span>
+                  <span class="line-tabs__count">6</span>
+                </button>
+                <button type="button" class="line-tabs__tab" role="tab" aria-selected="false" data-club-tab="members">
+                  <span class="line-tabs__label">成员</span>
+                  <span class="line-tabs__count">16</span>
+                </button>
+                <button type="button" class="line-tabs__tab" role="tab" aria-selected="false" data-club-tab="messages">
+                  <span class="line-tabs__label">留言</span>
+                  <span class="line-tabs__count">2</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- ======================= 首页 ======================= -->
+            <section class="club-panel is-active" data-panel="home" role="tabpanel" aria-label="社团首页">
+              <div class="club-home-grid">
+                <div class="club-main">
+                  <!-- 下一场比赛 -->
+                  <section class="club-next club-order-next" aria-label="下一场比赛">
+                    <div class="club-next__top">
+                      <span class="badge badge--highlight">下一场</span>
+                      <span class="club-next__round">校内联赛 · 第 5 轮</span>
+                    </div>
+                    <div class="club-next__board">
+                      <div class="club-team">
+                        <span class="club-team__badge"><span data-icon="football"></span></span>
+                        <span class="club-team__name">足球社</span>
+                        <span class="club-team__sub">主场</span>
+                      </div>
+                      <div class="club-next__center">
+                        <span class="club-next__date">1 月 3 日 · 周日</span>
+                        <span class="club-next__time">15:00</span>
+                      </div>
+                      <div class="club-team">
+                        <span class="club-team__badge is-opponent">计</span>
+                        <span class="club-team__name">计算机学院</span>
+                        <span class="club-team__sub">客场</span>
+                      </div>
+                    </div>
+                    <div class="club-next__foot">
+                      <div class="club-next__meta">
+                        <span class="club-next__meta-item"><span data-icon="map-pin"></span>东操场</span>
+                        <span class="club-next__meta-item"><span data-icon="users"></span>11 人制</span>
+                      </div>
+                      <span class="club-next__countdown">距开赛 6 天</span>
+                    </div>
+                  </section>
+
+                  <!-- 最新公告 -->
+                  <section class="club-card club-order-notices">
+                    <div class="club-card-head">
+                      <h2 class="club-card-title"><span data-icon="megaphone"></span>最新公告</h2>
+                      <button type="button" class="club-card-link" data-tab-link="notices">
+                        全部公告
+                        <span data-icon="chevron-right"></span>
+                      </button>
+                    </div>
+                    <div class="club-notice-list">
+                      <article class="club-notice">
+                        <div class="club-notice__body">
+                          <div class="club-notice__meta">
+                            <span class="badge badge--brand"><span data-icon="pin"></span>置顶</span>
+                            <span class="badge badge--neutral">训练通知</span>
+                            <span class="club-notice__date">12-26</span>
+                          </div>
+                          <h3 class="club-notice__title">下周三训练改到东操场北半场</h3>
+                        </div>
+                      </article>
+                      <article class="club-notice">
+                        <div class="club-notice__body">
+                          <div class="club-notice__meta">
+                            <span class="badge badge--highlight">招新</span>
+                            <span class="club-notice__date">12-22</span>
+                          </div>
+                          <h3 class="club-notice__title">2026 春季招新开始，欢迎来试训</h3>
+                        </div>
+                      </article>
+                      <article class="club-notice">
+                        <div class="club-notice__body">
+                          <div class="club-notice__meta">
+                            <span class="badge badge--brand">战报</span>
+                            <span class="club-notice__date">12-20</span>
+                          </div>
+                          <h3 class="club-notice__title">3:1 拿下经管联队，周野梅开二度</h3>
+                        </div>
+                      </article>
+                    </div>
+                  </section>
+
+                  <!-- 最近赛果 -->
+                  <section class="club-card club-order-results">
+                    <div class="club-card-head">
+                      <h2 class="club-card-title"><span data-icon="trophy"></span>最近赛果</h2>
+                      <button type="button" class="club-card-link" data-tab-link="schedule">
+                        全部赛程
+                        <span data-icon="chevron-right"></span>
+                      </button>
+                    </div>
+                    <div class="club-result-list">
+                      <div class="club-result">
+                        <span class="club-result__date">12.20</span>
+                        <div style="min-width:0">
+                          <div class="club-result__name">vs 经管联队</div>
+                          <div class="club-result__sub">校内联赛 · 第 4 轮 · 周野 ×2、林一航</div>
+                        </div>
+                        <div class="club-result__right">
+                          <span class="club-result__score">3 : 1</span>
+                          <span class="club-result-tag is-win">胜</span>
+                        </div>
+                      </div>
+                      <div class="club-result">
+                        <span class="club-result__date">12.13</span>
+                        <div style="min-width:0">
+                          <div class="club-result__name">vs 教工队</div>
+                          <div class="club-result__sub">校内联赛 · 第 3 轮 · 许嘉木</div>
+                        </div>
+                        <div class="club-result__right">
+                          <span class="club-result__score">1 : 1</span>
+                          <span class="club-result-tag is-draw">平</span>
+                        </div>
+                      </div>
+                      <div class="club-result">
+                        <span class="club-result__date">12.06</span>
+                        <div style="min-width:0">
+                          <div class="club-result__name">vs 文传学院</div>
+                          <div class="club-result__sub">校内联赛 · 第 2 轮</div>
+                        </div>
+                        <div class="club-result__right">
+                          <span class="club-result__score">0 : 2</span>
+                          <span class="club-result-tag is-loss">负</span>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+
+                  <!-- 相册预览 -->
+                  <section class="club-card club-order-photos">
+                    <div class="club-card-head">
+                      <h2 class="club-card-title"><span data-icon="image-plus"></span>精彩瞬间</h2>
+                      <button type="button" class="club-card-link" data-tab-link="album">
+                        全部相册
+                        <span data-icon="chevron-right"></span>
+                      </button>
+                    </div>
+                    <div class="club-photo-strip">
+                      <button type="button" class="club-photo-thumb" data-lightbox-src="../assets/media/photo-team.svg" data-lightbox-caption="对经管联队赛后合影" data-lightbox-date="12 月 20 日 · 比赛">
+                        <img src="../assets/media/photo-team.svg" alt="对经管联队赛后合影" loading="lazy">
+                      </button>
+                      <button type="button" class="club-photo-thumb" data-lightbox-src="../assets/media/photo-goal.svg" data-lightbox-caption="周野梅开二度" data-lightbox-date="12 月 20 日 · 比赛">
+                        <img src="../assets/media/photo-goal.svg" alt="周野梅开二度" loading="lazy">
+                      </button>
+                      <button type="button" class="club-photo-thumb" data-lightbox-src="../assets/media/photo-topdown.svg" data-lightbox-caption="队内 5v5 对抗" data-lightbox-date="11 月 29 日 · 训练">
+                        <img src="../assets/media/photo-topdown.svg" alt="队内 5v5 对抗" loading="lazy">
+                      </button>
+                      <button type="button" class="club-photo-thumb" data-lightbox-src="../assets/media/photo-training.svg" data-lightbox-caption="训练日传球练习" data-lightbox-date="11 月 29 日 · 训练">
+                        <img src="../assets/media/photo-training.svg" alt="训练日传球练习" loading="lazy">
+                      </button>
+                    </div>
+                  </section>
+                </div>
+
+                <aside class="club-rail" aria-label="招新与联系方式">
+                  <!-- 招新卡 -->
+                  <section class="club-card club-join-card club-order-join">
+                    <div class="club-join-card__eyebrow">
+                      <span class="badge badge--highlight">招新中</span>
+                      <span>2026 春季招新</span>
+                    </div>
+                    <h2 class="club-join-card__title">来和我们一起踢球</h2>
+                    <p class="club-join-card__desc">不限年级，零基础也欢迎。每周两次训练，周末联赛和约球。</p>
+                    <div class="club-positions" aria-label="招新位置">
+                      <span class="club-pos">门将</span>
+                      <span class="club-pos">后卫</span>
+                      <span class="club-pos">中场</span>
+                      <span class="club-pos">前锋</span>
+                    </div>
+                    <p class="club-join-card__meta"><span data-icon="clock"></span>1 月 10 日截止</p>
+                    <button type="button" class="btn btn--brand btn--lg btn--pill btn--block" data-action="join">
+                      填写报名表
+                    </button>
+                  </section>
+
+                  <!-- 联系方式 -->
+                  <section class="club-card club-contact-card club-order-contact">
+                    <div class="club-card-head">
+                      <h2 class="club-card-title"><span data-icon="users"></span>联系社团</h2>
+                    </div>
+                    <div class="club-person">
+                      <span class="club-avatar"><span data-icon="user-round"></span></span>
+                      <div>
+                        <div class="club-person__name">
+                          陈屿
+                          <span class="badge badge--brand">社长</span>
+                        </div>
+                        <div class="club-person__role">负责招新与日常训练</div>
+                      </div>
+                    </div>
+                    <div class="club-info-list">
+                      <div class="club-info-row">
+                        <span data-icon="message-circle"></span>
+                        <div class="club-info-row__content">
+                          <span class="club-info-row__label">QQ 群</span>
+                          <span class="club-info-row__value">887 204 315</span>
+                        </div>
+                        <button type="button" class="club-copy-btn" data-copy="887204315" aria-label="复制 QQ 群号">
+                          <span data-icon="copy"></span>
+                        </button>
+                      </div>
+                      <div class="club-info-row">
+                        <span data-icon="messages-square"></span>
+                        <div class="club-info-row__content">
+                          <span class="club-info-row__label">微信</span>
+                          <span class="club-info-row__value">football80cc</span>
+                        </div>
+                        <button type="button" class="club-copy-btn" data-copy="football80cc" aria-label="复制微信号">
+                          <span data-icon="copy"></span>
+                        </button>
+                      </div>
+                      <div class="club-info-row">
+                        <span data-icon="map-pin"></span>
+                        <div class="club-info-row__content">
+                          <span class="club-info-row__label">训练</span>
+                          <span class="club-info-row__value">周三、周五 18:00 · 东操场北半场</span>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+                </aside>
+              </div>
+            </section>
+
+            <!-- ======================= 赛程 ======================= -->
+            <section class="club-panel" data-panel="schedule" role="tabpanel" aria-label="赛程与比分">
+              <div class="club-panel-head">
+                <div>
+                  <h2 class="club-panel-title">赛程与比分</h2>
+                  <p class="club-panel-desc">2026 秋季联赛 · 固定训练：周三、周五 18:00</p>
+                </div>
+                <div class="tabs club-filter-tabs" role="tablist" aria-label="赛程筛选">
+                  <button type="button" class="tabs__trigger is-active" role="tab" aria-selected="true" data-schedule-filter="all">全部</button>
+                  <button type="button" class="tabs__trigger" role="tab" aria-selected="false" data-schedule-filter="upcoming">即将开始</button>
+                  <button type="button" class="tabs__trigger" role="tab" aria-selected="false" data-schedule-filter="finished">已结束</button>
+                </div>
+              </div>
+
+              <div class="club-match-list">
+                <section class="club-next" data-match-state="upcoming" aria-label="下一场比赛">
+                  <div class="club-next__top">
+                    <span class="badge badge--highlight">下一场</span>
+                    <span class="club-next__round">校内联赛 · 第 5 轮</span>
+                  </div>
+                  <div class="club-next__board">
+                    <div class="club-team">
+                      <span class="club-team__badge"><span data-icon="football"></span></span>
+                      <span class="club-team__name">足球社</span>
+                      <span class="club-team__sub">主场</span>
+                    </div>
+                    <div class="club-next__center">
+                      <span class="club-next__date">1 月 3 日 · 周日</span>
+                      <span class="club-next__time">15:00</span>
+                    </div>
+                    <div class="club-team">
+                      <span class="club-team__badge is-opponent">计</span>
+                      <span class="club-team__name">计算机学院</span>
+                      <span class="club-team__sub">客场</span>
+                    </div>
+                  </div>
+                  <div class="club-next__foot">
+                    <div class="club-next__meta">
+                      <span class="club-next__meta-item"><span data-icon="map-pin"></span>东操场</span>
+                      <span class="club-next__meta-item"><span data-icon="users"></span>11 人制</span>
+                    </div>
+                    <span class="club-next__countdown">距开赛 6 天</span>
+                  </div>
+                </section>
+
+                <section class="club-card club-match-card" data-match-state="finished" aria-label="已结束比赛">
+                  <div class="club-match-row">
+                    <div class="club-match-date">
+                      <span class="club-match-date__m">12 月</span>
+                      <span class="club-match-date__d">20</span>
+                      <span class="club-match-date__w">周日</span>
+                    </div>
+                    <div class="club-match__main">
+                      <div class="club-match__comp">校内联赛 · 第 4 轮</div>
+                      <div class="club-match__opp">vs 经管联队</div>
+                      <div class="club-match__meta">
+                        <span class="club-match__meta-item"><span data-icon="map-pin"></span>东操场</span>
+                        <span class="club-match__meta-item">进球：周野 ×2、林一航</span>
+                      </div>
+                    </div>
+                    <div class="club-match__right">
+                      <span class="club-match__score">3 : 1</span>
+                      <span class="club-match__status is-win">胜</span>
+                    </div>
+                  </div>
+                  <div class="club-match-row">
+                    <div class="club-match-date">
+                      <span class="club-match-date__m">12 月</span>
+                      <span class="club-match-date__d">13</span>
+                      <span class="club-match-date__w">周日</span>
+                    </div>
+                    <div class="club-match__main">
+                      <div class="club-match__comp">校内联赛 · 第 3 轮</div>
+                      <div class="club-match__opp">vs 教工队</div>
+                      <div class="club-match__meta">
+                        <span class="club-match__meta-item"><span data-icon="map-pin"></span>东操场</span>
+                        <span class="club-match__meta-item">进球：许嘉木</span>
+                      </div>
+                    </div>
+                    <div class="club-match__right">
+                      <span class="club-match__score">1 : 1</span>
+                      <span class="club-match__status">平</span>
+                    </div>
+                  </div>
+                  <div class="club-match-row">
+                    <div class="club-match-date">
+                      <span class="club-match-date__m">12 月</span>
+                      <span class="club-match-date__d">06</span>
+                      <span class="club-match-date__w">周日</span>
+                    </div>
+                    <div class="club-match__main">
+                      <div class="club-match__comp">校内联赛 · 第 2 轮</div>
+                      <div class="club-match__opp">vs 文传学院</div>
+                      <div class="club-match__meta">
+                        <span class="club-match__meta-item"><span data-icon="map-pin"></span>东操场</span>
+                      </div>
+                    </div>
+                    <div class="club-match__right">
+                      <span class="club-match__score">0 : 2</span>
+                      <span class="club-match__status is-loss">负</span>
+                    </div>
+                  </div>
+                  <div class="club-match-row">
+                    <div class="club-match-date">
+                      <span class="club-match-date__m">11 月</span>
+                      <span class="club-match-date__d">29</span>
+                      <span class="club-match-date__w">周日</span>
+                    </div>
+                    <div class="club-match__main">
+                      <div class="club-match__comp">友谊赛</div>
+                      <div class="club-match__opp">vs 数院</div>
+                      <div class="club-match__meta">
+                        <span class="club-match__meta-item"><span data-icon="map-pin"></span>南苑足球场</span>
+                        <span class="club-match__meta-item">进球：程砚、宋野</span>
+                      </div>
+                    </div>
+                    <div class="club-match__right">
+                      <span class="club-match__score">2 : 0</span>
+                      <span class="club-match__status is-win">胜</span>
+                    </div>
+                  </div>
+                  <div class="club-match-row">
+                    <div class="club-match-date">
+                      <span class="club-match-date__m">11 月</span>
+                      <span class="club-match-date__d">22</span>
+                      <span class="club-match-date__w">周日</span>
+                    </div>
+                    <div class="club-match__main">
+                      <div class="club-match__comp">校内联赛 · 第 1 轮</div>
+                      <div class="club-match__opp">vs 机械学院</div>
+                      <div class="club-match__meta">
+                        <span class="club-match__meta-item"><span data-icon="map-pin"></span>东操场</span>
+                        <span class="club-match__meta-item">进球：周野、陈屿</span>
+                      </div>
+                    </div>
+                    <div class="club-match__right">
+                      <span class="club-match__score">2 : 1</span>
+                      <span class="club-match__status is-win">胜</span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+
+              <div class="club-training-note">
+                <span data-icon="info"></span>
+                <span>固定训练：每周三、周五 18:00 · 东操场北半场；雨天改到体育馆一层。</span>
+              </div>
+            </section>
+
+            <!-- ======================= 公告 ======================= -->
+            <section class="club-panel" data-panel="notices" role="tabpanel" aria-label="公告与战报">
+              <div class="club-panel-head">
+                <div>
+                  <h2 class="club-panel-title">公告与战报</h2>
+                  <p class="club-panel-desc">训练通知、比赛战报和社团公告</p>
+                </div>
+              </div>
+              <section class="club-card">
+                <div class="club-notice-list">
+                  <article class="club-notice">
+                    <div class="club-notice__body">
+                      <div class="club-notice__meta">
+                        <span class="badge badge--brand"><span data-icon="pin"></span>置顶</span>
+                        <span class="badge badge--neutral">训练通知</span>
+                        <span class="club-notice__date">12-26</span>
+                      </div>
+                      <h3 class="club-notice__title">下周三训练改到东操场北半场</h3>
+                      <p class="club-notice__excerpt">1 月 7 日（周三）18:00 改到东操场北半场，南侧草皮在养护。记得带深色和浅色两件训练背心。</p>
+                    </div>
+                  </article>
+                  <article class="club-notice">
+                    <div class="club-notice__body">
+                      <div class="club-notice__meta">
+                        <span class="badge badge--highlight">招新</span>
+                        <span class="club-notice__date">12-22</span>
+                      </div>
+                      <h3 class="club-notice__title">2026 春季招新开始，欢迎来试训</h3>
+                      <p class="club-notice__excerpt">即日起到 1 月 10 日，每周三、周五训练日可以直接来试训。零基础也可以，先填个报名表方便我们联系你。</p>
+                    </div>
+                  </article>
+                  <article class="club-notice">
+                    <div class="club-notice__body">
+                      <div class="club-notice__meta">
+                        <span class="badge badge--brand">战报</span>
+                        <span class="club-notice__date">12-20</span>
+                      </div>
+                      <h3 class="club-notice__title">3:1 拿下经管联队，周野梅开二度</h3>
+                      <p class="club-notice__excerpt">上半场林一航先拔头筹，下半场周野连进两球。陈屿两次助攻，全场最佳给到周野。</p>
+                    </div>
+                    <span class="club-notice__thumb">
+                      <img src="../assets/media/photo-goal.svg" alt="对经管联队比赛瞬间" loading="lazy">
+                    </span>
+                  </article>
+                  <article class="club-notice">
+                    <div class="club-notice__body">
+                      <div class="club-notice__meta">
+                        <span class="badge badge--neutral">公告</span>
+                        <span class="club-notice__date">12-15</span>
+                      </div>
+                      <h3 class="club-notice__title">冬季训练装备和请假说明</h3>
+                      <p class="club-notice__excerpt">气温低于 5℃ 改穿长袖训练服；需要请假提前在群里说一声。</p>
+                    </div>
+                  </article>
+                  <article class="club-notice">
+                    <div class="club-notice__body">
+                      <div class="club-notice__meta">
+                        <span class="badge badge--brand">战报</span>
+                        <span class="club-notice__date">12-13</span>
+                      </div>
+                      <h3 class="club-notice__title">1:1 战平教工队，许嘉木扳平</h3>
+                      <p class="club-notice__excerpt">先丢一球，下半场许嘉木禁区外远射扳平。门将周予安扑出一次单刀。</p>
+                    </div>
+                  </article>
+                </div>
+              </section>
+            </section>
+
+            <!-- ======================= 相册 ======================= -->
+            <section class="club-panel" data-panel="album" role="tabpanel" aria-label="相册">
+              <div class="club-panel-head">
+                <div>
+                  <h2 class="club-panel-title">相册</h2>
+                  <p class="club-panel-desc">比赛和训练的日常记录</p>
+                </div>
+                <div class="tabs club-filter-tabs" role="tablist" aria-label="相册分类">
+                  <button type="button" class="tabs__trigger is-active" role="tab" aria-selected="true" data-album-filter="all">全部</button>
+                  <button type="button" class="tabs__trigger" role="tab" aria-selected="false" data-album-filter="match">比赛</button>
+                  <button type="button" class="tabs__trigger" role="tab" aria-selected="false" data-album-filter="training">训练</button>
+                </div>
+              </div>
+              <div class="club-photo-grid">
+                <button type="button" class="club-photo is-featured" data-group="match" data-lightbox-src="../assets/media/photo-team.svg" data-lightbox-caption="对经管联队赛后合影" data-lightbox-date="12 月 20 日 · 比赛">
+                  <img src="../assets/media/photo-team.svg" alt="对经管联队赛后合影">
+                  <span class="club-photo__cap">对经管联队赛后合影<small>12 月 20 日 · 比赛</small></span>
+                </button>
+                <button type="button" class="club-photo" data-group="match" data-lightbox-src="../assets/media/photo-goal.svg" data-lightbox-caption="周野梅开二度" data-lightbox-date="12 月 20 日 · 比赛">
+                  <img src="../assets/media/photo-goal.svg" alt="周野梅开二度">
+                  <span class="club-photo__cap">周野梅开二度<small>12 月 20 日 · 比赛</small></span>
+                </button>
+                <button type="button" class="club-photo" data-group="match" data-lightbox-src="../assets/media/photo-warmup.svg" data-lightbox-caption="赛前热身" data-lightbox-date="12 月 6 日 · 比赛">
+                  <img src="../assets/media/photo-warmup.svg" alt="赛前热身">
+                  <span class="club-photo__cap">赛前热身<small>12 月 6 日 · 比赛</small></span>
+                </button>
+                <button type="button" class="club-photo" data-group="training" data-lightbox-src="../assets/media/photo-topdown.svg" data-lightbox-caption="队内 5v5 对抗" data-lightbox-date="11 月 29 日 · 训练">
+                  <img src="../assets/media/photo-topdown.svg" alt="队内 5v5 对抗">
+                  <span class="club-photo__cap">队内 5v5 对抗<small>11 月 29 日 · 训练</small></span>
+                </button>
+                <button type="button" class="club-photo" data-group="training" data-lightbox-src="../assets/media/photo-training.svg" data-lightbox-caption="训练日传球练习" data-lightbox-date="11 月 29 日 · 训练">
+                  <img src="../assets/media/photo-training.svg" alt="训练日传球练习">
+                  <span class="club-photo__cap">训练日传球练习<small>11 月 29 日 · 训练</small></span>
+                </button>
+                <button type="button" class="club-photo" data-group="training" data-lightbox-src="../assets/media/photo-rain.svg" data-lightbox-caption="雨天加练" data-lightbox-date="10 月 18 日 · 训练">
+                  <img src="../assets/media/photo-rain.svg" alt="雨天加练">
+                  <span class="club-photo__cap">雨天加练<small>10 月 18 日 · 训练</small></span>
+                </button>
+              </div>
+            </section>
+
+            <!-- ======================= 成员与榜单 ======================= -->
+            <section class="club-panel" data-panel="members" role="tabpanel" aria-label="成员与榜单">
+              <div class="club-panel-head">
+                <div>
+                  <h2 class="club-panel-title">成员与榜单</h2>
+                  <p class="club-panel-desc">2026 秋季联赛 · 数据来自比赛记录</p>
+                </div>
+              </div>
+              <div class="tabs club-subtabs" role="tablist" aria-label="成员与榜单切换">
+                <button type="button" class="tabs__trigger is-active" role="tab" aria-selected="true" data-member-tab="roster">成员名单</button>
+                <button type="button" class="tabs__trigger" role="tab" aria-selected="false" data-member-tab="scorers">射手榜</button>
+                <button type="button" class="tabs__trigger" role="tab" aria-selected="false" data-member-tab="assists">助攻榜</button>
+              </div>
+
+              <div class="club-member-view is-active" data-member-view="roster" style="margin-top:12px">
+                <section class="club-card">
+                  <div class="club-roster-group">
+                    <div class="club-roster-head"><h3>门将</h3><span>2 人</span></div>
+                    <div class="club-roster-grid">
+                      <div class="club-member">
+                        <span class="club-num">1</span>
+                        <span class="club-avatar"><span data-icon="user-round"></span></span>
+                        <span class="club-member__name">周予安</span>
+                        <span class="club-member__apps">5 场</span>
+                      </div>
+                      <div class="club-member">
+                        <span class="club-num">12</span>
+                        <span class="club-avatar"><span data-icon="user-round"></span></span>
+                        <span class="club-member__name">江澈</span>
+                        <span class="club-member__apps">2 场</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="club-roster-group">
+                    <div class="club-roster-head"><h3>后卫</h3><span>5 人</span></div>
+                    <div class="club-roster-grid">
+                      <div class="club-member">
+                        <span class="club-num">3</span>
+                        <span class="club-avatar"><span data-icon="user-round"></span></span>
+                        <span class="club-member__name">陈屿 <span class="club-captain">队长</span></span>
+                        <span class="club-member__apps">5 场</span>
+                      </div>
+                      <div class="club-member">
+                        <span class="club-num">4</span>
+                        <span class="club-avatar"><span data-icon="user-round"></span></span>
+                        <span class="club-member__name">顾北</span>
+                        <span class="club-member__apps">5 场</span>
+                      </div>
+                      <div class="club-member">
+                        <span class="club-num">5</span>
+                        <span class="club-avatar"><span data-icon="user-round"></span></span>
+                        <span class="club-member__name">沈言</span>
+                        <span class="club-member__apps">4 场</span>
+                      </div>
+                      <div class="club-member">
+                        <span class="club-num">15</span>
+                        <span class="club-avatar"><span data-icon="user-round"></span></span>
+                        <span class="club-member__name">陆一</span>
+                        <span class="club-member__apps">3 场</span>
+                      </div>
+                      <div class="club-member">
+                        <span class="club-num">22</span>
+                        <span class="club-avatar"><span data-icon="user-round"></span></span>
+                        <span class="club-member__name">贺青</span>
+                        <span class="club-member__apps">2 场</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="club-roster-group">
+                    <div class="club-roster-head"><h3>中场</h3><span>5 人</span></div>
+                    <div class="club-roster-grid">
+                      <div class="club-member">
+                        <span class="club-num">6</span>
+                        <span class="club-avatar"><span data-icon="user-round"></span></span>
+                        <span class="club-member__name">林一航</span>
+                        <span class="club-member__apps">5 场</span>
+                      </div>
+                      <div class="club-member">
+                        <span class="club-num">8</span>
+                        <span class="club-avatar"><span data-icon="user-round"></span></span>
+                        <span class="club-member__name">许嘉木</span>
+                        <span class="club-member__apps">5 场</span>
+                      </div>
+                      <div class="club-member">
+                        <span class="club-num">10</span>
+                        <span class="club-avatar"><span data-icon="user-round"></span></span>
+                        <span class="club-member__name">宋野</span>
+                        <span class="club-member__apps">4 场</span>
+                      </div>
+                      <div class="club-member">
+                        <span class="club-num">17</span>
+                        <span class="club-avatar"><span data-icon="user-round"></span></span>
+                        <span class="club-member__name">何川</span>
+                        <span class="club-member__apps">3 场</span>
+                      </div>
+                      <div class="club-member">
+                        <span class="club-num">21</span>
+                        <span class="club-avatar"><span data-icon="user-round"></span></span>
+                        <span class="club-member__name">唐嘉</span>
+                        <span class="club-member__apps">2 场</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="club-roster-group">
+                    <div class="club-roster-head"><h3>前锋</h3><span>4 人</span></div>
+                    <div class="club-roster-grid">
+                      <div class="club-member">
+                        <span class="club-num">7</span>
+                        <span class="club-avatar"><span data-icon="user-round"></span></span>
+                        <span class="club-member__name">周野</span>
+                        <span class="club-member__apps">5 场</span>
+                      </div>
+                      <div class="club-member">
+                        <span class="club-num">9</span>
+                        <span class="club-avatar"><span data-icon="user-round"></span></span>
+                        <span class="club-member__name">程砚</span>
+                        <span class="club-member__apps">4 场</span>
+                      </div>
+                      <div class="club-member">
+                        <span class="club-num">11</span>
+                        <span class="club-avatar"><span data-icon="user-round"></span></span>
+                        <span class="club-member__name">夏至</span>
+                        <span class="club-member__apps">3 场</span>
+                      </div>
+                      <div class="club-member">
+                        <span class="club-num">19</span>
+                        <span class="club-avatar"><span data-icon="user-round"></span></span>
+                        <span class="club-member__name">白川</span>
+                        <span class="club-member__apps">2 场</span>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+
+              <div class="club-member-view" data-member-view="scorers" style="margin-top:12px">
+                <section class="club-card club-board-card">
+                  <div class="club-card-head">
+                    <h2 class="club-card-title"><span data-icon="trophy"></span>射手榜</h2>
+                    <span class="badge badge--neutral">2026 秋季联赛</span>
+                  </div>
+                  <div class="club-board">
+                    <div class="club-board-row">
+                      <span class="club-rank is-top1">1</span>
+                      <span class="club-num">7</span>
+                      <div class="club-board-main">
+                        <div class="club-board-line"><span class="club-board-name">周野</span><span class="club-board-apps">5 场</span></div>
+                        <div class="club-board-bar"><span style="--bar:100%"></span></div>
+                      </div>
+                      <span class="club-board-value">3 球</span>
+                    </div>
+                    <div class="club-board-row">
+                      <span class="club-rank is-top">2</span>
+                      <span class="club-num">6</span>
+                      <div class="club-board-main">
+                        <div class="club-board-line"><span class="club-board-name">林一航</span><span class="club-board-apps">5 场</span></div>
+                        <div class="club-board-bar"><span style="--bar:33%"></span></div>
+                      </div>
+                      <span class="club-board-value">1 球</span>
+                    </div>
+                    <div class="club-board-row">
+                      <span class="club-rank is-top">3</span>
+                      <span class="club-num">8</span>
+                      <div class="club-board-main">
+                        <div class="club-board-line"><span class="club-board-name">许嘉木</span><span class="club-board-apps">5 场</span></div>
+                        <div class="club-board-bar"><span style="--bar:33%"></span></div>
+                      </div>
+                      <span class="club-board-value">1 球</span>
+                    </div>
+                    <div class="club-board-row">
+                      <span class="club-rank">4</span>
+                      <span class="club-num">9</span>
+                      <div class="club-board-main">
+                        <div class="club-board-line"><span class="club-board-name">程砚</span><span class="club-board-apps">4 场</span></div>
+                        <div class="club-board-bar"><span style="--bar:33%"></span></div>
+                      </div>
+                      <span class="club-board-value">1 球</span>
+                    </div>
+                    <div class="club-board-row">
+                      <span class="club-rank">5</span>
+                      <span class="club-num">10</span>
+                      <div class="club-board-main">
+                        <div class="club-board-line"><span class="club-board-name">宋野</span><span class="club-board-apps">4 场</span></div>
+                        <div class="club-board-bar"><span style="--bar:33%"></span></div>
+                      </div>
+                      <span class="club-board-value">1 球</span>
+                    </div>
+                    <div class="club-board-row">
+                      <span class="club-rank">6</span>
+                      <span class="club-num">3</span>
+                      <div class="club-board-main">
+                        <div class="club-board-line"><span class="club-board-name">陈屿</span><span class="club-board-apps">5 场</span></div>
+                        <div class="club-board-bar"><span style="--bar:33%"></span></div>
+                      </div>
+                      <span class="club-board-value">1 球</span>
+                    </div>
+                  </div>
+                  <p class="club-board-note">出场和进球来自本赛季比赛记录，负责人录入后自动汇总。</p>
+                </section>
+              </div>
+
+              <div class="club-member-view" data-member-view="assists" style="margin-top:12px">
+                <section class="club-card club-board-card">
+                  <div class="club-card-head">
+                    <h2 class="club-card-title"><span data-icon="trophy"></span>助攻榜</h2>
+                    <span class="badge badge--neutral">2026 秋季联赛</span>
+                  </div>
+                  <div class="club-board">
+                    <div class="club-board-row">
+                      <span class="club-rank is-top1">1</span>
+                      <span class="club-num">3</span>
+                      <div class="club-board-main">
+                        <div class="club-board-line"><span class="club-board-name">陈屿</span><span class="club-board-apps">5 场</span></div>
+                        <div class="club-board-bar"><span style="--bar:100%"></span></div>
+                      </div>
+                      <span class="club-board-value">2 助</span>
+                    </div>
+                    <div class="club-board-row">
+                      <span class="club-rank is-top">2</span>
+                      <span class="club-num">6</span>
+                      <div class="club-board-main">
+                        <div class="club-board-line"><span class="club-board-name">林一航</span><span class="club-board-apps">5 场</span></div>
+                        <div class="club-board-bar"><span style="--bar:50%"></span></div>
+                      </div>
+                      <span class="club-board-value">1 助</span>
+                    </div>
+                    <div class="club-board-row">
+                      <span class="club-rank is-top">2</span>
+                      <span class="club-num">8</span>
+                      <div class="club-board-main">
+                        <div class="club-board-line"><span class="club-board-name">许嘉木</span><span class="club-board-apps">5 场</span></div>
+                        <div class="club-board-bar"><span style="--bar:50%"></span></div>
+                      </div>
+                      <span class="club-board-value">1 助</span>
+                    </div>
+                    <div class="club-board-row">
+                      <span class="club-rank is-top">2</span>
+                      <span class="club-num">7</span>
+                      <div class="club-board-main">
+                        <div class="club-board-line"><span class="club-board-name">周野</span><span class="club-board-apps">5 场</span></div>
+                        <div class="club-board-bar"><span style="--bar:50%"></span></div>
+                      </div>
+                      <span class="club-board-value">1 助</span>
+                    </div>
+                  </div>
+                  <p class="club-board-note">出场和助攻来自本赛季比赛记录，负责人录入后自动汇总。</p>
+                </section>
+              </div>
+            </section>
+
+            <!-- ======================= 留言 ======================= -->
+            <section class="club-panel" data-panel="messages" role="tabpanel" aria-label="留言">
+              <div class="club-panel-head">
+                <div>
+                  <h2 class="club-panel-title">留言</h2>
+                  <p class="club-panel-desc">聊聊训练、比赛和约球</p>
+                </div>
+              </div>
+
+              <section class="club-card club-composer">
+                <div class="club-composer__row">
+                  <span class="club-avatar"><span data-icon="user-round"></span></span>
+                  <div class="club-composer__input-wrap">
+                    <div class="club-composer__input-row">
+                      <input id="club-message-input" class="input club-composer__input" type="text" maxlength="500" placeholder="说点什么…" aria-label="写留言">
+                      <button type="button" class="btn btn--brand club-composer__send" data-action="send-message">
+                        <span data-icon="send"></span>
+                        发送
+                      </button>
+                    </div>
+                    <p class="club-composer__hint">
+                      <span data-icon="shield-check"></span>
+                      留言审核通过后公开显示，未通过仅自己可见
+                    </p>
+                  </div>
+                </div>
+              </section>
+
+              <section class="club-card club-threads">
+                <div id="club-threads-list">
+                  <article class="club-thread club-thread--pending">
+                    <div class="club-thread__head">
+                      <span class="club-avatar"><span data-icon="user-round"></span></span>
+                      <span class="club-thread__author">我</span>
+                      <span class="badge badge--neutral"><span data-icon="clock"></span>审核中 · 仅自己可见</span>
+                      <span class="club-thread__time">刚刚</span>
+                    </div>
+                    <p class="club-thread__body">请问新生现在还能直接来试训吗</p>
+                  </article>
+
+                  <article class="club-thread">
+                    <div class="club-thread__head">
+                      <span class="club-avatar"><span data-icon="user-round"></span></span>
+                      <span class="club-thread__author">顾北</span>
+                      <span class="club-thread__time">28 分钟前</span>
+                    </div>
+                    <p class="club-thread__body">下周三训练求带一个门将手套，我的落在老家了</p>
+                    <div class="club-thread__actions">
+                      <button type="button" class="club-thread__reply" data-reply="顾北"><span data-icon="message-circle"></span>回复</button>
+                    </div>
+                    <div class="club-replies">
+                      <div class="club-reply">
+                        <span class="club-avatar"><span data-icon="user-round"></span></span>
+                        <div class="club-reply__content">
+                          <div class="club-reply__head">
+                            <span class="club-reply__name">陈屿</span>
+                            <span class="badge badge--brand">社长</span>
+                            <span class="club-reply__to">回复 顾北</span>
+                            <span class="club-reply__time">12 分钟前</span>
+                          </div>
+                          <p class="club-reply__body">我这有多的，周三带给你</p>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article class="club-thread">
+                    <div class="club-thread__head">
+                      <span class="club-avatar"><span data-icon="user-round"></span></span>
+                      <span class="club-thread__author">周野</span>
+                      <span class="club-thread__time">昨天 22:14</span>
+                    </div>
+                    <p class="club-thread__body">12·20 那场最后一球有回放吗？想看看自己有没有越位 😂</p>
+                    <div class="club-thread__actions">
+                      <button type="button" class="club-thread__reply" data-reply="周野"><span data-icon="message-circle"></span>回复</button>
+                    </div>
+                    <div class="club-replies">
+                      <div class="club-reply">
+                        <span class="club-avatar"><span data-icon="user-round"></span></span>
+                        <div class="club-reply__content">
+                          <div class="club-reply__head">
+                            <span class="club-reply__name">林一航</span>
+                            <span class="club-reply__to">回复 周野</span>
+                            <span class="club-reply__time">昨天 22:31</span>
+                          </div>
+                          <p class="club-reply__body">我也想看，谁拍的？</p>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </section>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- 移动底栏（真实 MobileNav 1:1，社团入口属于模块） -->
+    <nav class="mobile-nav" aria-label="底部导航">
+      <div class="mobile-nav__grid">
+        <a href="#" class="mobile-nav__item"><span data-icon="house"></span><span>首页</span></a>
+        <a href="#" class="mobile-nav__item is-active" aria-current="page"><span data-icon="layout-grid"></span><span>模块</span></a>
+        <a href="#" class="mobile-nav__publish"><span data-icon="plus"></span>发布</a>
+        <a href="#" class="mobile-nav__item"><span data-icon="bell"></span><span>消息</span></a>
+        <a href="#" class="mobile-nav__item"><span data-icon="user"></span><span>我的</span></a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- 报名弹窗 -->
+  <dialog class="club-dialog" id="join-dialog" aria-labelledby="join-title">
+    <div id="join-form-view">
+      <div class="club-dialog__head">
+        <div>
+          <h2 class="club-dialog__title" id="join-title">报名加入足球社</h2>
+          <p class="club-dialog__desc">留个联系方式，社长会在 2 天内联系你。</p>
+        </div>
+        <button type="button" class="club-dialog__close" data-close-dialog aria-label="关闭">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+      <form id="join-form" novalidate>
+        <div class="club-dialog__body">
+          <label class="field">
+            <span class="field__label-row">
+              <span class="field__label">联系方式</span>
+              <span class="field__hint">必填</span>
+            </span>
+            <input class="input" id="join-contact" name="contact" type="text" maxlength="60" placeholder="微信 / QQ / 手机号" autocomplete="off">
+            <span class="field__error" id="join-contact-error" hidden>请填写联系方式</span>
+          </label>
+          <label class="field">
+            <span class="field__label-row">
+              <span class="field__label">年级与院系</span>
+              <span class="field__hint">选填</span>
+            </span>
+            <input class="input" name="grade" type="text" maxlength="40" placeholder="例如：2025 级 新闻传播" autocomplete="off">
+          </label>
+          <div class="field">
+            <span class="field__label-row">
+              <span class="field__label">意向位置</span>
+              <span class="field__hint">可多选</span>
+            </span>
+            <div class="club-position-chips" role="group" aria-label="意向位置">
+              <button type="button" class="toggle-chip" data-position="门将" aria-pressed="false">门将</button>
+              <button type="button" class="toggle-chip" data-position="后卫" aria-pressed="false">后卫</button>
+              <button type="button" class="toggle-chip" data-position="中场" aria-pressed="false">中场</button>
+              <button type="button" class="toggle-chip" data-position="前锋" aria-pressed="false">前锋</button>
+            </div>
+          </div>
+          <label class="field">
+            <span class="field__label-row">
+              <span class="field__label">备注</span>
+              <span class="field__hint">选填</span>
+            </span>
+            <textarea class="textarea" name="note" maxlength="200" placeholder="踢球经历、空闲时间都可以写"></textarea>
+          </label>
+        </div>
+        <div class="club-dialog__foot">
+          <button type="button" class="btn btn--outline" data-close-dialog>取消</button>
+          <button type="submit" class="btn btn--brand">提交报名</button>
+        </div>
+      </form>
+    </div>
+    <div class="club-join-success" id="join-success-view" hidden>
+      <span class="club-join-success__icon"><span data-icon="check"></span></span>
+      <h3>报名已提交</h3>
+      <p>社长看到后会通过站内通知联系你，记得留意消息。</p>
+      <button type="button" class="btn btn--brand" data-close-dialog>完成</button>
+    </div>
+  </dialog>
+
+  <!-- 联系社团弹窗 -->
+  <dialog class="club-dialog" id="contact-dialog" aria-labelledby="contact-title">
+    <div class="club-dialog__head">
+      <div>
+        <h2 class="club-dialog__title" id="contact-title">联系足球社</h2>
+        <p class="club-dialog__desc">负责人和训练信息，登录后可见</p>
+      </div>
+      <button type="button" class="club-dialog__close" data-close-dialog aria-label="关闭">
+        <span data-icon="x"></span>
+      </button>
+    </div>
+    <div class="club-contact-dialog-body">
+      <div class="club-person">
+        <span class="club-avatar"><span data-icon="user-round"></span></span>
+        <div>
+          <div class="club-person__name">
+            陈屿
+            <span class="badge badge--brand">社长</span>
+          </div>
+          <div class="club-person__role">负责招新与日常训练</div>
+        </div>
+      </div>
+      <div class="club-contact-card-row">
+        <span data-icon="message-circle"></span>
+        <div class="club-contact-card-row__content">
+          <span class="club-contact-card-row__label">QQ 群</span>
+          <span class="club-contact-card-row__value">887 204 315</span>
+        </div>
+        <button type="button" class="club-copy-btn" data-copy="887204315" aria-label="复制 QQ 群号">
+          <span data-icon="copy"></span>
+        </button>
+      </div>
+      <div class="club-contact-card-row">
+        <span data-icon="messages-square"></span>
+        <div class="club-contact-card-row__content">
+          <span class="club-contact-card-row__label">微信</span>
+          <span class="club-contact-card-row__value">football80cc</span>
+        </div>
+        <button type="button" class="club-copy-btn" data-copy="football80cc" aria-label="复制微信号">
+          <span data-icon="copy"></span>
+        </button>
+      </div>
+      <div class="club-contact-card-row">
+        <span data-icon="map-pin"></span>
+        <div class="club-contact-card-row__content">
+          <span class="club-contact-card-row__label">训练</span>
+          <span class="club-contact-card-row__value">周三、周五 18:00 · 东操场北半场</span>
+        </div>
+      </div>
+      <div class="club-contact-card-row">
+        <span data-icon="info"></span>
+        <div class="club-contact-card-row__content">
+          <span class="club-contact-card-row__label">招新</span>
+          <span class="club-contact-card-row__value">1 月 10 日截止，零基础也欢迎</span>
+        </div>
+      </div>
+    </div>
+    <div class="club-dialog__foot">
+      <button type="button" class="btn btn--brand" data-close-dialog>知道了</button>
+    </div>
+  </dialog>
+
+  <!-- 相册灯箱 -->
+  <dialog class="club-dialog club-lightbox-dialog" id="lightbox-dialog" aria-label="照片预览">
+    <div class="club-lightbox-dialog__body">
+      <img class="club-lightbox-dialog__img" id="lightbox-img" src="" alt="">
+    </div>
+    <div class="club-lightbox-dialog__foot">
+      <div class="club-lightbox-dialog__cap" id="lightbox-cap"></div>
+      <button type="button" class="club-dialog__close" data-close-dialog aria-label="关闭" style="margin:0">
+        <span data-icon="x"></span>
+      </button>
+    </div>
+  </dialog>
+
+  <div class="club-toast" id="club-toast" role="status" aria-live="polite"></div>
+
+  <script src="../../ui-refinement/assets/icons.js"></script>
+  <script src="../assets/club.js"></script>
+</body>
+</html>

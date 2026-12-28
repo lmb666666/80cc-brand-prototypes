@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>80CC 足球社专属页 · 1:1 原型</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../ui-refinement/assets/tokens.css">
+  <link rel="stylesheet" href="../ui-refinement/assets/reviewer.css">
+  <link rel="stylesheet" href="assets/reviewer-extra.css">
+</head>
+<body>
+  <div class="rv-shell">
+    <header class="rv-bar">
+      <div class="rv-bar__inner">
+        <a class="rv-brand" href="index.html" aria-label="80CC 足球社原型">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M14.4 0H33.6A14.4 14.4 0 0 1 48 14.4V44.16A3.84 3.84 0 0 1 44.16 48H14.4A14.4 14.4 0 0 1 0 33.6V14.4A14.4 14.4 0 0 1 14.4 0Z" fill="#1f5a45"/>
+            <path d="M35.52 48L48 35.52V48Z" fill="#c96b3b"/>
+            <text x="24" y="31" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif" font-size="22.1" font-weight="900" letter-spacing="-1.4" fill="#fffcf5">80</text>
+          </svg>
+          <span class="rv-brand__name">80CC 社团页原型</span>
+        </a>
+        <span class="rv-bar__badge">待评审</span>
+        <a class="rv-bar__link" href="../ui-refinement/index.html">UI 精修原型参考</a>
+      </div>
+    </header>
+
+    <main class="rv-main">
+      <section class="rv-intro">
+        <p class="rv-eyebrow">CLUB PAGE PROTOTYPE · 2026-12-28</p>
+        <h1 class="rv-title">足球社专属主页 · 1:1 原型</h1>
+        <p class="rv-lead">
+          通用社团页模板的首个页面。视觉继续用青苔 MOSS 的暖纸底、奶白卡片、深青苔绿主色与 18 / 11 / 6 圆角体系；
+          足球元素只放在浅苔底色上的单色球场线稿、圆形队徽、票根式日期与球衣号码牌里，保持和产品主视觉同一套语言。
+          画框内可切换 6 个页签，点「我要加入」「联系社团」、相册照片和留言输入，体验完整交互。
+        </p>
+      </section>
+
+      <section class="rv-controls" aria-label="原型预览控制">
+        <div class="rv-control-row">
+          <span class="rv-control-label">预览平台</span>
+          <div class="rv-seg" id="rv-platform" role="group" aria-label="预览平台">
+            <button type="button" class="rv-seg__btn is-active" data-platform="desktop" aria-pressed="true">桌面端 1440×900</button>
+            <button type="button" class="rv-seg__btn" data-platform="mobile" aria-pressed="false">手机 390×844</button>
+          </div>
+          <div class="rv-control-right">
+            <span class="rv-control-label">主题</span>
+            <div class="rv-seg" id="rv-theme" role="group" aria-label="主题">
+              <button type="button" class="rv-seg__btn is-active" data-theme="light" aria-pressed="true">浅色</button>
+              <button type="button" class="rv-seg__btn" data-theme="dark" aria-pressed="false">深色</button>
+            </div>
+            <span class="rv-control-label">视角</span>
+            <div class="rv-seg" id="rv-role" role="group" aria-label="用户视角">
+              <button type="button" class="rv-seg__btn is-active" data-role="guest" aria-pressed="true">访客</button>
+              <button type="button" class="rv-seg__btn" data-role="manager" aria-pressed="false">负责人</button>
+            </div>
+            <button type="button" class="rv-fit-btn is-active" id="rv-fit" aria-pressed="true">适应窗口</button>
+            <a class="rv-open-link" id="rv-open" target="_blank" rel="noopener">新窗口 1:1 <span data-icon="external-link"></span></a>
+          </div>
+        </div>
+      </section>
+
+      <div class="rv-note" id="rv-note">
+        <strong>足球社主页</strong>
+        <span>页签、报名弹窗、联系社团、相册灯箱与留言都可操作；切到「负责人」视角会显示「管理」按钮。</span>
+        <span class="rv-note__tag">青苔 MOSS</span>
+        <span class="rv-note__tag">单色球场线稿</span>
+        <span class="rv-note__tag">票根式赛程</span>
+        <span class="rv-note__tag">下划线 Tabs</span>
+        <span class="rv-note__tag">待审留言</span>
+      </div>
+
+      <section class="rv-stage" aria-label="页面预览">
+        <div class="rv-stage__meta">
+          <span id="rv-meta"><strong>足球社主页</strong> · 桌面端 1440×900</span>
+          <span class="rv-stage__hint" id="rv-hint">页内可滚动 · 真实断点渲染</span>
+        </div>
+        <div class="rv-viewport-wrap" id="rv-wrap">
+          <div class="rv-viewport" id="rv-viewport">
+            <div class="rv-canvas" id="rv-canvas" data-platform="desktop">
+              <iframe class="rv-frame" id="rv-frame" title="足球社专属页原型预览"></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="club-review-notes" aria-label="设计说明">
+        <div class="club-review-head">
+          <h2>足球元素怎么融入青苔</h2>
+          <p>不换色板、不加大色块，所有足球符号都从 MOSS token 里派生，保持和发帖墙、商品、评分页同一套视觉语言。</p>
+        </div>
+        <div class="club-review-grid">
+          <article class="club-review-card">
+            <span class="club-review-num">01</span>
+            <h3>浅苔底 + 单色球场线稿</h3>
+            <p>Hero 沿用浅苔渐变，只叠加一层低透明度的深浅苔绿球场线稿；线稿是语义元素，不做斜纹、圆环或大面积深绿装饰。</p>
+          </article>
+          <article class="club-review-card">
+            <span class="club-review-num">02</span>
+            <h3>圆形队徽 + 球衣号码牌</h3>
+            <p>队徽用 80CC 的品牌圆环承载足球线稿；成员名单用 11px 圆角号码牌（品牌浅绿底 + 深苔绿数字），和现有徽标/控件圆角一致。</p>
+          </article>
+          <article class="club-review-card">
+            <span class="club-review-num">03</span>
+            <h3>票根式赛程与比分牌</h3>
+            <p>下一场卡片用虚线分隔主客队/时间/地点，像一张球票；比分用等宽数字，胜平负只用品牌绿 / 中性灰 / 浅红三种克制色。</p>
+          </article>
+          <article class="club-review-card">
+            <span class="club-review-num">04</span>
+            <h3>柿橙只做小面积提示</h3>
+            <p>招新状态、下一场徽标、射手榜第一名和队长标签使用柿橙浅底；页面其余部分仍是暖纸、奶白卡片和深苔绿。</p>
+          </article>
+        </div>
+
+        <div class="club-review-head club-review-head--spaced">
+          <h2>页面范围与交互</h2>
+          <p>按已确认方案制作的视觉评审页，数据为模拟内容，不落库。</p>
+        </div>
+        <div class="club-review-grid club-review-grid--three">
+          <article class="club-review-card">
+            <h3>6 个页内页签</h3>
+            <p>首页 / 赛程 / 公告 / 相册 / 成员 / 留言；移动端横向可滑，下划线指示条精确等于文字宽度。</p>
+          </article>
+          <article class="club-review-card">
+            <h3>招新与联系</h3>
+            <p>「我要加入」「填写报名表」打开报名弹窗，含联系方式、年级院系、意向位置与备注；「联系社团」直出负责人、QQ 群、微信与训练时间，可复制。</p>
+          </article>
+          <article class="club-review-card">
+            <h3>相册与成员榜单</h3>
+            <p>相册支持比赛/训练筛选与灯箱预览；成员按位置分组，射手榜/助攻榜用分段 Tabs 切换，数据来自比赛记录汇总。</p>
+          </article>
+          <article class="club-review-card">
+            <h3>留言与审核</h3>
+            <p>两级回复；待审留言仅自己可见并标明「审核中 · 仅自己可见」；输入发送后会新增一条待审示例。</p>
+          </article>
+          <article class="club-review-card">
+            <h3>负责人视角</h3>
+            <p>切到右上角「负责人」，Hero 会显示「管理」按钮；普通访客不显示管理入口。</p>
+          </article>
+          <article class="club-review-card">
+            <h3>移动 / 桌面共壳</h3>
+            <p>使用真实 AppHeader 72px、侧栏 228px、移动顶栏 56px 与 5 格底栏 62px；内容区最大 1200px，首页桌面为 1fr + 320px 右栏。</p>
+          </article>
+        </div>
+
+        <div class="club-review-head club-review-head--spaced">
+          <h2>已确认规则</h2>
+          <p>这些规则决定了原型里的入口、按钮和状态。</p>
+        </div>
+        <ul class="club-review-rules">
+          <li><strong>轻量留言板</strong>：两级回复，接入现有 AI 初审 + 人工审核，不做完整发帖。</li>
+          <li><strong>负责人入口</strong>：社团页内「管理」按钮进入专用工作台，不占用管理后台账号。</li>
+          <li><strong>名单隐私</strong>：公开昵称、头像、号码、位置；真实姓名、联系方式仅负责人和管理员可见。</li>
+          <li><strong>榜单数据</strong>：比赛里记录进球者/助攻者，射手榜、助攻榜按赛季自动汇总。</li>
+          <li><strong>通用模板</strong>：同一套社团页承载以后的其他社团，足球社第一个上线。</li>
+        </ul>
+      </section>
+
+      <footer class="rv-footer">
+        本页仅为原型评审，不参与构建。颜色、圆角、控件尺寸与真实前端保持一致；足球社信息、赛程、成员和留言均为模拟数据。
+      </footer>
+    </main>
+  </div>
+
+  <script src="../ui-refinement/assets/icons.js"></script>
+  <script src="assets/reviewer.js"></script>
+</body>
+</html>
