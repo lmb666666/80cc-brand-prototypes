@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>80CC 足球社专属页 · 方案选择器</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../ui-refinement/assets/tokens.css">
+  <link rel="stylesheet" href="../ui-refinement/assets/reviewer.css">
+  <link rel="stylesheet" href="assets/reviewer-extra.css">
+  <link rel="stylesheet" href="assets/selector.css">
+</head>
+<body>
+  <div class="rv-shell">
+    <header class="rv-bar">
+      <div class="rv-bar__inner">
+        <a class="rv-brand" href="index.html" aria-label="80CC 足球社原型">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M14.4 0H33.6A14.4 14.4 0 0 1 48 14.4V44.16A3.84 3.84 0 0 1 44.16 48H14.4A14.4 14.4 0 0 1 0 33.6V14.4A14.4 14.4 0 0 1 14.4 0Z" fill="#1f5a45"/>
+            <path d="M35.52 48L48 35.52V48Z" fill="#c96b3b"/>
+            <text x="24" y="31" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif" font-size="22.1" font-weight="900" letter-spacing="-1.4" fill="#fffcf5">80</text>
+          </svg>
+          <span class="rv-brand__name">80CC 足球社原型</span>
+        </a>
+        <span class="rv-bar__badge">方案选择器</span>
+        <nav class="rv-nav" aria-label="页面">
+          <a href="index.html">方案浏览</a>
+          <a href="selector.html" class="is-active">方案选择器</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="rv-main sel-main">
+      <section class="rv-intro">
+        <p class="rv-eyebrow">FOOTBALL CLUB PAGE PICKER · 2026-12-30</p>
+        <h1 class="rv-title">足球社专属页 · 方案选择器</h1>
+        <p class="rv-lead">
+          桌面端与移动端可以分别选择方案，互不影响；选择会实时预览并保存在本机，底部生成可复制的选型文本。
+          5 套方案都使用同一套球员数据、页签与交互，只改变视觉方向；A 为旧版对照，B–E 为本次新方案。
+        </p>
+      </section>
+
+      <section class="sel-pickers" aria-label="分别选择桌面端与移动端方案">
+        <div class="sel-slot-card">
+          <div class="sel-slot-head">
+            <div>
+              <h2>桌面端方案 <span>1440×900</span></h2>
+              <p id="sel-desktop-summary"></p>
+            </div>
+            <span class="sel-slot-tag">桌</span>
+          </div>
+          <div class="sel-options" id="sel-desktop-options" role="radiogroup" aria-label="桌面端方案"></div>
+        </div>
+
+        <div class="sel-slot-card">
+          <div class="sel-slot-head">
+            <div>
+              <h2>移动端方案 <span>390×844</span></h2>
+              <p id="sel-mobile-summary"></p>
+            </div>
+            <span class="sel-slot-tag">移</span>
+          </div>
+          <div class="sel-options" id="sel-mobile-options" role="radiogroup" aria-label="移动端方案"></div>
+        </div>
+      </section>
+
+      <section class="sel-previews" aria-label="实时预览">
+        <div class="sel-preview-card sel-preview-card--desktop">
+          <div class="sel-preview-head">
+            <h2>桌面端预览 <span id="sel-desktop-preview-label"></span></h2>
+            <a href="#" id="sel-desktop-open" target="_blank" rel="noopener">新窗口 1:1</a>
+          </div>
+          <div class="sel-stage sel-stage--desktop" id="sel-desktop-stage">
+            <div class="sel-canvas sel-canvas--desktop" id="sel-desktop-canvas">
+              <iframe id="sel-desktop-frame" title="桌面端方案预览"></iframe>
+            </div>
+          </div>
+        </div>
+
+        <div class="sel-preview-card sel-preview-card--mobile">
+          <div class="sel-preview-head">
+            <h2>移动端预览 <span id="sel-mobile-preview-label"></span></h2>
+            <a href="#" id="sel-mobile-open" target="_blank" rel="noopener">新窗口 1:1</a>
+          </div>
+          <div class="sel-stage sel-stage--mobile" id="sel-mobile-stage">
+            <div class="sel-canvas sel-canvas--mobile" id="sel-mobile-canvas">
+              <div class="sel-phone">
+                <iframe id="sel-mobile-frame" title="移动端方案预览"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sel-export" aria-label="导出选型">
+        <div class="sel-export-head">
+          <div>
+            <h2>已选方案</h2>
+            <p>把这段文本发给我即可确定桌面端与移动端各自采用的方案。</p>
+          </div>
+          <div class="sel-export-actions">
+            <button type="button" class="sel-btn-light" id="sel-reset">重置为默认</button>
+            <button type="button" class="sel-btn-primary" id="sel-copy">复制选型</button>
+          </div>
+        </div>
+        <textarea id="sel-output" readonly aria-label="方案选型结果"></textarea>
+      </section>
+
+      <footer class="rv-footer">
+        仅评审用，不参与构建；模拟数据，选择保存在浏览器本地。
+      </footer>
+    </main>
+  </div>
+
+  <div class="sel-toast" id="sel-toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/selector.js"></script>
+</body>
+</html>
