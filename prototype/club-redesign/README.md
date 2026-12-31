@@ -71,7 +71,7 @@ assets/reviewer.js         方案浏览页控制
 assets/reviewer-extra.css  方案浏览页样式
 assets/selector.js         方案选择器逻辑
 assets/selector.css        方案选择器样式
-assets/media/*.svg         原型线稿插图（封面 + 6 张相册）
+assets/media/*.jpg         真实足球照片素材（Pexels 免费素材，来源见 assets/media/CREDITS.md）
 ```
 
 复用 `../ui-refinement/assets/` 的 MOSS tokens、组件规范与真实壳层；模拟数据仅用于展示。
@@ -80,4 +80,4 @@ assets/media/*.svg         原型线稿插图（封面 + 6 张相册）
 
 - 仅评审视觉与交互；正式落地前不修改真实前端、后端、迁移或数据。
 - 管理员录入球员的后台界面、负责人工作台、社团列表和模块页入口改版未包含在本轮视觉稿内，后续按同一体系继续。
-- 图片为原型线稿占位，正式实现复用现有上传、图片审核与图床链路。
+- 图片使用 Pexels 免费素材（非自绘），来源与许可见 `assets/media/CREDITS.md`；正式实现复用现有上传、图片审核与图床链路。

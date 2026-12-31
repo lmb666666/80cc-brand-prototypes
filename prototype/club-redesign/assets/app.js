@@ -181,7 +181,7 @@
         .map((notice) => {
           const thumb =
             notice.photo && withExcerpt
-              ? '<button type="button" class="cl-notice__thumb" data-lightbox-src="../assets/media/' + notice.photo + '.svg" data-lightbox-caption="' + esc(notice.title) + '" data-lightbox-date="' + esc(notice.date) + ' · 战报"><img src="../assets/media/' + notice.photo + '.svg" alt="' + esc(notice.title) + '" loading="lazy"></button>'
+              ? '<button type="button" class="cl-notice__thumb" data-lightbox-src="../assets/media/' + notice.photo + '.jpg" data-lightbox-caption="' + esc(notice.title) + '" data-lightbox-date="' + esc(notice.date) + ' · 战报"><img src="../assets/media/' + notice.photo + '.jpg" alt="' + esc(notice.title) + '" loading="lazy"></button>'
               : '';
           return (
             '<article class="cl-notice">' +
@@ -247,8 +247,8 @@
       ALBUM.slice(0, limit || 4)
         .map(
           (photo) =>
-            '<button type="button" class="cl-photo-thumb" data-lightbox-src="../assets/media/' + photo.photo + '.svg" data-lightbox-caption="' + esc(photo.caption) + '" data-lightbox-date="' + esc(photo.date) + ' · ' + esc(photo.kind) + '">' +
-            '<img src="../assets/media/' + photo.photo + '.svg" alt="' + esc(photo.caption) + '" loading="lazy">' +
+            '<button type="button" class="cl-photo-thumb" data-lightbox-src="../assets/media/' + photo.photo + '.jpg" data-lightbox-caption="' + esc(photo.caption) + '" data-lightbox-date="' + esc(photo.date) + ' · ' + esc(photo.kind) + '">' +
+            '<img src="../assets/media/' + photo.photo + '.jpg" alt="' + esc(photo.caption) + '" loading="lazy">' +
             '</button>'
         )
         .join('') +
@@ -505,8 +505,8 @@
       '<div class="cl-photo-grid">' +
       ALBUM.map(
         (photo) =>
-          '<button type="button" class="cl-photo' + (photo.featured ? ' is-featured' : '') + '" data-group="' + photo.group + '" data-lightbox-src="../assets/media/' + photo.photo + '.svg" data-lightbox-caption="' + esc(photo.caption) + '" data-lightbox-date="' + esc(photo.date) + ' · ' + esc(photo.kind) + '">' +
-          '<img src="../assets/media/' + photo.photo + '.svg" alt="' + esc(photo.caption) + '">' +
+          '<button type="button" class="cl-photo' + (photo.featured ? ' is-featured' : '') + '" data-group="' + photo.group + '" data-lightbox-src="../assets/media/' + photo.photo + '.jpg" data-lightbox-caption="' + esc(photo.caption) + '" data-lightbox-date="' + esc(photo.date) + ' · ' + esc(photo.kind) + '">' +
+          '<img src="../assets/media/' + photo.photo + '.jpg" alt="' + esc(photo.caption) + '">' +
           '<span class="cl-photo__cap">' + esc(photo.caption) + '<small>' + esc(photo.date) + ' · ' + esc(photo.kind) + '</small></span>' +
           '</button>'
       ).join('') +
@@ -605,7 +605,7 @@
   function heroC() {
     return (
       '<header class="c-hero">' +
-      '<div class="c-cover"><img src="../assets/media/cover-stadium.svg" alt="校园足球场看台与绿茵场">' +
+      '<div class="c-cover"><img src="../assets/media/cover-stadium.jpg" alt="阳光下的校园足球门与球网">' +
       '<span class="c-cover__shade" aria-hidden="true"></span>' +
       '<div class="c-cover__top"><span class="cl-kicker">' + esc(CLUB.kicker) + '</span><span class="cl-chip cl-chip--hot cl-chip--cover"><span class="cl-chip__dot"></span>' + esc(CLUB.recruiting.label) + ' · ' + esc(CLUB.recruiting.deadline) + '</span></div>' +
       '<div class="c-cover__copy"><h1>' + esc(CLUB.name) + '</h1><p>' + esc(CLUB.slogan) + '</p></div>' +
